@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { COLORS ,FONTS} from '../../common/config';
+import { COLORS, FONTS } from '../../common/config';
 import VideoPopup from "../ScholarshipForm/YoutubeVideo/VideoPopup"
 import VideoThumbnail from "../ScholarshipForm/YoutubeVideo/VideoThumbnail"
 
@@ -48,11 +48,11 @@ const Rewatch = ({ data }) => {
             <div>
                 <div className="flex flex-wrap justify-center gap-4 md:gap-5 mb-8 md:mb-10">
                     {data.third_component.videos.map((video, i) => {
-                        const videoUrl = typeof video === 'string' ? video : (video?.url || "");
                         return (
                             <div key={i} className="w-full md:w-[calc(50%-0.625rem)]">
                                 <VideoThumbnail
-                                    url={videoUrl}
+                                customThumbnail={video.thumbnail}
+                                    url={video.url}
                                     onClick={setActiveVideo}
                                     className="h-[200px] md:h-[250px] w-full"
                                     playIconSize='large'
