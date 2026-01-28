@@ -85,7 +85,7 @@ const TestimonialsSection = ({ data }) => {
                     {testimonials?.map((t, index) => (
                       <div className="flex-[0_0_100%] min-w-0" key={index}>
                         <div className="px-4 text-center">
-                            <p className="text-lg sm:text-xl font-serif italic text-gray-800 mb-8 leading-relaxed">
+                            <p className="text-lg sm:text-xl font-kelloggs italic text-gray-800 mb-8 leading-relaxed">
                               "{t.comment}"
                             </p>
                             <p className="font-bold text-kelloggs-red uppercase tracking-wide text-sm">
