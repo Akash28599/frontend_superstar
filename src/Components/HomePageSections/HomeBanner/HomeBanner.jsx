@@ -74,7 +74,7 @@ const HomeBanner = () => {
     );
 
   return (
-    <div className="relative min-h-screen bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-20 sm:pt-24 md:pt-28">
+    <div className="relative min-h-screen xl-wide:min-h-0 xl-wide:h-[900px] bg-kelloggs-red overflow-visible xl-wide:overflow-hidden w-full m-0 p-0 flex flex-col font-kelloggs pt-20 sm:pt-24 md:pt-28 mx-auto">
       <style>{`
         @media (min-width: 2600px) {
             .hero-image-zoom-fix {
@@ -117,31 +117,30 @@ const HomeBanner = () => {
       {/* Main Content Area - RESPONSIVE LAYOUT */}
       <div className="
         h-auto flex-1 
-        flex flex-col-reverse lg:flex-row 
-        items-center lg:items-end 
+        flex flex-col-reverse min-[960px]:flex-row 
+        items-center min-[960px]:items-end
         justify-between 
         relative mx-auto w-full
-        px-4 lg:px-0
+        px-4 min-[960px]:px-0
         max-w-full xl-wide:max-w-[1920px]
       ">
         
         {/* Left Section - Text Content */}
         <div className={`
             flex-1 z-[20] 
-            flex flex-col justify-center items-start
-            w-full lg:w-auto
+            flex flex-col justify-center items-start min-[960px]:self-center
+            w-full min-[960px]:w-auto
             px-4 sm:px-6 
-            lg:pl-[8%]
-            xl:pl-[10%]
-            wide:pl-[12%]
+            min-[960px]:pl-[8%]
+            xl-wide:pl-[12%]
             pb-8 pt-10
             sm:pb-12 sm:pt-14
             md:pb-16 md:pt-16
-            lg:pb-12 lg:pt-28
-            ${isEdge ? 'lg:pb-[10vh] lg:pt-[23vh]' : 'lg:pb-[12vh] lg:pt-[24vh]'}
+            min-[960px]:pb-12 min-[960px]:pt-28
+            xl-wide:pt-28 xl-wide:pb-12
         `}>
               {/* Badge - reduced bottom margin */}
-              <div className="mb-3 xxs:mb-4 sm:mb-5 md:mb-6 lg:mb-[1.5rem] bg-kelloggs-gold py-1.5 xxs:py-2 px-3 xxs:px-4 md:py-[0.6rem] md:px-[1.5rem] tablet:py-[0.8rem] tablet:px-[2rem] rounded-full inline-flex items-center justify-center shadow-md">
+              <div className="mb-3 xxs:mb-4 sm:mb-5 md:mb-6 min-[960px]:mb-[1.5rem] bg-kelloggs-gold py-1.5 xxs:py-2 px-3 xxs:px-4 md:py-[0.6rem] md:px-[1.5rem] tablet:py-[0.8rem] tablet:px-[2rem] rounded-full inline-flex items-center justify-center shadow-md">
                 <h3 className={`
                     m-0 font-medium leading-none tracking-normal text-kelloggs-red whitespace-nowrap
                     text-xs xxs:text-sm sm:text-base 
@@ -153,7 +152,7 @@ const HomeBanner = () => {
 
               {/* H1 Title - proper line-height for multi-line heading */}
               <h1 className={`
-                font-bold text-white text-left mb-4 xxs:mb-5 sm:mb-6 md:mb-8 lg:mb-[2rem] 
+                font-bold text-white text-left mb-4 xxs:mb-5 sm:mb-6 md:mb-8 min-[960px]:mb-[2rem] 
                 leading-[1.15] sm:leading-[1.12] md:leading-[1.08]
                 text-2xl xxs:text-3xl sm:text-4xl 
                 ${isEdge ? 'md:text-[clamp(3.5rem,5vw,6rem)]' : 'md:text-[clamp(3rem,4.5vw,5.5rem)]'}
@@ -174,7 +173,7 @@ const HomeBanner = () => {
 
               {/* Description - proper line spacing for readability */}
               <p className={`
-                text-white font-medium leading-[1.6] sm:leading-[1.55] md:leading-[1.5] mb-5 xxs:mb-6 sm:mb-8 md:mb-10 lg:mb-[2.5rem] text-left max-w-none
+                text-white font-medium leading-[1.6] sm:leading-[1.55] md:leading-[1.5] mb-5 xxs:mb-6 sm:mb-8 md:mb-10 min-[960px]:mb-[2.5rem] text-left max-w-none
                 text-xs xxs:text-sm sm:text-base 
                 ${isEdge ? 'md:text-[clamp(1.2rem,1.7vw,1.8rem)]' : 'md:text-[clamp(1rem,1.5vw,1.6rem)]'}
               `}>
@@ -210,7 +209,7 @@ const HomeBanner = () => {
         </div>
 
         {/* Right Section / Image Wrapper - RESPONSIVE */}
-        <div className="flex-1 h-full flex justify-center lg:justify-end items-end relative z-[5] w-full lg:w-auto mt-4 lg:mt-0">
+        <div className="flex-1 min-[960px]:flex-[1.6] h-full flex justify-center min-[960px]:justify-end items-end min-[960px]:self-end relative z-[5] w-full min-[960px]:w-auto mt-4 min-[960px]:mt-0">
           {heroImage && (
             <>
               <img 
@@ -219,14 +218,15 @@ const HomeBanner = () => {
                 className={`
                     hero-image-zoom-fix
                     relative object-contain object-bottom z-[10]
-                    max-w-[95%] lg:max-w-none
+                    max-w-[95%] min-[960px]:max-w-full
                     w-auto
-                    h-[40vh] sm:h-[50vh] md:h-[70vh]
-                    min-h-[280px] sm:min-h-[350px]
-                    ${isEdge ? 'lg:h-[clamp(72vh,96vh,108vh)]' : 'lg:h-[clamp(80vh,115vh,130vh)]'}
+                    h-[40vh] sm:h-[50vh] md:h-[65vh]
+                    min-h-[280px] sm:min-h-[350px] min-[960px]:min-h-[550px]
+                    ${isEdge ? 'min-[960px]:h-[clamp(550px,96vh,108vh)]' : 'min-[960px]:h-[clamp(550px,115vh,130vh)]'}
+                    xl-wide:h-[750px] xl-wide:max-h-[750px]
                     min-w-[200px] sm:min-w-[300px]
-                    lg:min-w-[400px]
-                    mr-0 lg:mr-[5%] mb-0
+                    min-[960px]:min-w-[500px]
+                    mr-0 min-[960px]:mr-[5%] mb-0
                 `} 
               />
               
@@ -236,7 +236,7 @@ const HomeBanner = () => {
                 block
                 top-[10%] right-[5%] w-[18%] 
                 sm:top-[15%] sm:right-[10%] sm:w-[15%]
-                lg:top-[50%] lg:right-[10%] lg:w-[14%] 
+                min-[960px]:top-[50%] min-[960px]:right-[20%] min-[960px]:w-[14%] 
                 z-[3] opacity-90
               " />
 
@@ -244,7 +244,7 @@ const HomeBanner = () => {
                 block
                 top-[20%] left-[5%] w-[15%]
                 sm:top-[25%] sm:left-[8%] sm:w-[12%]
-                lg:top-[20%] lg:left-[5%] lg:w-[8%]
+                min-[960px]:top-[20%] min-[960px]:left-[5%] min-[960px]:w-[8%]
                 z-[4] opacity-90
                 hidden sm:block
               " />

@@ -15,7 +15,7 @@ const Navbar = ({ customStyle = {} }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const isMobile = screenWidth < 1024;
+  const isMobile = screenWidth < 960;
 
   const isConstrained = screenWidth < 1350;
   const isHighScale = screenWidth < 1050;
