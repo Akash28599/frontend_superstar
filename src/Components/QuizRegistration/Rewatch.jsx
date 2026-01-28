@@ -52,7 +52,7 @@ const Rewatch = ({ data }) => {
                             <div key={i} className="w-full md:w-[calc(50%-0.625rem)]">
                                 <VideoThumbnail
                                 customThumbnail={video.thumbnail}
-                                    url={videoUrl.url}
+                                    url={video.url}
                                     onClick={setActiveVideo}
                                     className="h-[200px] md:h-[250px] w-full"
                                     playIconSize='large'
