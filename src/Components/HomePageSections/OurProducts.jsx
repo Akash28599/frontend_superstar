@@ -446,9 +446,9 @@ const OurProducts = () => {
         style={{
           position: "relative",
           //background: "#fff",
-          // overflow: "hidden",
-          padding: isMobile ? "2rem 1rem" : "2rem 0 13rem",
-          minHeight: "120vh",
+          overflow: "hidden",
+          padding: isMobile ? "2rem 1rem" : "2rem 0 4rem",
+          minHeight: "auto",
           display: isMobile ? 'flex' : 'block',
           flexDirection: 'column',
           alignItems: 'center'
@@ -522,7 +522,7 @@ const OurProducts = () => {
               position: "relative",
               zIndex: 1,
               padding: "0 28px",
-              height: 1240,
+              height: 1450,
             }}
           >
             {/* PRODUCT 3 at TOP position */}
