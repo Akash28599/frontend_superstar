@@ -12,12 +12,26 @@ const OurProducts = () => {
 
   // ✅ MACBOOK DETECTION
   const isMacBook = screenWidth >= 1440 && screenWidth < 1920;
-  const isSmallScreen = screenWidth < 1200;
+  const is1440 = (screenWidth > 1400 && screenWidth <= 1450)
+  const is1024 = screenWidth === 1024 && (screenHeight >= 600 && screenHeight <= 800)
+  const is1300 = (screenWidth >= 1300 && screenWidth <= 1370)
+  const isSmallScreen = screenWidth < 1200
   const isMediumScreen = screenWidth >= 1200 && screenWidth < 1400;
   const is200Scale = screenWidth < 1200 && screenWidth >= 960;
   const isMobile = screenWidth < 960; // Mobile & Tablet Breakpoint
   const isFirefox = typeof navigator !== "undefined" && navigator.userAgent.toLowerCase().includes("firefox");
-  const is1024 = screenWidth === 1024 && (screenHeight >= 600 && screenHeight <= 800)
+  console.table(
+    [{ name: 'isMacBook', value: isMacBook },
+    { name: 'isSmallScreen', value: isSmallScreen },
+    { name: 'isMediumScreen', value: isMediumScreen },
+    { name: 'is200Scale', value: is200Scale },
+    { name: 'isMobile', value: isMobile },
+    { name: 'isFirefox', value: isFirefox },
+    { name: 'is1024', value: is1024 },
+    { name: 'is1300', value: is1300 },
+    { name: 'is1440', value: is1440 },
+
+    ])
   useEffect(() => {
     let mounted = true;
     fetch(
@@ -120,7 +134,7 @@ const OurProducts = () => {
 
   const SVG_WIDTH = containerWidth;
   const centerX = containerWidth / 2;
-  const SVG_HEIGHT = is200Scale || is1024 ? 1800 : 1500
+  const SVG_HEIGHT = is200Scale ? 1600 : is1024 ? 1800 : 1500
   // Vertical layout for mobile
   const positions = isMobile ? {
     product3: { x: centerX, y: 100 }, // Top
@@ -159,7 +173,7 @@ const OurProducts = () => {
         product3: { x: containerWidth * 0.28, y: 0 },
         product4: { x: containerWidth * 0.82, y: 850 },
         product5: { x: containerWidth * 0.4, y: 1050 },
-      } 
+      }
         : {
           product1: { x: containerWidth * 0.18, y: 160 },
           product2: { x: containerWidth * 0.8, y: 179 },
@@ -203,74 +217,88 @@ const OurProducts = () => {
         `M ${product1.x} ${product1.y}
                  C ${product1.x} ${coco.y + 200},
                    ${coco.x + 10} ${coco.y + 40},
-                   ${coco.x + 10} ${coco.y + 120}`;
+                   ${is1440 ? `${coco.x + 10} ${coco.y + 140}` :
+          `${coco.x + 10} ${coco.y + 120}`}`;
 
-    const s2 = screenWidth >= 1900 ?
-      `C ${coco.x + 80} ${coco.y + 40},
+    const s2 =
+      is1440 ?
+        `C ${coco.x + 50} ${coco.y + 120},
+                  ${product4.x - 80} ${(coco.y + product4.y) / 2},
+                  ${product4.x} ${product4.y + 50}`
+        :
+        screenWidth >= 1900 ?
+          `C ${coco.x + 80} ${coco.y + 40},
                   ${product4.x + 0} ${(coco.y + product4.y - 1) / 2},
                   ${product4.x - 50} ${product4.y - 120}`
-      :
-      isSmallScreen ?
-        (screenWidth < 1000 ?
-          `C ${coco.x + 40} ${coco.y + 450},
+          :
+          isSmallScreen ?
+            (screenWidth < 1000 ?
+              `C ${coco.x + 40} ${coco.y + 450},
                    ${product4.x - 40} ${(coco.y + product4.y + 250) / 2},
                    ${product4.x} ${product4.y + 350}`
-          :
-          `C ${coco.x + 50} ${coco.y + 200},
+              :
+              `C ${coco.x + 50} ${coco.y + 200},
                    ${product4.x - 50} ${(coco.y + product4.y + 200) / 2},
                    ${product4.x} ${product4.y + 250}`
-        )
-        :
-        `C ${coco.x + 50} ${coco.y + 40},
+            )
+            :
+            `C ${coco.x + 50} ${coco.y + 40},
                   ${product4.x - 80} ${(coco.y + product4.y) / 2},
                   ${product4.x} ${product4.y + 50}`;
 
-    const s3 = is1024 ?
-      `C ${product4.x - 50} ${product4.y + 950},
+    const s3 = is1440 ?
+      `C ${product4.x} ${product4.y + 350},
+                  ${product5.x + 100} ${product5.y - 180},
+                  ${product5.x - 340} ${product5.y + 120}`
+      :
+      is1300 ?
+        `C ${product4.x} ${product4.y + 550},
+                  ${product5.x + 100} ${product5.y - 250},
+                  ${product5.x - 240} ${product5.y + 120}`
+        : is1024 ?
+          `C ${product4.x - 50} ${product4.y + 950},
                   ${product5.x + 100} ${product5.y - 300},
                   ${product5.x + 100} ${product5.y + 800}`
-      : screenWidth >= 1900 ?
-        `C ${product4.x - 10} ${product4.y - 140},
+          : screenWidth >= 1900 ?
+            `C ${product4.x - 10} ${product4.y - 140},
                   ${product5.x + 0} ${product4.y - 50},
                   ${product5.x - 50} ${product4.y - 90}`
-        :
-        is200Scale ?
-          `C ${product4.x - 100} ${product4.y + 720},
-                  ${product5.x + 100} ${product5.y - 320},
+            :
+            is200Scale ?
+              `C ${product4.x} ${product4.y + 720},
+                  ${product5.x + 100} ${product5.y - 370},
                   ${product5.x + 20} ${product5.y + 700}`
-          :
-          isSmallScreen ?
-            `C ${product4.x - 100} ${product4.y - 50},
+              :
+              isSmallScreen ?
+                `C ${product4.x - 100} ${product4.y - 50},
                   ${product5.x + 100} ${product5.y - 250},
                   ${product5.x + 20} ${product5.y + -10}`
-            :
-            isMediumScreen ?
-              `C ${product4.x} ${product4.y + 550},
+                :
+                isMediumScreen ?
+                  `C ${product4.x} ${product4.y + 550},
                   ${product5.x + 100} ${product5.y - 50},
                   ${product5.x - 140} ${product5.y + 120}`
-              :
-              `C ${product4.x - 60} ${product4.y + 100},
+                  :
+                  `C ${product4.x - 60} ${product4.y + 100},
                   ${product5.x - 20} ${product5.y - 170},
                   ${product5.x - 320} ${product5.y + 30}`;
 
 
-    const s4 = is1024 ?
-      ``
-      : screenWidth >= 1900
-        ? `C ${product4.x - 690} ${product4.y - 100},
+    const s4 = is1300 ? `` : is1024 ?
+      `` : is200Scale ? ``
+        : screenWidth >= 1900
+          ? `C ${product4.x - 690} ${product4.y - 100},
        ${product4.x - 800} ${product4.y - 100},
        ${product4.x - 880} ${product5.y - 180}`
-        : isMediumScreen
-          ? `C ${product5.x - 310} ${product5.y + 240},
+          : isMediumScreen
+            ? `C ${product5.x - 310} ${product5.y + 240},
        ${product5.x - 100} ${product5.y + 300},
        ${product5.x - 300} ${product5.y + 200}`
-          : isSmallScreen ?
-            `C ${product5.x - 310} ${product5.y + 240},
+            : isSmallScreen ?
+              `C ${product5.x - 310} ${product5.y + 240},
        ${product5.x - 100} ${product5.y + 300},
        ${product5.x - 300} ${product5.y + 200}`
-            : ``;
-
-    console.log(`${s1} ${s2} ${s3} ${s4}`)
+              : ``;
     return `${s1} ${s2} ${s3} ${s4}`;
 
   };
