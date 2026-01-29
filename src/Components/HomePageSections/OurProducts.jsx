@@ -120,7 +120,7 @@ const OurProducts = () => {
 
   const SVG_WIDTH = containerWidth;
   const centerX = containerWidth / 2;
-  const SVG_HEIGHT = is200Scale || is1024 ? 1800 : 1500
+  const SVG_HEIGHT = is200Scale ? 1600 : is1024 ? 1800 : 1500
   // Vertical layout for mobile
   const positions = isMobile ? {
     product3: { x: centerX, y: 100 }, // Top
@@ -159,7 +159,7 @@ const OurProducts = () => {
         product3: { x: containerWidth * 0.28, y: 0 },
         product4: { x: containerWidth * 0.82, y: 850 },
         product5: { x: containerWidth * 0.4, y: 1050 },
-      } 
+      }
         : {
           product1: { x: containerWidth * 0.18, y: 160 },
           product2: { x: containerWidth * 0.8, y: 179 },
@@ -235,8 +235,8 @@ const OurProducts = () => {
                   ${product5.x - 50} ${product4.y - 90}`
         :
         is200Scale ?
-          `C ${product4.x - 100} ${product4.y + 720},
-                  ${product5.x + 100} ${product5.y - 320},
+          `C ${product4.x} ${product4.y + 720},
+                  ${product5.x + 100} ${product5.y - 220},
                   ${product5.x + 20} ${product5.y + 700}`
           :
           isSmallScreen ?
@@ -255,20 +255,20 @@ const OurProducts = () => {
 
 
     const s4 = is1024 ?
-      ``
-      : screenWidth >= 1900
-        ? `C ${product4.x - 690} ${product4.y - 100},
+      `` : is200Scale ? ``
+        : screenWidth >= 1900
+          ? `C ${product4.x - 690} ${product4.y - 100},
        ${product4.x - 800} ${product4.y - 100},
        ${product4.x - 880} ${product5.y - 180}`
-        : isMediumScreen
-          ? `C ${product5.x - 310} ${product5.y + 240},
+          : isMediumScreen
+            ? `C ${product5.x - 310} ${product5.y + 240},
        ${product5.x - 100} ${product5.y + 300},
        ${product5.x - 300} ${product5.y + 200}`
-          : isSmallScreen ?
-            `C ${product5.x - 310} ${product5.y + 240},
+            : isSmallScreen ?
+              `C ${product5.x - 310} ${product5.y + 240},
        ${product5.x - 100} ${product5.y + 300},
        ${product5.x - 300} ${product5.y + 200}`
-            : ``;
+              : ``;
 
     console.log(`${s1} ${s2} ${s3} ${s4}`)
     return `${s1} ${s2} ${s3} ${s4}`;
