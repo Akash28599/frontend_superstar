@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { API_CONFIG } from '../../../common/config';
 
+import LoadingSpinner from '../../Common/LoadingSpinner';
+
 const HomeBanner = () => {
   const [banner, setBanner] = useState(null);
   const [cloudImage, setCloudImage] = useState(null);
@@ -51,7 +53,7 @@ const HomeBanner = () => {
         .catch(err => console.log("Star fetch error", err));
   }, []);
 
-  if (loading) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">Loading...</div>;
+  if (loading) return <LoadingSpinner />;
   if (!banner) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">No banner data</div>;
 
   const logoImage =

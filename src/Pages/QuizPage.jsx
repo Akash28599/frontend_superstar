@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { API_CONFIG, COLORS, FONTS } from '../common/config';
+import LoadingSpinner from '../Components/Common/LoadingSpinner';
 import { StudentLogin } from '../Components/QuizRegistration/StudentLogin';
 import StudentRegister from '../Components/QuizRegistration/StudentRegisterForm';
 import YellowCard from '../Components/QuizRegistration/YellowCard';
@@ -35,7 +36,7 @@ const QuizPage = () => {
 
 
     if (isError) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">No data</div>;
-    if (isLoading) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">Loading...</div>;
+    if (isLoading) return <LoadingSpinner />;
 
     return (
         <div style={{ fontFamily: FONTS.primary, backgroundColor: '#fff', minHeight: '100vh', overflowX: 'hidden', position: 'relative' }}>

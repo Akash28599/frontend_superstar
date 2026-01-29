@@ -4,6 +4,7 @@ import AboutCompetition from '../Components/ScholarshipForm/AboutCompetition';
 import YoutubeGallery from '../Components/ScholarshipForm/YoutubeVideo/YoutubeGallery';
 import ThankYou from '../Components/ScholarshipForm/ThankYou';
 import ScholarshipWaitlist from '../Components/ScholarshipForm/ScholarshipWaitlist';
+import LoadingSpinner from '../Components/Common/LoadingSpinner';
 
 const ScholarshipPage = ({settingsData}) => {
     const [data, setData] = useState({
@@ -47,7 +48,7 @@ const ScholarshipPage = ({settingsData}) => {
     fetchURLs();
 }, [settingsData]); 
 
-if(isLoading)return(<div>Loading...</div>)
+if(isLoading)return(<LoadingSpinner />)
 
     return (
         <>
