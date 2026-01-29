@@ -82,6 +82,11 @@ const HomeBanner = () => {
                 max-width: 75% !important;
             }
         }
+        @media (min-width: 960px) and (max-width: 1045px) {
+            .hero-image-zoom-fix {
+                transform: translateX(5%) !important;
+            }
+        }
       `}</style>
       
       {/* Logo - DESKTOP OPTIMIZED - z-50 to stay above navbar dropdown */}
@@ -263,6 +268,7 @@ const HomeBanner = () => {
                 tablet:bottom-[-25%] tablet:left-[1%]
                 w-[12vw] min-w-[7.5rem] max-w-[15.6rem]
                 md:w-[15vw] md:min-w-[11.25rem] md:max-w-[21.8rem]
+                xl-wide:left-[-14%]
             ">
                 <img src={starImage} alt="star" className="w-full h-auto drop-shadow-xl" />
             </div>
