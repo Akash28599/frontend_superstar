@@ -74,7 +74,7 @@ const HomeBanner = () => {
     );
 
   return (
-    <div className="relative min-h-screen xl-wide:min-h-0 xl-wide:h-[900px] bg-kelloggs-red overflow-visible xl-wide:overflow-hidden w-full m-0 p-0 flex flex-col font-kelloggs pt-20 sm:pt-24 md:pt-28 mx-auto">
+    <div className="relative min-h-screen xl-wide:min-h-0 xl-wide:h-[900px] bg-kelloggs-red overflow-visible xl-wide:overflow-hidden w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
       <style>{`
         @media (min-width: 2600px) {
             .hero-image-zoom-fix {
@@ -103,12 +103,12 @@ const HomeBanner = () => {
             src={logoImage} 
             alt="Logo" 
             className="
-                object-contain rounded-[12px] sm:rounded-[16px]
-                w-[28px] h-[50px]
-                xxs:w-[35px] xxs:h-[60px]
-                sm:w-[45px] sm:h-[80px]
-                tablet:w-[65px] tablet:h-[110px]
-                wide:w-[90px] wide:h-[140px]
+                object-contain rounded-[0.75rem] sm:rounded-[1rem]
+                w-[2.25rem] h-[4rem]
+                xxs:w-[2.5rem] xxs:h-[4.375rem]
+                sm:w-[2.8rem] sm:h-[5rem]
+                tablet:w-[4rem] tablet:h-[6.875rem]
+                wide:w-[5.6rem] wide:h-[8.75rem]
             " 
           />
         </div>
@@ -118,20 +118,20 @@ const HomeBanner = () => {
       <div className="
         h-auto flex-1 
         flex flex-col-reverse min-[960px]:flex-row 
-        items-center min-[960px]:items-end
+        items-center min-[960px]:items-center
         justify-between 
         relative mx-auto w-full
         px-4 min-[960px]:px-0
-        max-w-full xl-wide:max-w-[1920px]
+        max-w-full xl-wide:max-w-[87.5rem]
       ">
         
         {/* Left Section - Text Content */}
         <div className={`
             flex-1 z-[20] 
             flex flex-col justify-center items-start min-[960px]:self-center
-            w-full min-[960px]:w-auto
+            w-full min-[960px]:max-w-[50%]
             px-4 sm:px-6 
-            min-[960px]:pl-[8%]
+            min-[960px]:pl-[12%]
             xl-wide:pl-[12%]
             pb-8 pt-10
             sm:pb-12 sm:pt-14
@@ -194,8 +194,8 @@ const HomeBanner = () => {
                 Play Now
                 <div 
                     className="
-                        w-6 h-6 sm:w-8 sm:h-8 md:w-[clamp(24px,2.5vw,36px)] md:h-[clamp(24px,2.5vw,36px)]
-                        rounded-full flex items-center justify-center ml-2 md:ml-[clamp(8px,0.8vw,12px)]
+                        w-6 h-6 sm:w-8 sm:h-8 md:w-[clamp(1.5rem,2.5vw,2.25rem)] md:h-[clamp(1.5rem,2.5vw,2.25rem)]
+                        rounded-full flex items-center justify-center ml-2 md:ml-[clamp(0.5rem,0.8vw,0.75rem)]
                         bg-gradient-to-b from-[#ffb366] to-[#ff8a2b]
                         shadow-[2px_3px_0px_#F60945,0_4px_12px_rgba(0,0,0,0.1)]
                         transition-all duration-300
@@ -209,7 +209,7 @@ const HomeBanner = () => {
         </div>
 
         {/* Right Section / Image Wrapper - RESPONSIVE */}
-        <div className="flex-1 min-[960px]:flex-[1.6] h-full flex justify-center min-[960px]:justify-end items-end min-[960px]:self-end relative z-[5] w-full min-[960px]:w-auto mt-4 min-[960px]:mt-0">
+        <div className="flex-1 min-[960px]:flex-[1.6] min-[960px]:absolute min-[960px]:top-0 min-[960px]:bottom-0 min-[960px]:right-0 h-full flex justify-center min-[960px]:justify-end items-end relative z-[5] w-full min-[960px]:w-auto mt-4 min-[960px]:mt-0">
           {heroImage && (
             <>
               <img 
@@ -221,12 +221,12 @@ const HomeBanner = () => {
                     max-w-[95%] min-[960px]:max-w-full
                     w-auto
                     h-[40vh] sm:h-[50vh] md:h-[65vh]
-                    min-h-[280px] sm:min-h-[350px] min-[960px]:min-h-[550px]
-                    ${isEdge ? 'min-[960px]:h-[clamp(550px,96vh,108vh)]' : 'min-[960px]:h-[clamp(550px,115vh,130vh)]'}
-                    xl-wide:h-[750px] xl-wide:max-h-[750px]
-                    min-w-[200px] sm:min-w-[300px]
-                    min-[960px]:min-w-[500px]
-                    mr-0 min-[960px]:mr-[5%] mb-0
+                    min-h-[17.5rem] sm:min-h-[21.8rem] min-[960px]:min-h-[31.25rem] min-[1150px]:min-h-[40.6rem]
+                    ${isEdge ? 'min-[960px]:h-[clamp(500px,80vh,95vh)] min-[1150px]:h-[clamp(650px,85vh,95vh)]' : 'min-[960px]:h-[clamp(500px,80vh,95vh)] min-[1150px]:h-[clamp(650px,90vh,100vh)]'}
+                    xl-wide:h-[50rem] xl-wide:max-h-[50rem]
+                    min-w-[12.5rem] sm:min-w-[18.75rem]
+                    min-[960px]:min-w-[25rem] min-[1150px]:min-w-[31.25rem]
+                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-[2%] min-[2200px]:mr-[2%] mb-0
                 `} 
               />
               
@@ -236,15 +236,15 @@ const HomeBanner = () => {
                 block
                 top-[10%] right-[5%] w-[18%] 
                 sm:top-[15%] sm:right-[10%] sm:w-[15%]
-                min-[960px]:top-[50%] min-[960px]:right-[20%] min-[960px]:w-[14%] 
-                z-[3] opacity-90
+                min-[960px]:top-[50%] min-[960px]:right-[10%] min-[1200px]:right-[21%] min-[1600px]:right-[17%] min-[2500px]:right-[10%] min-[960px]:w-[14%] 
+                z-[3] opacity-90 scale-x-[-1]
               " />
 
               <Cloud className="
                 block
                 top-[20%] left-[5%] w-[15%]
                 sm:top-[25%] sm:left-[8%] sm:w-[12%]
-                min-[960px]:top-[20%] min-[960px]:left-[5%] min-[960px]:w-[8%]
+                min-[960px]:top-[5%] min-[960px]:left-[2%] lg:top-[8%] lg:left-[5%] min-[1150px]:left-[4%] min-[1150px]:top-[10%] min-[1600px]:top-[5%] min-[2500px]:left-[20%] min-[2500px]:top-[10%] min-[960px]:w-[8%]
                 z-[4] opacity-90
                 hidden sm:block
               " />
@@ -255,18 +255,19 @@ const HomeBanner = () => {
         {/* Floating Star - DESKTOP OPTIMIZED */}
         {starImage && (
             <div className="
-                absolute pointer-events-none z-[25] -rotate-12
+                absolute pointer-events-none z-[10] -rotate-12
                 hidden sm:block
-                bottom-[-10%] left-[-5%]
-                sm:bottom-[-15%] sm:left-[-3%]
-                md:bottom-[-20%] md:left-[-5%]
-                tablet:bottom-[-30%] tablet:left-[-0%]
-                w-[12vw] min-w-[120px] max-w-[250px]
-                md:w-[15vw] md:min-w-[180px] md:max-w-[350px]
+                bottom-[-12%] left-[1%]
+                sm:bottom-[-15%] sm:left-[1%]
+                md:bottom-[-20%] md:left-[-1%]
+                tablet:bottom-[-25%] tablet:left-[1%]
+                w-[12vw] min-w-[7.5rem] max-w-[15.6rem]
+                md:w-[15vw] md:min-w-[11.25rem] md:max-w-[21.8rem]
             ">
                 <img src={starImage} alt="star" className="w-full h-auto drop-shadow-xl" />
             </div>
         )}
+
       </div>
 
     </div>

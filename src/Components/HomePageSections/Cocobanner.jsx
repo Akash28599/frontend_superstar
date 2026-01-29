@@ -22,8 +22,8 @@ const CocoBanner = () => {
     fetchBanner();
   }, []);
 
-  if (loading) return <div className="min-h-[350px] flex items-center justify-center text-white">Loading...</div>;
-  if (!data) return <div className="min-h-[350px] flex items-center justify-center text-white">No data available</div>;
+  if (loading) return <div className="min-h-[21.875rem] flex items-center justify-center text-white">Loading...</div>;
+  if (!data) return <div className="min-h-[21.875rem] flex items-center justify-center text-white">No data available</div>;
 
   const title = data.title;
   const description = data.description;
@@ -57,9 +57,9 @@ const CocoBanner = () => {
               alt="character"
               className="
                 absolute z-20 pointer-events-none
-                w-[160px] md:w-[200px] lg:w-[30%] tablet:w-[28%] desktop:w-[30%] wide:w-[30%]
-                -top-[90px] md:-top-[110px] lg:-top-[80%] tablet:-top-[90%] wide:-top-[100%]
-                left-[-10px] md:left-[-10px] lg:left-[-1%] tablet:left-[0%]
+                w-[10rem] md:w-[12.5rem] lg:w-[30%] tablet:w-[28%] desktop:w-[30%] wide:w-[30%]
+                -top-[5.625rem] md:-top-[6.875rem] lg:-top-[80%] tablet:-top-[90%] wide:-top-[100%]
+                left-[-0.625rem] md:left-[-0.625rem] lg:left-[-1%] tablet:left-[0%]
                 drop-shadow-2xl
               "
             />
@@ -84,7 +84,7 @@ const CocoBanner = () => {
             relative flex flex-col items-center justify-center text-center 
             w-full max-w-[90%] md:max-w-[80%] lg:max-w-[55%] 
             z-30 px-4 mx-auto
-            mt-[80px] md:mt-[100px] lg:mt-0 
+            mt-[5rem] md:mt-[6.25rem] lg:mt-0 
             lg:ml-[50%] lg:-translate-x-1/2
           ">
             <h1 className="

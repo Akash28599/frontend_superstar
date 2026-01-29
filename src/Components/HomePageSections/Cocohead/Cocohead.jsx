@@ -105,8 +105,8 @@ export const CocoHead = () => {
                                 {/* Description - Centered Mobile, Left Desktop */}
                                 <div 
                                     className={`
-                                        text-left w-fit mx-auto 
-                                        ${index !== 0 ? 'md:pl-4 lg:pl-6' : ''}
+                                        text-center w-full mx-auto 
+                                        px-2
                                         text-xs sm:text-sm md:text-[clamp(0.72rem,0.95vw,0.95rem)]
                                         leading-relaxed md:leading-[1.45] text-[#333]
                                         max-w-full
