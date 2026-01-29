@@ -59,11 +59,11 @@ const ExperienceSection = ({ data }) => {
 
 const getIcon = (iconName) => {
     switch (iconName) {
-        case 'TipsAndUpdatesIcon': return <MdTipsAndUpdates fontSize="large" />;
-        case 'StarIcon': return <MdOutlineStarPurple500 fontSize="large" />;
-        case 'CalendarTodayIcon': return <FaRegCalendar fontSize="large" />;
-        case 'EmojiEventsIcon': return <FaTrophy fontSize="large" />;
-        default: return <MdOutlineStarPurple500 fontSize="large" />;
+        case 'TipsAndUpdatesIcon': return <MdTipsAndUpdates size={34} />;
+        case 'StarIcon': return <MdOutlineStarPurple500 size={34} />;
+        case 'CalendarTodayIcon': return <FaRegCalendar size={34} />;
+        case 'EmojiEventsIcon': return <FaTrophy size={34} />;
+        default: return <MdOutlineStarPurple500 size={34} />;
     }
 }
 

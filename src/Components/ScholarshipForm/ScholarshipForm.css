@@ -12,6 +12,7 @@
     color: var(--white);
     padding: 6% 2% 4%;
     position: relative;
+    overflow: hidden;
 }
 
 .container {

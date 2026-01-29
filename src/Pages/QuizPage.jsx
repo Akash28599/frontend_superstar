@@ -178,6 +178,22 @@ const QuizPage = () => {
           @media (min-width: 1280px) {
             .hanging-monkey { width: clamp(300px, 22vw, 480px); left: -30px; }
           }
+          /* Fix for 200% scale / high zoom - smaller viewports */
+          @media (max-width: 960px) {
+            .hanging-monkey { 
+              width: clamp(100px, 15vw, 180px); 
+              left: -30px; 
+              top: 0;
+            }
+          }
+          /* Very constrained viewports (high zoom) */
+          @media (max-width: 768px) {
+            .hanging-monkey { 
+              width: clamp(80px, 12vw, 140px); 
+              left: -20px;
+              top: 10px;
+            }
+          }
         `}
             </style>
 

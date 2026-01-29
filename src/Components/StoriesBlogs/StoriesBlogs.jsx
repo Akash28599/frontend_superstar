@@ -121,7 +121,7 @@ const StoriesBlogs = ({ type = 'blogs' }) => {
                                         </div>
                                         <div className="flex items-center space-x-1">
                                             <span>{post.likes}</span>
-                                            <FaRegHeart fontSize={'large'} className="text-red-500" />
+                                            <FaRegHeart size={20} className="text-red-500" />
                                         </div>
                                     </div>
                                 </div>
