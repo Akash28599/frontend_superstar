@@ -12,12 +12,22 @@ const OurProducts = () => {
 
   // ✅ MACBOOK DETECTION
   const isMacBook = screenWidth >= 1440 && screenWidth < 1920;
-  const isSmallScreen = screenWidth < 1200;
+  const is1024 = screenWidth === 1024 && (screenHeight >= 600 && screenHeight <= 800)
+  const is1300 = (screenWidth >= 1300 && screenWidth <= 1370) 
+  const isSmallScreen = screenWidth < 1200
   const isMediumScreen = screenWidth >= 1200 && screenWidth < 1400;
   const is200Scale = screenWidth < 1200 && screenWidth >= 960;
   const isMobile = screenWidth < 960; // Mobile & Tablet Breakpoint
   const isFirefox = typeof navigator !== "undefined" && navigator.userAgent.toLowerCase().includes("firefox");
-  const is1024 = screenWidth === 1024 && (screenHeight >= 600 && screenHeight <= 800)
+  console.table(
+    [{name:'isMacBook', value: isMacBook },
+  { name:'isSmallScreen',value: isSmallScreen },
+  { name:'isMediumScreen',value: isMediumScreen },
+  { name:'is200Scale',value: is200Scale },
+  { name:'isMobile',value: isMobile },
+  { name:'isFirefox',value: isFirefox },
+  { name:'is1024',value: is1024 },
+  { name:'is1300',value: is1300 }])
   useEffect(() => {
     let mounted = true;
     fetch(
@@ -225,36 +235,40 @@ const OurProducts = () => {
                   ${product4.x - 80} ${(coco.y + product4.y) / 2},
                   ${product4.x} ${product4.y + 50}`;
 
-    const s3 = is1024 ?
-      `C ${product4.x - 50} ${product4.y + 950},
+    const s3 = is1300 ?
+      `C ${product4.x} ${product4.y + 550},
+                  ${product5.x + 100} ${product5.y -250},
+                  ${product5.x - 240} ${product5.y + 120}`
+      : is1024 ?
+        `C ${product4.x - 50} ${product4.y + 950},
                   ${product5.x + 100} ${product5.y - 300},
                   ${product5.x + 100} ${product5.y + 800}`
-      : screenWidth >= 1900 ?
-        `C ${product4.x - 10} ${product4.y - 140},
+        : screenWidth >= 1900 ?
+          `C ${product4.x - 10} ${product4.y - 140},
                   ${product5.x + 0} ${product4.y - 50},
                   ${product5.x - 50} ${product4.y - 90}`
-        :
-        is200Scale ?
-          `C ${product4.x} ${product4.y + 720},
+          :
+          is200Scale ?
+            `C ${product4.x} ${product4.y + 720},
                   ${product5.x + 100} ${product5.y - 220},
                   ${product5.x + 20} ${product5.y + 700}`
-          :
-          isSmallScreen ?
-            `C ${product4.x - 100} ${product4.y - 50},
+            :
+            isSmallScreen ?
+              `C ${product4.x - 100} ${product4.y - 50},
                   ${product5.x + 100} ${product5.y - 250},
                   ${product5.x + 20} ${product5.y + -10}`
-            :
-            isMediumScreen ?
-              `C ${product4.x} ${product4.y + 550},
+              :
+              isMediumScreen ?
+                `C ${product4.x} ${product4.y + 550},
                   ${product5.x + 100} ${product5.y - 50},
                   ${product5.x - 140} ${product5.y + 120}`
-              :
-              `C ${product4.x - 60} ${product4.y + 100},
+                :
+                `C ${product4.x - 60} ${product4.y + 100},
                   ${product5.x - 20} ${product5.y - 170},
                   ${product5.x - 320} ${product5.y + 30}`;
 
 
-    const s4 = is1024 ?
+    const s4 = is1300 ? `` : is1024 ?
       `` : is200Scale ? ``
         : screenWidth >= 1900
           ? `C ${product4.x - 690} ${product4.y - 100},
@@ -269,8 +283,6 @@ const OurProducts = () => {
        ${product5.x - 100} ${product5.y + 300},
        ${product5.x - 300} ${product5.y + 200}`
               : ``;
-
-    console.log(`${s1} ${s2} ${s3} ${s4}`)
     return `${s1} ${s2} ${s3} ${s4}`;
 
   };
