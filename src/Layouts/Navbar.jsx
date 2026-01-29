@@ -17,7 +17,7 @@ const Navbar = ({ customStyle = {} }) => {
 
   const isMobile = screenWidth < 960;
   const isVerySmall = screenWidth < 480; 
-  const isTablet = screenWidth >= 960 && screenWidth < 1200;
+  //const isTablet = screenWidth >= 960 && screenWidth < 1200;
   const isConstrained = screenWidth >= 1200 && screenWidth < 1450;
   
   // Specific laptop ranges
