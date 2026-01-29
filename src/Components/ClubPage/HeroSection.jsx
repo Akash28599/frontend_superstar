@@ -28,7 +28,7 @@ const HeroSection = ({ data }) => {
   const { mainHeading, mainSubHeading, mainDescription, mainButtonData, mainLogo, mainCoco } = data;
 
   return (
-    <section className="py-6 xxs:py-8 sm:py-10 2xl:pb-20 bg-kelloggs-red text-center relative overflow-hidden min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh] flex flex-col items-center">
+    <section className="py-6 xxs:py-8 sm:py-10 lg:pb-32 2xl:pb-40 bg-kelloggs-red text-center relative overflow-hidden min-h-[50vh] sm:min-h-[60vh] lg:min-h-[55vh] flex flex-col items-center">
 
 
       {/* Decorative Blob for depth */}
@@ -57,7 +57,7 @@ const HeroSection = ({ data }) => {
         </div>
 
         {/* SECTION 2: Content (Middle - 8 Cols) - PERFECTLY CENTERED */}
-        <div className="lg:col-span-8 flex flex-col items-center justify-center text-center z-20 px-2 lg:px-0 2xl:translate-y-12">
+        <div className="lg:col-span-8 flex flex-col items-center justify-center text-center z-20 px-2 lg:px-0 lg:translate-y-20 2xl:translate-y-32">
 
           <h1 className="font-bold font-kelloggs text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl text-white mb-6 tracking-tight drop-shadow-md leading-tight">
             {mainHeading || "Kellogg's Superstars Club"}
@@ -135,7 +135,7 @@ const HeroSection = ({ data }) => {
             alt="Coco Monkey"
             className="
   block
-  w-[clamp(28vh,44vh,60vh)]
+  w-[clamp(220px,22vw,45vh)]
   max-w-none
   h-auto
   object-contain
@@ -143,7 +143,7 @@ const HeroSection = ({ data }) => {
   rotate-3
   origin-bottom-right
   transition-transform
-  lg:translate-x-8 lg:translate-y-16
+  lg:translate-x-8 lg:translate-y-28
   xl:translate-y-16
   2xl:translate-y-24
 "
