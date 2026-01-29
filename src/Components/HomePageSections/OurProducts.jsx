@@ -6,6 +6,7 @@ const OurProducts = () => {
   const [coco, setCoco] = useState(null);
   const [loading, setLoading] = useState(true);
   const [screenWidth, setScreenWidth] = useState(window.innerWidth); // ✅ ADDED
+  const [screenHeight, setScreenHeight] = useState(window.innerHeight); // ✅ ADDED
   const containerRef = useRef(null);
   const [containerWidth, setContainerWidth] = useState(1400);
 
@@ -16,7 +17,7 @@ const OurProducts = () => {
   const is200Scale = screenWidth < 1200 && screenWidth >= 960;
   const isMobile = screenWidth < 960; // Mobile & Tablet Breakpoint
   const isFirefox = typeof navigator !== "undefined" && navigator.userAgent.toLowerCase().includes("firefox");
-
+  const is1024 = screenWidth === 1024 && (screenHeight >= 600 && screenHeight <= 800)
   useEffect(() => {
     let mounted = true;
     fetch(
@@ -40,6 +41,7 @@ const OurProducts = () => {
   useEffect(() => {
     const handleResize = () => {
       setScreenWidth(window.innerWidth);
+      setScreenHeight(window.innerHeight)
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -118,7 +120,7 @@ const OurProducts = () => {
 
   const SVG_WIDTH = containerWidth;
   const centerX = containerWidth / 2;
-
+  const SVG_HEIGHT = is200Scale || is1024 ? 1800 : 1500
   // Vertical layout for mobile
   const positions = isMobile ? {
     product3: { x: centerX, y: 100 }, // Top
@@ -127,45 +129,45 @@ const OurProducts = () => {
     product4: { x: centerX, y: 900 },
     product5: { x: centerX, y: 1150 },
     product1: { x: centerX, y: 1400 }, // Bottom
-  } :is200Scale? {
+  } : is200Scale ? {
     product1: { x: containerWidth * 0.12, y: 190 },
     product2: { x: containerWidth * 0.9, y: 179 },
     coco: { x: centerX, y: 500 },
     product3: { x: containerWidth * 0.28, y: 1000 },
     product4: { x: containerWidth * 0.8, y: 850 },
     product5: { x: containerWidth * (is200Scale ? 0.12 : 0.3), y: 1100 },
-  }:isMediumScreen?
-  {
-    product1: { x: containerWidth * 0.15, y: 170 },
-    product2: { x: containerWidth * 0.9, y: 179 },
-    coco: { x: centerX, y: 500 },
-    product3: { x: containerWidth * 0.28, y: 1000 },
-    product4: { x: containerWidth * 0.85, y: 850 },
-    product5: { x: containerWidth * (is200Scale ? 0.12 : 0.3), y: 1100 },
-  }:isSmallScreen?
-  {
-    product1: { x: containerWidth * 0.2, y: 180 },
-    product2: { x: containerWidth * 0.8, y: 179 },
-    coco: { x: centerX, y: 300 },
-    product3: { x: containerWidth * 0.28, y: 0 },
-    product4: { x: containerWidth * 0.7, y: 650 },
-    product5: { x: containerWidth *  0.4, y: 800 },
-  } :       (screenWidth >1900) ?{
-    product1: { x: containerWidth * 0.21, y: 160 },
-    product2: { x: containerWidth * 0.8, y: 179 },
-    coco: { x: centerX, y: 300 },
-    product3: { x: containerWidth * 0.28, y: 0 },
-    product4: { x: containerWidth * 0.82, y: 850 },
-    product5: { x: containerWidth *  0.4, y: 1050 },
-  }
-:{
-    product1: { x: containerWidth * 0.18, y: 160 },
-    product2: { x: containerWidth * 0.8, y: 179 },
-    coco: { x: centerX, y: 400 },
-    product3: { x: containerWidth * 0.28, y: 0 },
-    product4: { x: containerWidth * 0.82, y: 850 },
-    product5: { x: containerWidth *  0.4, y: 1050 },
-  }
+  } : isMediumScreen ?
+    {
+      product1: { x: containerWidth * 0.15, y: 170 },
+      product2: { x: containerWidth * 0.9, y: 179 },
+      coco: { x: centerX, y: 500 },
+      product3: { x: containerWidth * 0.28, y: 1000 },
+      product4: { x: containerWidth * 0.85, y: 850 },
+      product5: { x: containerWidth * (is200Scale ? 0.12 : 0.3), y: 1100 },
+    } : isSmallScreen ?
+      {
+        product1: { x: containerWidth * 0.2, y: 180 },
+        product2: { x: containerWidth * 0.8, y: 179 },
+        coco: { x: centerX, y: 300 },
+        product3: { x: containerWidth * 0.28, y: 0 },
+        product4: { x: containerWidth * 0.7, y: 650 },
+        product5: { x: containerWidth * 0.4, y: 800 },
+      } : (screenWidth > 1900) ? {
+        product1: { x: containerWidth * 0.21, y: 160 },
+        product2: { x: containerWidth * 0.8, y: 179 },
+        coco: { x: centerX, y: 300 },
+        product3: { x: containerWidth * 0.28, y: 0 },
+        product4: { x: containerWidth * 0.82, y: 850 },
+        product5: { x: containerWidth * 0.4, y: 1050 },
+      } 
+        : {
+          product1: { x: containerWidth * 0.18, y: 160 },
+          product2: { x: containerWidth * 0.8, y: 179 },
+          coco: { x: centerX, y: 400 },
+          product3: { x: containerWidth * 0.28, y: 0 },
+          product4: { x: containerWidth * 0.82, y: 850 },
+          product5: { x: containerWidth * 0.4, y: 1050 },
+        }
 
   const createTopCurve = () => {
     if (isMobile) return "";
@@ -206,7 +208,7 @@ const OurProducts = () => {
     const s2 = screenWidth >= 1900 ?
       `C ${coco.x + 80} ${coco.y + 40},
                   ${product4.x + 0} ${(coco.y + product4.y - 1) / 2},
-                  ${product4.x-50} ${product4.y-120}`
+                  ${product4.x - 50} ${product4.y - 120}`
       :
       isSmallScreen ?
         (screenWidth < 1000 ?
@@ -223,46 +225,52 @@ const OurProducts = () => {
                   ${product4.x - 80} ${(coco.y + product4.y) / 2},
                   ${product4.x} ${product4.y + 50}`;
 
-    const s3 = screenWidth >= 1900 ?
-      `C ${product4.x -10} ${product4.y -140},
+    const s3 = is1024 ?
+      `C ${product4.x - 50} ${product4.y + 950},
+                  ${product5.x + 100} ${product5.y - 300},
+                  ${product5.x + 100} ${product5.y + 800}`
+      : screenWidth >= 1900 ?
+        `C ${product4.x - 10} ${product4.y - 140},
                   ${product5.x + 0} ${product4.y - 50},
-                  ${product5.x - 50} ${product4.y-90}`
-      :
-      is200Scale ?
-        `C ${product4.x - 100} ${product4.y + 720},
-                  ${product5.x +100} ${product5.y -320},
-                  ${product5.x + 20} ${product5.y + 700}`
+                  ${product5.x - 50} ${product4.y - 90}`
         :
-        isSmallScreen ?
-          `C ${product4.x - 100} ${product4.y - 50},
-                  ${product5.x + 100} ${product5.y - 250},
-                  ${product5.x + 20} ${product5.y +-10}`
+        is200Scale ?
+          `C ${product4.x - 100} ${product4.y + 720},
+                  ${product5.x + 100} ${product5.y - 320},
+                  ${product5.x + 20} ${product5.y + 700}`
           :
-          isMediumScreen ?
-            `C ${product4.x} ${product4.y + 550},
+          isSmallScreen ?
+            `C ${product4.x - 100} ${product4.y - 50},
+                  ${product5.x + 100} ${product5.y - 250},
+                  ${product5.x + 20} ${product5.y + -10}`
+            :
+            isMediumScreen ?
+              `C ${product4.x} ${product4.y + 550},
                   ${product5.x + 100} ${product5.y - 50},
                   ${product5.x - 140} ${product5.y + 120}`
-            :
-            `C ${product4.x - 60} ${product4.y +100},
-                  ${product5.x-20} ${product5.y - 170},
-                  ${product5.x - 320} ${product5.y +30}`;
+              :
+              `C ${product4.x - 60} ${product4.y + 100},
+                  ${product5.x - 20} ${product5.y - 170},
+                  ${product5.x - 320} ${product5.y + 30}`;
 
 
-    const s4 = screenWidth >= 1900
-      ? `C ${product4.x - 690} ${product4.y-100},
-       ${product4.x -800} ${product4.y -100},
+    const s4 = is1024 ?
+      ``
+      : screenWidth >= 1900
+        ? `C ${product4.x - 690} ${product4.y - 100},
+       ${product4.x - 800} ${product4.y - 100},
        ${product4.x - 880} ${product5.y - 180}`
-      : isMediumScreen
-        ? `C ${product5.x - 310} ${product5.y + 240},
-       ${product5.x-100} ${product5.y + 300},
-       ${product5.x-300 } ${product5.y + 200}`
-        : isSmallScreen?
-        `C ${product5.x - 310} ${product5.y + 240},
-       ${product5.x-100} ${product5.y + 300},
-       ${product5.x-300 } ${product5.y + 200}`
-       :``;
+        : isMediumScreen
+          ? `C ${product5.x - 310} ${product5.y + 240},
+       ${product5.x - 100} ${product5.y + 300},
+       ${product5.x - 300} ${product5.y + 200}`
+          : isSmallScreen ?
+            `C ${product5.x - 310} ${product5.y + 240},
+       ${product5.x - 100} ${product5.y + 300},
+       ${product5.x - 300} ${product5.y + 200}`
+            : ``;
 
-        console.log(`${s1} ${s2} ${s3} ${s4}`)
+    console.log(`${s1} ${s2} ${s3} ${s4}`)
     return `${s1} ${s2} ${s3} ${s4}`;
 
   };
@@ -370,9 +378,10 @@ const OurProducts = () => {
         ref={containerRef}
         style={{
           position: "relative",
-          overflow: "hidden",
-          padding: isMobile ? "2rem 1rem" : "2rem 0 9rem",
-          minHeight: isMobile ? "auto" : "100vh",
+          //background: "#fff",
+          // overflow: "hidden",
+          padding: isMobile ? "2rem 1rem" : "2rem 0 13rem",
+          minHeight: "120vh",
           display: isMobile ? 'flex' : 'block',
           flexDirection: 'column',
           alignItems: 'center'
@@ -381,8 +390,8 @@ const OurProducts = () => {
         {!isMobile && (
           <svg
             width="100%"
-            height={1500}
-            viewBox={`0 0 ${SVG_WIDTH} 1500`}
+            height={SVG_HEIGHT}
+            viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
             preserveAspectRatio="xMidYMin meet"
             style={{
               position: "absolute",
@@ -588,7 +597,7 @@ const OurProducts = () => {
               <div
                 style={{
                   position: "absolute",
-                  left: is200Scale && isFirefox ? "4%" : "6%",
+                  left: is200Scale && isFirefox ? "4%" : is1024 ? "4%" : "6%",
                   top: is200Scale && isFirefox ? 780 : 750,
                   width: "44%",
                   display: "flex",
@@ -642,7 +651,7 @@ const OurProducts = () => {
               <div
                 style={{
                   position: "absolute",
-                  right: is200Scale ? "12%" : "7%", // Moved Left (7% -> 12%) per correct request
+                  right: is200Scale ? "12%" : is1024 ? '8%' : "7%", // Moved Left (7% -> 12%) per correct request
                   top: is200Scale ? 760 : 720, // Moved down (720 -> 760)
                   width: "44%",
                   display: "flex",
