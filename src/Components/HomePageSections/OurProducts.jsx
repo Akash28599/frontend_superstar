@@ -30,6 +30,7 @@ const OurProducts = () => {
     { name: 'is1024', value: is1024 },
     { name: 'is1300', value: is1300 },
     { name: 'is1440', value: is1440 },
+
     ])
   useEffect(() => {
     let mounted = true;
@@ -216,7 +217,7 @@ const OurProducts = () => {
         `M ${product1.x} ${product1.y}
                  C ${product1.x} ${coco.y + 200},
                    ${coco.x + 10} ${coco.y + 40},
-                   ${is1440 ? `${coco.x + 10} ${coco.y +140}` :
+                   ${is1440 ? `${coco.x + 10} ${coco.y + 140}` :
           `${coco.x + 10} ${coco.y + 120}`}`;
 
     const s2 =
@@ -265,7 +266,7 @@ const OurProducts = () => {
             :
             is200Scale ?
               `C ${product4.x} ${product4.y + 720},
-                  ${product5.x + 100} ${product5.y - 220},
+                  ${product5.x + 100} ${product5.y - 370},
                   ${product5.x + 20} ${product5.y + 700}`
               :
               isSmallScreen ?
