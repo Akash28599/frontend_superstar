@@ -94,15 +94,15 @@ const RecentBlogs = ({ id, }) => {
                     <div className="mt-3 flex justify-between text-xs text-gray-600">
                         <div className="flex gap-3">
                             <span className="flex items-center gap-1">
-                                <MdOutlineRemoveRedEye fontSize="large" /> {views}
+                                <MdOutlineRemoveRedEye size={20} /> {views}
                             </span>
                             <span className="flex items-center gap-1">
-                                <MdComment fontSize="large" /> {comments}
+                                <MdComment size={20} /> {comments}
                             </span>
                         </div>
 
                         <span className="flex items-center gap-1">
-                            <FaRegHeart fontSize="large" /> {likes}
+                            <FaRegHeart size={20} /> {likes}
                         </span>
                     </div>
                 </div>

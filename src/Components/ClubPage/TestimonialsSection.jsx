@@ -77,7 +77,7 @@ const TestimonialsSection = ({ data }) => {
 
           <div className="border-2 sm:border-4 border-kelloggs-gold p-4 xxs:p-6 sm:p-8 md:p-12 lg:p-16 relative bg-white shadow-xl sm:shadow-2xl rounded-sm flex flex-col items-center">
                <div className="mb-4 sm:mb-6 lg:mb-8 flex justify-center text-kelloggs-red">
-                  <FaQuoteRight sx={{ fontSize: { xs: 36, sm: 48, md: 60 } }} className="p-1" />
+                  <FaQuoteRight className="p-1 text-kelloggs-red text-4xl sm:text-5xl md:text-6xl" />
                </div>
 
                <div className="overflow-hidden w-full" ref={emblaRef}>

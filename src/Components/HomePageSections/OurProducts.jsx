@@ -370,10 +370,9 @@ const OurProducts = () => {
         ref={containerRef}
         style={{
           position: "relative",
-          //background: "#fff",
-          // overflow: "hidden",
-          padding: isMobile ? "2rem 1rem" : "2rem 0 13rem",
-          minHeight: "120vh",
+          overflow: "hidden",
+          padding: isMobile ? "2rem 1rem" : "2rem 0 9rem",
+          minHeight: isMobile ? "auto" : "100vh",
           display: isMobile ? 'flex' : 'block',
           flexDirection: 'column',
           alignItems: 'center'

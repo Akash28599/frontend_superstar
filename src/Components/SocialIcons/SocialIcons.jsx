@@ -6,7 +6,7 @@ import React from 'react';
 
 const SocialIcons = ({ siteSettings }) => {
 
-    const iconClass = "w-[30px] h-[30px] p-[5px] bg-white border border-white rounded-md text-black cursor-pointer hover:scale-110 transition-transform box-content";
+    const iconClass = "w-[28px] h-[28px] sm:w-[32px] sm:h-[32px] lg:w-[34px] lg:h-[34px] p-[4px] sm:p-[5px] bg-white border border-white rounded-md text-black cursor-pointer hover:scale-110 transition-transform box-content";
 
     const getSocialIcon = (type) => {
         switch (type) {

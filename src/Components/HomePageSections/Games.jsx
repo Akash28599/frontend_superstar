@@ -80,7 +80,7 @@ export default function PrintableGames() {
 
   return (
     <section className="bg-white py-8 xxs:py-10 sm:py-12 lg:py-16 px-3 xxs:px-4 sm:px-6 overflow-hidden font-kelloggs mt-6 md:mt-8">
-      <div className="w-full max-w-full sm:max-w-[1600px] mx-auto">
+      <div className="w-full max-w-full sm:max-w-[1600px] mx-auto overflow-x-hidden">
         
         {/* Title */}
         <div className="text-center mb-6 sm:mb-8 lg:mb-12">

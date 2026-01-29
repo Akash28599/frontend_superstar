@@ -126,14 +126,14 @@ const PastMomentsSection = ({ data }) => {
               className="absolute left-4 top-1/2 -translate-y-1/2 z-20 hidden lg:flex w-16 h-16 rounded-full bg-white/90 backdrop-blur border-2 border-kelloggs-red text-kelloggs-red hover:bg-kelloggs-red hover:text-white transition-all shadow-xl items-center justify-center transform hover:scale-105"
               onClick={scrollPrev}
           >
-             <FaArrowLeft size={32} strokeWidth={2.5} />
+             <FaArrowLeft size={34} strokeWidth={2.5} />
           </button>
           
           <button
               className="absolute right-4 top-1/2 -translate-y-1/2 z-20 hidden lg:flex w-16 h-16 rounded-full bg-white/90 backdrop-blur border-2 border-kelloggs-red text-kelloggs-red hover:bg-kelloggs-red hover:text-white transition-all shadow-xl items-center justify-center transform hover:scale-105"
               onClick={scrollNext}
           >
-             <FaArrowRight size={32} strokeWidth={2.5} />
+             <FaArrowRight size={34} strokeWidth={2.5} />
           </button>
 
           {/* Pagination Dots & Navigation (Mobile/Tablet Friendly) */}

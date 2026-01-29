@@ -25,12 +25,14 @@ const ScholarshipForm = ({ data,siteSettings }) => {
 
 
     return (
-        <section className="scholarship">
-
-            <div className="container">
-                <div className="hang-monkey"><img src={data.hangingMonkey.url} alt='' /></div>
-                {/* LEFT BRAND COLUMN */}
-                <KelloggIcon data={siteSettings} />
+        <div className="scholarship-wrapper" style={{ position: 'relative', overflow: 'visible' }}>
+            {/* Monkey outside section so it's not clipped */}
+            <div className="hang-monkey"><img src={data.hangingMonkey.url} alt='' /></div>
+            
+            <section className="scholarship">
+                <div className="container">
+                    {/* LEFT BRAND COLUMN */}
+                    <KelloggIcon data={siteSettings} />
 
                 {/* FORM + CONTENT */}
                 <div className="content">
@@ -118,9 +120,10 @@ const ScholarshipForm = ({ data,siteSettings }) => {
                             <img src={data.groupKellogs?.url} alt="group" />
                         </div>
                     </div>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     );
 };
 

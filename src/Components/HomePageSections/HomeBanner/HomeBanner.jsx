@@ -76,10 +76,41 @@ const HomeBanner = () => {
   return (
     <div className="relative min-h-screen xl-wide:min-h-0 xl-wide:h-[900px] bg-kelloggs-red overflow-visible xl-wide:overflow-hidden w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
       <style>{`
+        /* 90% scale and below (viewport 2000px+) - move kid and clouds to the right */
+        @media (min-width: 2000px) and (max-width: 2199px) {
+            .hero-image-zoom-fix {
+                transform: translateX(15%) !important;
+            }
+            .cloud-zoom-fix {
+                transform: translateX(40%) !important;
+            }
+            .cloud-right-zoom-fix {
+                transform: translateX(100%) scaleX(-1) !important;
+            }
+        }
+        /* 80% scale (viewport ~2200-2599px) */
+        @media (min-width: 2200px) and (max-width: 2599px) {
+            .hero-image-zoom-fix {
+                transform: translateX(22%) !important;
+            }
+            .cloud-zoom-fix {
+                transform: translateX(50%) !important;
+            }
+            .cloud-right-zoom-fix {
+                transform: translateX(130%) scaleX(-1) !important;
+            }
+        }
+        /* 67% scale and below (viewport 2600px+) */
         @media (min-width: 2600px) {
             .hero-image-zoom-fix {
+                transform: translateX(30%) !important;
                 max-height: 850px !important;
-                max-width: 75% !important;
+            }
+            .cloud-zoom-fix {
+                transform: translateX(25%) !important;
+            }
+            .cloud-right-zoom-fix {
+                transform: translateX(160%) scaleX(-1) !important;
             }
         }
         @media (min-width: 960px) and (max-width: 1045px) {
@@ -238,6 +269,7 @@ const HomeBanner = () => {
               {/* Clouds - DESKTOP ONLY */}
               {/* Clouds - RESPONSIVE */}
               <Cloud className="
+                cloud-right-zoom-fix
                 block
                 top-[10%] right-[5%] w-[18%] 
                 sm:top-[15%] sm:right-[10%] sm:w-[15%]
@@ -246,6 +278,7 @@ const HomeBanner = () => {
               " />
 
               <Cloud className="
+                cloud-zoom-fix
                 block
                 top-[20%] left-[5%] w-[15%]
                 sm:top-[25%] sm:left-[8%] sm:w-[12%]
