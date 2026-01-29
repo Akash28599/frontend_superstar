@@ -4,9 +4,12 @@ import { useEffect, useState } from 'react';
 import { LayoutComponent } from './Layouts/Layout';
 import { API_CONFIG } from './common/config';
 
+import LoadingSpinner from './Components/Common/LoadingSpinner';
+
 function App() {
   const [settingsData, setSettingsData] = useState(null);
   const [scale, setScale] = useState(window.devicePixelRatio);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const handleResize = () => {
@@ -15,8 +18,17 @@ function App() {
 
     window.addEventListener("resize", handleResize);
 
+    const handleLoad = () => setLoading(false);
+
+    if (document.readyState === 'complete') {
+      setLoading(false);
+    } else {
+      window.addEventListener('load', handleLoad);
+    }
+
     return () => {
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener('load', handleLoad);
     };
   }, []);
   const is100PercentScale = scale === 1;
@@ -35,6 +47,10 @@ function App() {
     };
     getFooterData();
   }, []);
+
+  if (loading) {
+    return <div className="h-screen w-full flex items-center justify-center bg-white"><LoadingSpinner /></div>
+  }
 
   return (
     <div className="App">

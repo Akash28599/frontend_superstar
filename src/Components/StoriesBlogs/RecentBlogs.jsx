@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { FaRegHeart } from "react-icons/fa";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { MdComment } from "react-icons/md";
+import LoadingSpinner from "../Common/LoadingSpinner";
 
 const RecentBlogs = ({ id, }) => {
     const [posts, setPosts] = useState([]);
@@ -124,7 +125,7 @@ const RecentBlogs = ({ id, }) => {
                     See All
                 </h3>
             </div>
-            {loading && <p className="mt-2 text-sm text-gray-500">Loading...</p>}
+            {loading && <LoadingSpinner />}
 
             {!loading && (
                 <div

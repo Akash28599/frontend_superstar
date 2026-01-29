@@ -8,6 +8,8 @@ import WaitlistSection from '../Components/ClubPage/WaitlistSection';
 import OpportunitiesSection from '../Components/ClubPage/OpportunitiesSection';
 import { API_CONFIG } from '../common/config';
 
+import LoadingSpinner from '../Components/Common/LoadingSpinner';
+
 const ClubPage = () => {
     const [pageData, setPageData] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -31,7 +33,7 @@ const ClubPage = () => {
         fetchData();
     }, []);
 
-    if (loading) return <div className="min-h-screen flex items-center justify-center text-kelloggs-red font-kelloggs text-2xl">Loading...</div>;
+    if (loading) return <LoadingSpinner />;
     if (!pageData) return null;
 
     return (

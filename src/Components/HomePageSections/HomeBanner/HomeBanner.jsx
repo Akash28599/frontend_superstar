@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { API_CONFIG } from '../../../common/config';
 
+import LoadingSpinner from '../../Common/LoadingSpinner';
+
 const HomeBanner = () => {
   const [banner, setBanner] = useState(null);
   const [cloudImage, setCloudImage] = useState(null);
@@ -51,7 +53,7 @@ const HomeBanner = () => {
         .catch(err => console.log("Star fetch error", err));
   }, []);
 
-  if (loading) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">Loading...</div>;
+  if (loading) return <LoadingSpinner />;
   if (!banner) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">No banner data</div>;
 
   const logoImage =
@@ -74,7 +76,7 @@ const HomeBanner = () => {
     );
 
   return (
-    <div className="relative min-h-screen xl-wide:min-h-0 xl-wide:h-[900px] bg-kelloggs-red overflow-visible xl-wide:overflow-hidden w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
+    <div className="home-banner-layout-target relative min-h-screen xl-wide:min-h-[900px] xl-wide:h-auto bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
       <style>{`
         /* 90% scale and below (viewport 2000px+) - move kid and clouds to the right */
         @media (min-width: 2000px) and (max-width: 2199px) {
@@ -113,10 +115,33 @@ const HomeBanner = () => {
                 transform: translateX(160%) scaleX(-1) !important;
             }
         }
-        @media (min-width: 960px) and (max-width: 1045px) {
-            .hero-image-zoom-fix {
-                transform: translateX(5%) !important;
-            }
+        @media (min-width: 960px) and (max-width: 1800px) and (max-aspect-ratio: 4/3) {
+             .home-banner-layout-target {
+                 min-height: 70vh !important;
+                 max-width: 90% !important;
+                 overflow: visible !important;
+             }
+             .hero-image-zoom-fix {
+                 transform: translateX(15%) !important;
+                 max-height: 85vh !important;
+                 max-width: 70% !important;
+             }
+             .left-section-fix {
+                 max-width: 40% !important;
+             }
+             .star-zoom-fix {
+                 left: -10% !important;
+                 bottom: -15% !important;
+             }
+             .cloud-zoom-fix {
+                 top: 10% !important;
+                 left: 33% !important;
+             }
+             .cloud-right-zoom-fix {
+                 right: 0% !important;
+                 top: 35% !important;
+                 transform: scaleX(-1) !important;
+             }
         }
       `}</style>
       
@@ -165,10 +190,10 @@ const HomeBanner = () => {
         <div className={`
             flex-1 z-[20] 
             flex flex-col justify-center items-start min-[960px]:self-center
-            w-full min-[960px]:max-w-[50%]
+            w-full min-[960px]:max-w-[50%] min-[1600px]:max-w-[50%] min-[2000px]:max-w-[50%]
             px-4 sm:px-6 
-            min-[960px]:pl-[12%]
-            xl-wide:pl-[12%]
+            min-[960px]:pl-[15%]
+            xl-wide:pl-[15%]
             pb-8 pt-10
             sm:pb-12 sm:pt-14
             md:pb-16 md:pt-16
@@ -262,7 +287,7 @@ const HomeBanner = () => {
                     xl-wide:h-[50rem] xl-wide:max-h-[50rem]
                     min-w-[12.5rem] sm:min-w-[18.75rem]
                     min-[960px]:min-w-[25rem] min-[1150px]:min-w-[31.25rem]
-                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-[2%] min-[2200px]:mr-[2%] mb-0
+                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-[-2%] min-[2200px]:mr-[2%] mb-0
                 `} 
               />
               
@@ -273,7 +298,7 @@ const HomeBanner = () => {
                 block
                 top-[10%] right-[5%] w-[18%] 
                 sm:top-[15%] sm:right-[10%] sm:w-[15%]
-                min-[960px]:top-[50%] min-[960px]:right-[10%] min-[1200px]:right-[21%] min-[1600px]:right-[17%] min-[2500px]:right-[10%] min-[960px]:w-[14%] 
+                min-[960px]:top-[50%] min-[960px]:right-[10%] min-[1200px]:right-[21%] min-[1600px]:right-[13%] min-[2500px]:right-[10%] min-[960px]:w-[14%] 
                 z-[3] opacity-90 scale-x-[-1]
               " />
 

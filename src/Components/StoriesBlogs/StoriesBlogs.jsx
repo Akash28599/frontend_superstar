@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaRegHeart } from "react-icons/fa";
+import LoadingSpinner from '../Common/LoadingSpinner';
 
 const StoriesBlogs = ({ type = 'blogs' }) => {
     const [posts, setPosts] = useState([]);
@@ -71,7 +72,7 @@ const StoriesBlogs = ({ type = 'blogs' }) => {
 
             {/* List */}
             {loading ? (
-                <div className="flex justify-center py-20">Loading...</div>
+                <div className="flex justify-center py-20"><LoadingSpinner /></div>
             ) : (
                 <>
                     <div className="space-y-8">
