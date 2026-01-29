@@ -13,8 +13,8 @@ const OurProducts = () => {
   const isMacBook = screenWidth >= 1440 && screenWidth < 1920;
   const isSmallScreen = screenWidth < 1200;
   const isMediumScreen = screenWidth >= 1200 && screenWidth < 1400;
-  const is200Scale = screenWidth < 1200 && screenWidth >= 1024;
-  const isMobile = screenWidth < 1024; // Mobile & Tablet Breakpoint
+  const is200Scale = screenWidth < 1200 && screenWidth >= 960;
+  const isMobile = screenWidth < 960; // Mobile & Tablet Breakpoint
   const isFirefox = typeof navigator !== "undefined" && navigator.userAgent.toLowerCase().includes("firefox");
 
   useEffect(() => {

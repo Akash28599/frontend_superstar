@@ -74,7 +74,7 @@ const HomeBanner = () => {
     );
 
   return (
-    <div className="relative min-h-screen bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-20 sm:pt-24 md:pt-28">
+    <div className="relative min-h-screen xl-wide:min-h-0 xl-wide:h-[900px] bg-kelloggs-red overflow-visible xl-wide:overflow-hidden w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
       <style>{`
         @media (min-width: 2600px) {
             .hero-image-zoom-fix {
@@ -103,12 +103,12 @@ const HomeBanner = () => {
             src={logoImage} 
             alt="Logo" 
             className="
-                object-contain rounded-[12px] sm:rounded-[16px]
-                w-[28px] h-[50px]
-                xxs:w-[35px] xxs:h-[60px]
-                sm:w-[45px] sm:h-[80px]
-                tablet:w-[65px] tablet:h-[110px]
-                wide:w-[90px] wide:h-[140px]
+                object-contain rounded-[0.75rem] sm:rounded-[1rem]
+                w-[2.25rem] h-[4rem]
+                xxs:w-[2.5rem] xxs:h-[4.375rem]
+                sm:w-[2.8rem] sm:h-[5rem]
+                tablet:w-[4rem] tablet:h-[6.875rem]
+                wide:w-[5.6rem] wide:h-[8.75rem]
             " 
           />
         </div>
@@ -117,31 +117,30 @@ const HomeBanner = () => {
       {/* Main Content Area - RESPONSIVE LAYOUT */}
       <div className="
         h-auto flex-1 
-        flex flex-col-reverse lg:flex-row 
-        items-center lg:items-end 
+        flex flex-col-reverse min-[960px]:flex-row 
+        items-center min-[960px]:items-center
         justify-between 
         relative mx-auto w-full
-        px-4 lg:px-0
-        max-w-full xl-wide:max-w-[1920px]
+        px-4 min-[960px]:px-0
+        max-w-full xl-wide:max-w-[87.5rem]
       ">
         
         {/* Left Section - Text Content */}
         <div className={`
             flex-1 z-[20] 
-            flex flex-col justify-center items-start
-            w-full lg:w-auto
+            flex flex-col justify-center items-start min-[960px]:self-center
+            w-full min-[960px]:max-w-[50%]
             px-4 sm:px-6 
-            lg:pl-[8%]
-            xl:pl-[10%]
-            wide:pl-[12%]
+            min-[960px]:pl-[12%]
+            xl-wide:pl-[12%]
             pb-8 pt-10
             sm:pb-12 sm:pt-14
             md:pb-16 md:pt-16
-            lg:pb-12 lg:pt-28
-            ${isEdge ? 'lg:pb-[10vh] lg:pt-[23vh]' : 'lg:pb-[12vh] lg:pt-[24vh]'}
+            min-[960px]:pb-12 min-[960px]:pt-28
+            xl-wide:pt-28 xl-wide:pb-12
         `}>
               {/* Badge - reduced bottom margin */}
-              <div className="mb-3 xxs:mb-4 sm:mb-5 md:mb-6 lg:mb-[1.5rem] bg-kelloggs-gold py-1.5 xxs:py-2 px-3 xxs:px-4 md:py-[0.6rem] md:px-[1.5rem] tablet:py-[0.8rem] tablet:px-[2rem] rounded-full inline-flex items-center justify-center shadow-md">
+              <div className="mb-3 xxs:mb-4 sm:mb-5 md:mb-6 min-[960px]:mb-[1.5rem] bg-kelloggs-gold py-1.5 xxs:py-2 px-3 xxs:px-4 md:py-[0.6rem] md:px-[1.5rem] tablet:py-[0.8rem] tablet:px-[2rem] rounded-full inline-flex items-center justify-center shadow-md">
                 <h3 className={`
                     m-0 font-medium leading-none tracking-normal text-kelloggs-red whitespace-nowrap
                     text-xs xxs:text-sm sm:text-base 
@@ -153,7 +152,7 @@ const HomeBanner = () => {
 
               {/* H1 Title - proper line-height for multi-line heading */}
               <h1 className={`
-                font-bold text-white text-left mb-4 xxs:mb-5 sm:mb-6 md:mb-8 lg:mb-[2rem] 
+                font-bold text-white text-left mb-4 xxs:mb-5 sm:mb-6 md:mb-8 min-[960px]:mb-[2rem] 
                 leading-[1.15] sm:leading-[1.12] md:leading-[1.08]
                 text-2xl xxs:text-3xl sm:text-4xl 
                 ${isEdge ? 'md:text-[clamp(3.5rem,5vw,6rem)]' : 'md:text-[clamp(3rem,4.5vw,5.5rem)]'}
@@ -174,7 +173,7 @@ const HomeBanner = () => {
 
               {/* Description - proper line spacing for readability */}
               <p className={`
-                text-white font-medium leading-[1.6] sm:leading-[1.55] md:leading-[1.5] mb-5 xxs:mb-6 sm:mb-8 md:mb-10 lg:mb-[2.5rem] text-left max-w-none
+                text-white font-medium leading-[1.6] sm:leading-[1.55] md:leading-[1.5] mb-5 xxs:mb-6 sm:mb-8 md:mb-10 min-[960px]:mb-[2.5rem] text-left max-w-none
                 text-xs xxs:text-sm sm:text-base 
                 ${isEdge ? 'md:text-[clamp(1.2rem,1.7vw,1.8rem)]' : 'md:text-[clamp(1rem,1.5vw,1.6rem)]'}
               `}>
@@ -195,8 +194,8 @@ const HomeBanner = () => {
                 Play Now
                 <div 
                     className="
-                        w-6 h-6 sm:w-8 sm:h-8 md:w-[clamp(24px,2.5vw,36px)] md:h-[clamp(24px,2.5vw,36px)]
-                        rounded-full flex items-center justify-center ml-2 md:ml-[clamp(8px,0.8vw,12px)]
+                        w-6 h-6 sm:w-8 sm:h-8 md:w-[clamp(1.5rem,2.5vw,2.25rem)] md:h-[clamp(1.5rem,2.5vw,2.25rem)]
+                        rounded-full flex items-center justify-center ml-2 md:ml-[clamp(0.5rem,0.8vw,0.75rem)]
                         bg-gradient-to-b from-[#ffb366] to-[#ff8a2b]
                         shadow-[2px_3px_0px_#F60945,0_4px_12px_rgba(0,0,0,0.1)]
                         transition-all duration-300
@@ -210,7 +209,7 @@ const HomeBanner = () => {
         </div>
 
         {/* Right Section / Image Wrapper - RESPONSIVE */}
-        <div className="flex-1 h-full flex justify-center lg:justify-end items-end relative z-[5] w-full lg:w-auto mt-4 lg:mt-0">
+        <div className="flex-1 min-[960px]:flex-[1.6] min-[960px]:absolute min-[960px]:top-0 min-[960px]:bottom-0 min-[960px]:right-0 h-full flex justify-center min-[960px]:justify-end items-end relative z-[5] w-full min-[960px]:w-auto mt-4 min-[960px]:mt-0">
           {heroImage && (
             <>
               <img 
@@ -219,14 +218,15 @@ const HomeBanner = () => {
                 className={`
                     hero-image-zoom-fix
                     relative object-contain object-bottom z-[10]
-                    max-w-[95%] lg:max-w-none
+                    max-w-[95%] min-[960px]:max-w-full
                     w-auto
-                    h-[40vh] sm:h-[50vh] md:h-[70vh]
-                    min-h-[280px] sm:min-h-[350px]
-                    ${isEdge ? 'lg:h-[clamp(72vh,96vh,108vh)]' : 'lg:h-[clamp(80vh,115vh,130vh)]'}
-                    min-w-[200px] sm:min-w-[300px]
-                    lg:min-w-[400px]
-                    mr-0 lg:mr-[5%] mb-0
+                    h-[40vh] sm:h-[50vh] md:h-[65vh]
+                    min-h-[17.5rem] sm:min-h-[21.8rem] min-[960px]:min-h-[31.25rem] min-[1150px]:min-h-[40.6rem]
+                    ${isEdge ? 'min-[960px]:h-[clamp(500px,80vh,95vh)] min-[1150px]:h-[clamp(650px,85vh,95vh)]' : 'min-[960px]:h-[clamp(500px,80vh,95vh)] min-[1150px]:h-[clamp(650px,90vh,100vh)]'}
+                    xl-wide:h-[50rem] xl-wide:max-h-[50rem]
+                    min-w-[12.5rem] sm:min-w-[18.75rem]
+                    min-[960px]:min-w-[25rem] min-[1150px]:min-w-[31.25rem]
+                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-[2%] min-[2200px]:mr-[2%] mb-0
                 `} 
               />
               
@@ -236,15 +236,15 @@ const HomeBanner = () => {
                 block
                 top-[10%] right-[5%] w-[18%] 
                 sm:top-[15%] sm:right-[10%] sm:w-[15%]
-                lg:top-[50%] lg:right-[10%] lg:w-[14%] 
-                z-[3] opacity-90
+                min-[960px]:top-[50%] min-[960px]:right-[10%] min-[1200px]:right-[21%] min-[1600px]:right-[17%] min-[2500px]:right-[10%] min-[960px]:w-[14%] 
+                z-[3] opacity-90 scale-x-[-1]
               " />
 
               <Cloud className="
                 block
                 top-[20%] left-[5%] w-[15%]
                 sm:top-[25%] sm:left-[8%] sm:w-[12%]
-                lg:top-[20%] lg:left-[5%] lg:w-[8%]
+                min-[960px]:top-[5%] min-[960px]:left-[2%] lg:top-[8%] lg:left-[5%] min-[1150px]:left-[4%] min-[1150px]:top-[10%] min-[1600px]:top-[5%] min-[2500px]:left-[20%] min-[2500px]:top-[10%] min-[960px]:w-[8%]
                 z-[4] opacity-90
                 hidden sm:block
               " />
@@ -255,18 +255,19 @@ const HomeBanner = () => {
         {/* Floating Star - DESKTOP OPTIMIZED */}
         {starImage && (
             <div className="
-                absolute pointer-events-none z-[25] -rotate-12
+                absolute pointer-events-none z-[10] -rotate-12
                 hidden sm:block
-                bottom-[-10%] left-[-5%]
-                sm:bottom-[-15%] sm:left-[-3%]
-                md:bottom-[-20%] md:left-[-5%]
-                tablet:bottom-[-30%] tablet:left-[-0%]
-                w-[12vw] min-w-[120px] max-w-[250px]
-                md:w-[15vw] md:min-w-[180px] md:max-w-[350px]
+                bottom-[-12%] left-[1%]
+                sm:bottom-[-15%] sm:left-[1%]
+                md:bottom-[-20%] md:left-[-1%]
+                tablet:bottom-[-25%] tablet:left-[1%]
+                w-[12vw] min-w-[7.5rem] max-w-[15.6rem]
+                md:w-[15vw] md:min-w-[11.25rem] md:max-w-[21.8rem]
             ">
                 <img src={starImage} alt="star" className="w-full h-auto drop-shadow-xl" />
             </div>
         )}
+
       </div>
 
     </div>

@@ -7,6 +7,7 @@ import ExamPage from '../Components/QuizRegistration/ExamPage';
 import Instructions from '../Components/QuizRegistration/Instructions';
 import ThankYou from '../Components/QuizRegistration/ThankYou';
 import ClubPage from '../Pages/ClubPage';
+import GamesPage from '../Pages/GamesPage';
 import StoriesBlogs from '../Components/StoriesBlogs/StoriesBlogs';
 import BlogDetail from '../Components/StoriesBlogs/BlogDetail';
 import Navbar from './Navbar';
@@ -46,6 +47,7 @@ export function LayoutComponent({ settingsData, dpr }) {
         <Route path='/' element={<HomePage dpr={dpr} />} />
         <Route path='/scholarship' element={<ScholarshipPage settingsData={settingsData} />} />
         <Route path='/club' element={<ClubPage />} />
+        <Route path='/games' element={<GamesPage />} />
         <Route path='/quiz' element={<QuizPage />} />
         <Route path='/past-winners' element={<PastWinners />} />
         <Route path='/exam-page' element={<ExamPage />} />
