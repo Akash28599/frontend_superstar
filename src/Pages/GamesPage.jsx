@@ -1,6 +1,3 @@
-import React from 'react';
-import { COLORS } from '../common/config';
-
 const GamesPage = () => {
     return (
         <div className="min-h-screen bg-white pt-[120px] pb-20 px-4 flex items-center justify-center relative overflow-hidden">
