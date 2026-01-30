@@ -77,95 +77,6 @@ const HomeBanner = () => {
 
   return (
     <div className="home-banner-layout-target relative min-h-[750px] xl-wide:min-h-[900px] xl-wide:h-auto bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
-      <style>{`
-        /* 90% scale (viewport 1850px - 2225px) 
-           - Case 1: > 1000px height (zoomed out / tall)
-           - Case 2: > 2000px width (wide screens like 2160px, regardless of height) 
-        */
-        @media (min-width: 1850px) and (max-width: 2225px) and (min-height: 1000px), 
-               (min-width: 2000px) and (max-width: 2225px) {
-            .hero-image-zoom-fix {
-                transform: translateX(30%) !important;
-            }
-            .cloud-zoom-fix {
-                transform: translateX(45%) !important;
-                top: 5% !important;
-            }
-            .cloud-right-zoom-fix {
-                right: 2% !important;
-                transform: translateX(60%) scaleX(-1) !important;
-            }
-        }
-        /* 80% scale (viewport 2226px - 2599px) */
-        @media (min-width: 2226px) and (max-width: 2599px) {
-            .hero-image-zoom-fix {
-                transform: translateX(22%) !important;
-            }
-            .cloud-zoom-fix {
-                transform: translateX(50%) !important;
-            }
-            .cloud-right-zoom-fix {
-                transform: translateX(130%) scaleX(-1) !important;
-            }
-        }
-        /* 67% scale and below (viewport 2600px+) */
-        @media (min-width: 2600px) {
-            .hero-image-zoom-fix {
-                transform: translateX(30%) !important;
-                max-height: 850px !important;
-            }
-            .cloud-zoom-fix {
-                transform: translateX(65%) !important;
-            }
-            .cloud-right-zoom-fix {
-                transform: translateX(160%) scaleX(-1) !important;
-            }
-        }
-        @media (min-width: 960px) and (max-width: 2150px) and (max-aspect-ratio: 4/3) {
-             .home-banner-layout-target {
-                 min-height: 70vh !important;
-                 max-width: 90% !important;
-                 overflow: visible !important;
-             }
-             .hero-image-zoom-fix {
-                 transform: translateX(15%) !important;
-                 max-height: 85vh !important;
-                 max-width: 70% !important;
-             }
-             .left-section-fix {
-                 max-width: 40% !important;
-             }
-             .star-zoom-fix {
-                 left: -10% !important;
-                 bottom: -15% !important;
-             }
-             .cloud-zoom-fix {
-                 top: 10% !important;
-                 left: 33% !important;
-             }
-             .cloud-right-zoom-fix {
-                 right: 0% !important;
-                 top: 35% !important;
-                 transform: scaleX(-1) !important;
-             }
-        }
-        
-        /* Specific fix for 1200px - 1500px overlap */
-        @media (min-width: 1200px) and (max-width: 1500px) {
-             .hero-image-zoom-fix {
-                 transform: translateX(10%) !important;
-                 max-width: 90% !important;
-                 max-height: 80vh !important;
-             }
-             .cloud-zoom-fix {
-                 top: 5% !important;
-             }
-             .cloud-right-zoom-fix {
-                 right: 10% !important;
-             }
-        }
-      `}</style>
-      
       {/* Logo - DESKTOP OPTIMIZED - z-50 to stay above navbar dropdown */}
       {logoImage && (
         <div className="
@@ -196,32 +107,26 @@ const HomeBanner = () => {
         </div>
       )}
 
-      {/* Main Content Area - RESPONSIVE LAYOUT */}
+      {/* Main Content Area - ROBUST GRID LAYOUT */}
       <div className="
         h-auto flex-1 
-        flex flex-col-reverse min-[960px]:flex-row 
-        items-center min-[960px]:items-center
-        justify-between 
+        grid grid-cols-1 min-[960px]:grid-cols-[45%_55%]
+        items-end
         relative mx-auto w-full
-        px-4 min-[960px]:px-0
-        max-w-full xl-wide:max-w-[87.5rem]
+        max-w-full xl-wide:max-w-[100rem]
       ">
         
         {/* Left Section - Text Content */}
         <div className={`
-            flex-1 z-[20] 
-            flex flex-col justify-center items-start min-[960px]:self-center
-            w-full min-[960px]:max-w-[50%] min-[1600px]:max-w-[50%] min-[2000px]:max-w-[50%]
-            px-4 sm:px-6 
-            min-[960px]:pl-[15%]
-            xl-wide:pl-[15%]
-            pb-8 pt-10
-            sm:pb-12 sm:pt-14
-            md:pb-16 md:pt-16
-            min-[960px]:pb-12 min-[960px]:pt-28
-            xl-wide:pt-28 xl-wide:pb-12
+            flex flex-col justify-center items-start 
+            z-[20] 
+            w-full 
+            px-6 sm:px-10
+            min-[960px]:pl-[25%] min-[960px]:pr-0
+            pb-12 pt-28 min-[960px]:pb-24 min-[960px]:pt-0
+            self-center
         `}>
-              {/* Badge - reduced bottom margin */}
+              {/* Badge */}
               <div className="mb-3 xxs:mb-4 sm:mb-5 md:mb-6 min-[960px]:mb-[1.5rem] bg-kelloggs-gold py-1.5 xxs:py-2 px-3 xxs:px-4 md:py-[0.6rem] md:px-[1.5rem] tablet:py-[0.8rem] tablet:px-[2rem] rounded-full inline-flex items-center justify-center shadow-md">
                 <h3 className={`
                     m-0 font-medium leading-none tracking-normal text-kelloggs-red whitespace-nowrap
@@ -232,7 +137,7 @@ const HomeBanner = () => {
                 </h3>
               </div>
 
-              {/* H1 Title - proper line-height for multi-line heading */}
+              {/* H1 Title */}
               <h1 className={`
                 font-bold text-white text-left mb-4 xxs:mb-5 sm:mb-6 md:mb-8 min-[960px]:mb-[2rem] 
                 leading-[1.15] sm:leading-[1.12] md:leading-[1.08]
@@ -253,7 +158,7 @@ const HomeBanner = () => {
                 )}
               </h1>
 
-              {/* Description - proper line spacing for readability */}
+              {/* Description */}
               <p className={`
                 text-white font-medium leading-[1.6] sm:leading-[1.55] md:leading-[1.5] mb-5 xxs:mb-6 sm:mb-8 md:mb-10 min-[960px]:mb-[2.5rem] text-left max-w-none
                 text-xs xxs:text-sm sm:text-base 
@@ -262,7 +167,7 @@ const HomeBanner = () => {
                 {banner.description}
               </p>
 
-              {/* Button - DESKTOP OPTIMIZED with improved mobile sizing */}
+              {/* Button */}
               <button
                 className={`
                     rounded-full border-none font-bold inline-flex items-center cursor-pointer transition-all duration-300 font-kelloggs shadow-lg
@@ -290,64 +195,50 @@ const HomeBanner = () => {
               </button>
         </div>
 
-        {/* Right Section / Image Wrapper - RESPONSIVE */}
-        <div className="flex-1 min-[960px]:flex-[1.6] min-[960px]:absolute min-[960px]:top-0 min-[960px]:bottom-0 min-[960px]:right-0 h-full flex justify-center min-[960px]:justify-end items-end relative z-[5] w-full min-[960px]:w-auto mt-4 min-[960px]:mt-0">
+        {/* Right Section / Image Wrapper - GRID ITEM */}
+        <div className="relative w-full h-full flex items-end justify-center min-[960px]:justify-end min-[960px]:pr-0 z-[5]">
           {heroImage && (
             <>
+              {/* Kid Image */}
               <img 
                 src={heroImage} 
                 alt="Hero" 
                 className={`
-                    hero-image-zoom-fix
-                    relative object-contain object-bottom z-[10]
-                    max-w-[95%] min-[960px]:max-w-full
-                    w-auto
-                    h-[40vh] sm:h-[50vh] md:h-[65vh]
-                    min-h-[17.5rem] sm:min-h-[21.8rem] min-[960px]:min-h-[31.25rem] min-[1150px]:min-h-[40.6rem]
-                    ${isEdge ? 'min-[960px]:h-[clamp(500px,80vh,95vh)] min-[1150px]:h-[clamp(650px,85vh,95vh)]' : 'min-[960px]:h-[clamp(500px,80vh,95vh)] min-[1150px]:h-[clamp(650px,90vh,100vh)]'}
-                    xl-wide:h-[50rem] xl-wide:max-h-[50rem]
-                    min-w-[12.5rem] sm:min-w-[18.75rem]
-                    min-[960px]:min-w-[25rem] min-[1150px]:min-w-[31.25rem]
-                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-0 min-[1600px]:right-[5%] min-[2200px]:mr-[2%] mb-0
+                    relative z-[10] object-contain object-bottom
+                    w-auto max-w-full
+                    h-auto max-h-[50vh] min-[960px]:max-h-[110vh]
+                    min-[1800px]:max-h-[110vh]
+                    min-[960px]:mr-[10%]
                 `} 
               />
               
-              {/* Clouds - DESKTOP ONLY */}
-              {/* Clouds - RESPONSIVE */}
+              {/* Clouds - Positioned Relative to this Column */}
               <Cloud className="
-                cloud-right-zoom-fix
-                block
-                top-[10%] right-[5%] w-[18%] 
-                sm:top-[15%] sm:right-[10%] sm:w-[15%]
-                min-[960px]:top-[50%] min-[960px]:right-[10%] min-[1200px]:right-[21%] min-[1600px]:right-[13%] min-[2500px]:right-[10%] min-[960px]:w-[14%] 
-                z-[3] opacity-90 scale-x-[-1]
+                absolute block
+                top-[10%] left-[5%] w-[11%]
+                min-[960px]:top-[15%] min-[960px]:left-[-5%] min-[1400px]:left-[0%]
+                z-[4] opacity-90
               " />
 
               <Cloud className="
-                cloud-zoom-fix
-                block
-                top-[20%] left-[5%] w-[15%]
-                sm:top-[25%] sm:left-[8%] sm:w-[12%]
-                min-[960px]:top-[5%] min-[960px]:left-[2%] lg:top-[8%] lg:left-[5%] min-[1150px]:left-[4%] min-[1150px]:top-[10%] min-[1600px]:top-[5%] min-[2500px]:left-[20%] min-[2500px]:top-[10%] min-[960px]:w-[8%]
-                z-[4] opacity-90
-                hidden sm:block
+                absolute block
+                top-[15%] right-[5%] w-[16%]
+                min-[960px]:top-[45%] min-[960px]:right-[10%] min-[1800px]:right-[15%]
+                z-[3] opacity-90 scale-x-[-1]
               " />
             </>
           )}
         </div>
 
-        {/* Floating Star - DESKTOP OPTIMIZED */}
+        {/* Floating Star */}
         {starImage && (
             <div className="
                 absolute pointer-events-none z-[10] -rotate-12
                 hidden sm:block
                 bottom-[-12%] left-[1%]
                 sm:bottom-[-15%] sm:left-[1%]
-                md:bottom-[-20%] md:left-[-1%]
-                tablet:bottom-[-25%] tablet:left-[1%]
+                md:bottom-[-20%] md:left-[1%]
                 w-[12vw] min-w-[7.5rem] max-w-[15.6rem]
-                md:w-[15vw] md:min-w-[11.25rem] md:max-w-[21.8rem]
-                xl-wide:left-[-14%]
             ">
                 <img src={starImage} alt="star" className="w-full h-auto drop-shadow-xl" />
             </div>

@@ -84,7 +84,7 @@ const CocoBanner = () => {
             relative flex flex-col items-center justify-center text-center 
             w-full max-w-[90%] md:max-w-[80%] lg:max-w-[55%] 
             z-30 px-4 mx-auto
-            mt-[5rem] md:mt-[6.25rem] lg:mt-0 
+            mt-[10rem] md:mt-[6.25rem] lg:mt-12 lg:pl-[2%]
             lg:ml-[50%] lg:-translate-x-1/2
           ">
             <h1 className="
