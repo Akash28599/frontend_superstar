@@ -36,7 +36,7 @@ export default function HomePage({dpr}) {
                     <OurProducts />
                 </div>
                 {/* <TrendingStories/> */}
-                <div style={{ paddingTop: '80px', paddingBottom: '60px' }}>
+                <div style={{ paddingBottom: '60px' }}>
                     <PrintableGames />
                 </div>
                

@@ -44,6 +44,6 @@ const Roadmap = ({ data }) => {
 export default Roadmap
 
 const stepNumberBadge = `size-[55px] rounded-[50%] bg-kelloggs-gold text-[#fff] flex items-center justify-center text-[24px] font-extrabold shrink-0 shadow-[0 6px 15px rgba(255,204,0,0.3)]`
-const stepCardInner= `bg-white p-[25px] rounded-r-[20px] text-left shadow-[0 12px 30px rgba(0,0,0,0.06)] flex-1`
+const stepCardInner= `bg-white p-[25px] rounded-r-[20px] text-left shadow-[0 12px 30px rgba(0,0,0,0.06)] flex-1 transition-all duration-300 ease-in-out hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:rotate-1 cursor-default`
 const stepCardTitle = `m-[0 0 8px] text-[20px] font-bold text-[#333]`
 const stepCardDesc = ` m-0 text-[14px]/[1.5] text-[#666]`

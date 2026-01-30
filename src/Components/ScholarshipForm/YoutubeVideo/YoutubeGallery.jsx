@@ -52,7 +52,7 @@ const YoutubeGallery = () => {
                     className="h-[100vh] w-full"
                     shouldBlur={true}
                     playIconSize='x-large'
-                    isScholarshipPage={true}
+                    isScholarshipPage={false}  
                     customThumbnail={campaignThumb}
                 />
             </div>
@@ -77,7 +77,7 @@ const YoutubeGallery = () => {
 
             {/* Edition Winners */}
             <div className='mb-48'>
-                <h1 className="text-kelloggs-red text-[35px] leading-[45px] font-bold mt-[5%] mb-[2%] ml-[10%] text-left">
+                <h1 className="text-kelloggs-red text-[35px] leading-[45px] font-bold mt-10 mb-6 ml-[10%] text-left">
                     {`${data.editionName} Edition Winners`}
                 </h1>
 
@@ -92,6 +92,7 @@ const YoutubeGallery = () => {
                                 onClick={setActiveVideo}
                                 className="w-full h-full"
                                 playIconSize="mid"
+                                disableImageRadius={true}
                             />
                         </div>
                     ))}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 
-const VideoThumbnail = ({ url, onClick, className, overlayText, shouldBlur = false, playIconSize = 'mid', isScholarshipPage = false, customThumbnail }) => {
+const VideoThumbnail = ({ url, onClick, className, overlayText, shouldBlur = false, playIconSize = 'mid', isScholarshipPage = false, customThumbnail, disableImageRadius = false }) => {
     const [thumb, setThumb] = useState(null)
     const playIcon = '/assetss/youtube-icon.png' // can rename to generic play icon if you want
 
@@ -58,7 +58,7 @@ const VideoThumbnail = ({ url, onClick, className, overlayText, shouldBlur = fal
                 <img
                     src={thumbnailSrc}
                     alt="video thumbnail"
-                    className="w-full h-full object-contain bg-black rounded-2xl"
+                    className={`w-full h-full object-contain bg-black brightness-110 ${disableImageRadius ? 'rounded-none' : 'rounded-2xl'}`}
                 />
             ) : (
                 <div className="w-full h-full bg-gray-800 flex items-center justify-center rounded-2xl text-white">

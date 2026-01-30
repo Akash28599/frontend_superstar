@@ -76,22 +76,28 @@ const HomeBanner = () => {
     );
 
   return (
-    <div className="home-banner-layout-target relative min-h-screen xl-wide:min-h-[900px] xl-wide:h-auto bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
+    <div className="home-banner-layout-target relative min-h-[750px] xl-wide:min-h-[900px] xl-wide:h-auto bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
       <style>{`
-        /* 90% scale and below (viewport 2000px+) - move kid and clouds to the right */
-        @media (min-width: 2000px) and (max-width: 2199px) {
+        /* 90% scale (viewport 1850px - 2225px) 
+           - Case 1: > 1000px height (zoomed out / tall)
+           - Case 2: > 2000px width (wide screens like 2160px, regardless of height) 
+        */
+        @media (min-width: 1850px) and (max-width: 2225px) and (min-height: 1000px), 
+               (min-width: 2000px) and (max-width: 2225px) {
             .hero-image-zoom-fix {
-                transform: translateX(15%) !important;
+                transform: translateX(30%) !important;
             }
             .cloud-zoom-fix {
-                transform: translateX(40%) !important;
+                transform: translateX(45%) !important;
+                top: 5% !important;
             }
             .cloud-right-zoom-fix {
-                transform: translateX(100%) scaleX(-1) !important;
+                right: 2% !important;
+                transform: translateX(60%) scaleX(-1) !important;
             }
         }
-        /* 80% scale (viewport ~2200-2599px) */
-        @media (min-width: 2200px) and (max-width: 2599px) {
+        /* 80% scale (viewport 2226px - 2599px) */
+        @media (min-width: 2226px) and (max-width: 2599px) {
             .hero-image-zoom-fix {
                 transform: translateX(22%) !important;
             }
@@ -109,13 +115,13 @@ const HomeBanner = () => {
                 max-height: 850px !important;
             }
             .cloud-zoom-fix {
-                transform: translateX(25%) !important;
+                transform: translateX(65%) !important;
             }
             .cloud-right-zoom-fix {
                 transform: translateX(160%) scaleX(-1) !important;
             }
         }
-        @media (min-width: 960px) and (max-width: 1800px) and (max-aspect-ratio: 4/3) {
+        @media (min-width: 960px) and (max-width: 2150px) and (max-aspect-ratio: 4/3) {
              .home-banner-layout-target {
                  min-height: 70vh !important;
                  max-width: 90% !important;
@@ -141,6 +147,21 @@ const HomeBanner = () => {
                  right: 0% !important;
                  top: 35% !important;
                  transform: scaleX(-1) !important;
+             }
+        }
+        
+        /* Specific fix for 1200px - 1500px overlap */
+        @media (min-width: 1200px) and (max-width: 1500px) {
+             .hero-image-zoom-fix {
+                 transform: translateX(10%) !important;
+                 max-width: 90% !important;
+                 max-height: 80vh !important;
+             }
+             .cloud-zoom-fix {
+                 top: 5% !important;
+             }
+             .cloud-right-zoom-fix {
+                 right: 10% !important;
              }
         }
       `}</style>
@@ -287,7 +308,7 @@ const HomeBanner = () => {
                     xl-wide:h-[50rem] xl-wide:max-h-[50rem]
                     min-w-[12.5rem] sm:min-w-[18.75rem]
                     min-[960px]:min-w-[25rem] min-[1150px]:min-w-[31.25rem]
-                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-[-2%] min-[2200px]:mr-[2%] mb-0
+                    mr-0 min-[1200px]:mr-[5%] min-[1600px]:mr-0 min-[1600px]:right-[5%] min-[2200px]:mr-[2%] mb-0
                 `} 
               />
               
