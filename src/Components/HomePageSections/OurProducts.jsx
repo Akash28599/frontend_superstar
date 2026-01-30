@@ -148,7 +148,7 @@ const OurProducts = () => {
 
   const SVG_WIDTH = containerWidth;
   const centerX = containerWidth / 2;
-  const SVG_HEIGHT = is200Scale ? 1600 : (is960 || is1000 || is1024) ? 2000 : 1500
+  const SVG_HEIGHT = is200Scale ? 1600 : (is960 || is1000 || is1024) ? 2000 : (screenWidth > 1850 && screenWidth <= 1900) ? 900 : 1500
   // Vertical layout for mobile
   const positions = isMobile ? {
     product3: { x: centerX, y: 100 }, // Top
