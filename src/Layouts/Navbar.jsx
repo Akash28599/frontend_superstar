@@ -54,17 +54,18 @@ const Navbar = ({ customStyle = {} }) => {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    flexWrap: isMobile ? 'nowrap' : 'nowrap', // Prevent wrapping on desktop to keep pill shape
+    flexWrap: 'nowrap', // Key Rule 1: Never wrap
     gap: isMobile ? '0' : isCompactDesktop ? '5px' : isConstrained ? '10px' : '20px',
     zIndex: 1000,
     backdropFilter: 'blur(10px)',
     width: 'fit-content', 
-    maxWidth: isMobile ? '95vw' : '98vw', // Max width constraint
+    maxWidth: isMobile ? '95vw' : '98vw', 
     transition: 'all 0.3s ease',
     paddingLeft: isMobile ? '16px' : isCompactDesktop ? '16px' : isConstrained ? '24px' : '40px',
     paddingRight: isMobile ? '16px' : isCompactDesktop ? '16px' : isConstrained ? '24px' : '40px',
     flexDirection: isMobile ? 'column' : 'row',
     marginBottom: '0',
+    overflow: 'hidden', // Key Rule 3: Prevent Content From Escaping
     ...customStyle
   };
 
@@ -76,7 +77,7 @@ const Navbar = ({ customStyle = {} }) => {
     letterSpacing: '0%',
     color: '#807D7E',
     textDecoration: 'none',
-    whiteSpace: 'nowrap',
+    whiteSpace: 'nowrap', // Key Rule 5: No wrapping
     padding: isMobile ? '10px 16px' : isCompactDesktop ? '5px 8px' : isConstrained ? '6px 10px' : '8px 14px',
     borderRadius: '16px',
     transition: 'all 0.3s ease',
@@ -84,7 +85,11 @@ const Navbar = ({ customStyle = {} }) => {
     backgroundColor: 'transparent',
     width: isMobile ? '100%' : 'auto',
     textAlign: isMobile ? 'center' : 'left',
-    flexShrink: 0,
+    // Golden Rules for Text
+    minWidth: 0,              // Key Rule 4
+    overflow: 'hidden',       // Key Rule 5
+    textOverflow: 'ellipsis', // Key Rule 5
+    flexShrink: 1,            // Allow text to shrink so truncation happens
   };
 
   const activeItemStyle = {
@@ -109,7 +114,7 @@ const Navbar = ({ customStyle = {} }) => {
     boxShadow: '0 3px 12px rgba(228, 31, 53, 0.25)',
     width: isMobile ? '100%' : 'auto',
     textAlign: 'center',
-    flexShrink: 0,
+    flexShrink: 0, // Key Rule 6: Buttons/Icons never shrink
   };
 
   const ActiveButtonStyle = {
