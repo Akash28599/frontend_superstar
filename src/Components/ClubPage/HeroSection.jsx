@@ -136,7 +136,8 @@ const HeroSection = ({ data }) => {
             className="
   block
   w-[clamp(220px,22vw,45vh)]
-  max-w-none
+  max-w-full
+  shrink
   h-auto
   object-contain
   drop-shadow-2xl
