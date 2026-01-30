@@ -37,7 +37,8 @@ export function LayoutComponent({ settingsData, dpr }) {
           overflow: 'visible',
           position: isHomePage ? 'absolute' : 'relative',
           width: '100%',
-          zIndex: 100,
+          zIndex: 9999,
+          opacity: 1,
         }} className="pl-0 lg:pl-[180px]">
           <Navbar />
         </div>

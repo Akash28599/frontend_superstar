@@ -1,19 +1,19 @@
 @font-face {
-  font-family: 'KelloggsSans';
+  font-family: "Kellogg's Sans";
   src: url('./fonts/kelloggssans-regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'KelloggsSans';
+  font-family: "Kellogg's Sans";
   src: url('./fonts/kelloggssans-italic.otf') format('opentype');
   font-weight: 400;
   font-style: italic;
 }
 
 @font-face {
-  font-family: 'KelloggsSans';
+  font-family: "Kellogg's Sans";
   src: url('./fonts/kelloggssans-bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;

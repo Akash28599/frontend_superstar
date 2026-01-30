@@ -10,8 +10,8 @@ module.exports = {
         'kelloggs-gold': '#FBCA05',
       },
       fontFamily: {
-        'sans': ['"Kellogg\'s Sans"', '"KelloggsSans"', 'Arial', 'sans-serif'],
-        'kelloggs': ['"KelloggsSans"', 'Arial', 'sans-serif'],
+        'sans': ['"Kellogg\'s Sans"', 'Arial', 'sans-serif'],
+        'kelloggs': ['"Kellogg\'s Sans"', 'Arial', 'sans-serif'],
       },
       screens: {
         // Mobile first approach - smallest to largest

@@ -206,7 +206,7 @@ const HomeBanner = () => {
                 className={`
                     relative z-[10] object-contain object-bottom
                     w-auto max-w-full
-                    h-auto max-h-[50vh] min-[960px]:max-h-[110vh]
+                    h-auto max-h-[90vh] min-[960px]:max-h-[110vh]
                     min-[1800px]:max-h-[110vh]
                     min-[960px]:mr-[10%]
                 `} 
@@ -222,7 +222,7 @@ const HomeBanner = () => {
 
               <Cloud className="
                 absolute block
-                top-[15%] right-[5%] w-[16%]
+                top-[35%] right-[5%] w-[16%]
                 min-[960px]:top-[45%] min-[960px]:right-[10%] min-[1800px]:right-[15%]
                 z-[3] opacity-90 scale-x-[-1]
               " />

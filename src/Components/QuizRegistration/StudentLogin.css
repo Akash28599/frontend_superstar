@@ -61,7 +61,7 @@
 }
 
 .sl-input {
-    font-family: "KelloggsSans", Arial, sans-serif;
+    font-family: "Kellogg's Sans", Arial, sans-serif;
     width: 100%;
     padding: 12px;
     border-radius: 10px;
@@ -71,7 +71,7 @@
 }
 
 .sl-btn {
-    font-family: "KelloggsSans", Arial, sans-serif;
+    font-family: "Kellogg's Sans", Arial, sans-serif;
     width: 100%;
     padding: 15px;
     background-color: #F60945;
@@ -101,12 +101,14 @@
         width: 80%;
     }
 }
+
 @media (min-width: 500px)and(max-width: 1000px) {
     .sl-container {
 
         width: 50%;
     }
 }
+
 /* 200% Scale Fix (approx 960px) */
 @media (max-width: 1000px) {
     .sl-container {

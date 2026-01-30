@@ -56,7 +56,7 @@ const Navbar = ({ customStyle = {} }) => {
     justifyContent: 'center',
     flexWrap: 'nowrap', // Key Rule 1: Never wrap
     gap: isMobile ? '0' : isCompactDesktop ? '5px' : isConstrained ? '10px' : '20px',
-    zIndex: 1000,
+    zIndex: 99999,
     backdropFilter: 'blur(10px)',
     width: 'fit-content', 
     maxWidth: isMobile ? '95vw' : '98vw', 
@@ -70,7 +70,7 @@ const Navbar = ({ customStyle = {} }) => {
   };
 
   const navItemStyle = {
-    fontFamily: "'KelloggsSans', sans-serif",
+    fontFamily: "'Kellogg's Sans', sans-serif",
     fontWeight: 400,
     fontSize: isVerySmall ? '12px' : isMobile ? '14px' : isCompactDesktop ? '11px' : isConstrained ? '13px' : '16px',
     lineHeight: '100%',
@@ -99,7 +99,7 @@ const Navbar = ({ customStyle = {} }) => {
   };
 
   const ButtonStyle = {
-    fontFamily: "'KelloggsSans', sans-serif",
+    fontFamily: "'Kellogg's Sans', sans-serif",
     fontWeight: 700,
     fontSize: isVerySmall ? '12px' : isMobile ? '14px' : isCompactDesktop ? '11px' : isConstrained ? '13px' : '14px',
     lineHeight: '100%',
