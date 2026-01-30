@@ -77,35 +77,7 @@ const HomeBanner = () => {
 
   return (
     <div className="home-banner-layout-target relative min-h-[750px] xl-wide:min-h-[900px] xl-wide:h-auto bg-kelloggs-red overflow-visible w-full m-0 p-0 flex flex-col font-kelloggs pt-32 sm:pt-36 md:pt-40 mx-auto">
-      {/* Logo - DESKTOP OPTIMIZED - z-50 to stay above navbar dropdown */}
-      {logoImage && (
-        <div className="
-            absolute top-0 
-            left-[2%] xxs:left-[2%] sm:left-[3%] md:left-[3%] tablet:left-[5%]
-            z-50
-            bg-white/95 rounded-b-[12px] sm:rounded-b-[15px] tablet:rounded-b-[30px] 
-            flex items-center justify-center
-            w-[3.5rem] h-[4.5rem]
-            xxs:w-[4rem] xxs:h-[5rem]
-            sm:w-[5rem] sm:h-[6.5rem]
-            tablet:w-[7rem] tablet:h-[8.5rem]
-            wide:w-[9rem] wide:h-[11rem] 
-            shadow-lg
-        ">
-          <img 
-            src={logoImage} 
-            alt="Logo" 
-            className="
-                object-contain rounded-[0.75rem] sm:rounded-[1rem]
-                w-[2.25rem] h-[4rem]
-                xxs:w-[2.5rem] xxs:h-[4.375rem]
-                sm:w-[2.8rem] sm:h-[5rem]
-                tablet:w-[4rem] tablet:h-[6.875rem]
-                wide:w-[5.6rem] wide:h-[8.75rem]
-            " 
-          />
-        </div>
-      )}
+
 
       {/* Main Content Area - ROBUST GRID LAYOUT */}
       <div className="

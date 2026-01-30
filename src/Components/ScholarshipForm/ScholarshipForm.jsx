@@ -70,16 +70,23 @@ const ScholarshipForm = ({ data,siteSettings }) => {
                             onMouseOver={() => setShowTooltip(true)}
                             onMouseLeave={() => setShowTooltip(false)}
                             onClick={() => {
+                                if (wordCount < 100) return; 
                                 setShowTooltip(false)
                                 fileRef.current.click()
                             }}
-                            style={{ position: "relative" }}
+                            style={{ 
+                                position: "relative",
+                                opacity: wordCount < 100 ? 0.5 : 1,
+                                cursor: wordCount < 100 ? 'not-allowed' : 'pointer',
+                                borderColor: fileName ? '#4caf50' : ''
+                            }}
                         >
                             <input
                                 type="file"
                                 ref={fileRef}
                                 hidden
                                 accept="image/*"
+                                disabled={wordCount < 100}
                                 onChange={(e) => {
                                     const file = e.target.files[0]
 
@@ -92,25 +99,29 @@ const ScholarshipForm = ({ data,siteSettings }) => {
                                 }}
                             />
 
-
-                            Snap and upload photos of 5 packs of your favorite Kellogg’s cereal along with your essay.
-
-                            {showTooltip && (
-                                <div
-                                    className="file-tooltip"
-                                    style={{
-                                        top: mousePos.y + 12,
-                                        left: mousePos.x + 12
-                                    }}
-                                >
-                                    {fileName || "No file selected"}
+                            {fileName ? (
+                                <div style={{ color: '#4caf50', fontWeight: 'bold', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                    <span style={{ fontSize: '24px', marginBottom: '8px' }}>✓</span>
+                                    File uploaded successfully!
+                                    <span style={{ fontSize: '12px', color: '#666', marginTop: '4px', fontWeight: 'normal' }}>{fileName}</span>
                                 </div>
+                            ) : (
+                                "Snap and upload photos of 5 packs of your favorite Kellogg’s cereal along with your essay."
                             )}
+
                         </div>
 
                         <div className="essay">
                             <div className="counter">{wordCount} words remaining</div>
-                            <textarea rows="12" onChange={(e) => handleWordCount(e)}></textarea>
+                            <textarea 
+                                rows="12" 
+                                onChange={(e) => handleWordCount(e)}
+                                disabled={!!fileName}
+                                style={{ 
+                                    opacity: fileName ? 0.5 : 1,
+                                    cursor: fileName ? 'not-allowed' : 'text'
+                                }}
+                            ></textarea>
                         </div>
 
                         <div class="submit-btn">
