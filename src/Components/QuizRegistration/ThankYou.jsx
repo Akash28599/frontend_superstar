@@ -20,7 +20,7 @@ const ThankYou = () => {
                     We have recorded your responses. We will review your session and notify you via email regarding the further process and results.
                 </p>
                 <button 
-                    className="home-btn"
+                    className="home-btn btn-hover-effect"
                     onClick={() => navigate('/')}
                 >
                     Back to Home

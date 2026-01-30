@@ -104,14 +104,11 @@ const Navbar = ({ customStyle = {} }) => {
     fontSize: isVerySmall ? '12px' : isMobile ? '14px' : isCompactDesktop ? '11px' : isConstrained ? '13px' : '14px',
     lineHeight: '100%',
     letterSpacing: '0%',
-    backgroundColor: constants.red,
-    color: 'white',
     textDecoration: 'none',
     padding: isMobile ? '10px 20px' : isCompactDesktop ? '6px 10px' : isConstrained ? '7px 14px' : '9px 18px',
     borderRadius: isCompactDesktop ? '14px' : '18px',
     transition: 'all 0.3s ease',
     cursor: 'pointer',
-    boxShadow: '0 3px 12px rgba(228, 31, 53, 0.25)',
     width: isMobile ? '100%' : 'auto',
     textAlign: 'center',
     flexShrink: 0, // Key Rule 6: Buttons/Icons never shrink
@@ -119,9 +116,6 @@ const Navbar = ({ customStyle = {} }) => {
 
   const ActiveButtonStyle = {
     ...ButtonStyle,
-    backgroundColor: constants.gold,
-    color: 'black',
-    boxShadow: '0 3px 12px rgba(246, 9, 69, 0.25)',
   };
 
   const hamburgerStyle = {
@@ -187,6 +181,7 @@ const Navbar = ({ customStyle = {} }) => {
                 <NavLink
                   key={item.id}
                   to={item.route}
+                  className={({ isActive }) => item.isButton ? "btn-hover-effect" : ""}
                   style={({ isActive }) =>
                     isActive
                       ? item.isButton
@@ -209,6 +204,7 @@ const Navbar = ({ customStyle = {} }) => {
           <NavLink
             key={item.id}
             to={item.route}
+            className={({ isActive }) => item.isButton ? "btn-hover-effect" : ""}
             style={({ isActive }) =>
               isActive
                 ? item.isButton

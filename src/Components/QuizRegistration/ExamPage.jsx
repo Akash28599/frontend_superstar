@@ -257,7 +257,7 @@ const ExamPage = () => {
           </span>
         </span>
         {proctorMessage && <span className='toastStyle'>{proctorMessage}</span>}
-        <button className='endExamBtn' onClick={() => setShowConfirm(true)}>End Exam</button>
+        <button className='endExamBtn btn-hover-effect' onClick={() => setShowConfirm(true)}>End Exam</button>
       </div>
 
       <div className='mainLayout'>

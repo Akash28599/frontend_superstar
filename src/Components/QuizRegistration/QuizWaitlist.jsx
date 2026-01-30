@@ -28,7 +28,7 @@ const QuizWaitlist = ({ data }) => {
                         value={waitlistEmail}
                         onChange={(e) => setWaitlistEmail(e.target.value)}
                     />
-                    <button type="submit" className="px-6 py-3 md:py-4 text-sm md:text-base" style={redBtn}>{data.third_component.wishlist_section.button_text}</button>
+                    <button type="submit" className="px-6 py-3 md:py-4 text-sm md:text-base rounded-xl font-bold btn-hover-effect">{data.third_component.wishlist_section.button_text}</button>
                 </form>
             </div>
         </section>

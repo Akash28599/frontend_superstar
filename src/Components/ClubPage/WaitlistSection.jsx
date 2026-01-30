@@ -82,7 +82,7 @@ const WaitlistSection = ({ data }) => {
           <div className="w-full">
             <button
               type="submit"
-              className="w-full bg-kelloggs-red text-white font-bold text-lg py-4 px-8 hover:bg-red-700 transition-all flex items-center justify-center gap-3 uppercase tracking-wider rounded-lg shadow-lg"
+              className="w-full btn-hover-effect font-bold text-lg py-4 px-8 transition-all flex items-center justify-center gap-3 uppercase tracking-wider rounded-lg shadow-lg"
             >
               <span>{button_data?.button_text || "JOIN NOW"}</span>
               <IoMdSend className="text-2xl mb-1" />

@@ -72,8 +72,7 @@ const Rewatch = ({ data }) => {
                 href={data.third_component.image_section.youtube_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block w-auto px-8 md:px-10 py-3 md:py-4 no-underline text-sm md:text-base"
-                style={redBtn}
+                className="inline-block w-auto px-8 md:px-10 py-3 md:py-4 no-underline text-sm md:text-base btn-hover-effect font-bold rounded-xl"
             >
                 {data.third_component.image_section.button_text}
             </a>
@@ -81,14 +80,3 @@ const Rewatch = ({ data }) => {
     )
 }
 export default Rewatch
-
-const redBtn = {
-    backgroundColor: COLORS.red,
-    color: '#fff',
-    border: 'none',
-    padding: '14px',
-    borderRadius: '12px',
-    fontWeight: '700',
-    cursor: 'pointer',
-    fontFamily: FONTS.primary
-};

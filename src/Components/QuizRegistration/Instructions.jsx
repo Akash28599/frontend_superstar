@@ -250,7 +250,7 @@ const Instructions = () => {
 
                 <div className="action-section">
                     <button 
-                        className={`start-btn ${(!isFaceValid || !cameraAllowed) ? 'disabled' : ''}`} 
+                        className={`start-btn btn-hover-effect ${(!isFaceValid || !cameraAllowed) ? 'disabled' : ''}`} 
                         onClick={handleStartExam}
                         disabled={!isFaceValid || !cameraAllowed}
                     >

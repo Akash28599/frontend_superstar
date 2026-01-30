@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { FaWpforms } from "react-icons/fa";
 // import { HiIdentification } from "react-icons/hi2";
 import RegistrationSuccessModal from './RegistrationSuccessModal';
@@ -8,8 +8,18 @@ import './StudentRegisterForm.css'
 const studentStruct = {
   fullName: '',
   birthCertificate: '',
+  hasDisability: false,
+  disabilityDetails: ''
 }
 const StudentRegister = ({ onClose }) => {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = 'auto';
+      document.body.style.height = 'auto';
+    };
+  }, []);
+
   const [showPopup, setShowPopup] = useState(false);
   const [registerForm, setRegisterForm] = useState({
     schoolName: '',
@@ -17,7 +27,9 @@ const StudentRegister = ({ onClose }) => {
     schoolContact: '',
     schoolAddress: '',
     student1: studentStruct,
-    student2: studentStruct
+    student2: studentStruct,
+    student3: studentStruct,
+    student4: studentStruct
   })
   const navigate = useNavigate()
   const handleFileChange = (e, studentKey, fieldKey) => {
@@ -79,101 +91,99 @@ const StudentRegister = ({ onClose }) => {
             <input required placeholder="School Address" />
           </div>
 
-          <h2>Student 1 Registration</h2>
+          {/* STUDENT LOOP 1 to 4 */}
+          {[1, 2, 3, 4].map((num) => {
+             const key = `student${num}`;
+             const studentData = registerForm[key];
 
-          <div className="sr-grid">
-            <input required placeholder="Full Name" />
-            <div>
-              <label className="sr-upload">
-                <FaWpforms />
-                {registerForm.student1.birthCertificate ? "Change File" : "Upload Birth Certificate"}
-                <input required={!registerForm.student1.birthCertificate}
-                  type="file"
-                  hidden
-                  accept=".jpg,.jpeg,.png,.pdf"
-                  onChange={(e) => handleFileChange(e, 'student1', 'birthCertificate')}
-                />
-              </label>
-              {registerForm.student1.birthCertificate && (
-                <div style={{ fontSize: '0.85rem', color: '#d20640', marginTop: '5px', display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
-                  <span>✅ Upload Successful: <strong>{registerForm.student1.birthCertificate.name}</strong></span>
-                  <button 
-                    type="button"
-                    onClick={() => handleFileRemove('student1', 'birthCertificate')}
-                    style={{ 
-                        cursor: 'pointer', 
-                        color: '#fff', 
-                        backgroundColor: '#d20640', 
-                        border: 'none',
-                        padding: '4px 10px', 
-                        borderRadius: '4px', 
-                        fontSize: '0.75rem',
-                        marginLeft: 'auto'
-                    }}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )}
-            </div>
-            {/* <label className="sr-upload">
-              <HiIdentification />
-              Upload School ID Card
-              <input
-                type="file"
-                hidden
-                accept=".jpg,.jpeg,.png,.pdf"
-              />
-            </label> */}
-          </div>
+             return (
+               <div key={key}>
+                  <h2>Student {num} Registration</h2>
+                  <div className="sr-grid">
+                    <input 
+                        required 
+                        placeholder="Full Name" 
+                        value={studentData.fullName || ''}
+                        onChange={(e) => setRegisterForm(prev => ({
+                            ...prev,
+                            [key]: { ...prev[key], fullName: e.target.value }
+                        }))}
+                    />
 
-          <h2>Student 2 Registration</h2>
+                    {/* File Upload */}
+                    <div>
+                      <label className="sr-upload">
+                        <FaWpforms />
+                        {studentData.birthCertificate ? "Change File" : "Upload Birth Certificate"}
+                        <input required={!studentData.birthCertificate}
+                          type="file"
+                          hidden
+                          accept=".jpg,.jpeg,.png,.pdf"
+                          onChange={(e) => handleFileChange(e, key, 'birthCertificate')}
+                        />
+                      </label>
+                      {studentData.birthCertificate && (
+                        <div style={{ fontSize: '0.85rem', color: '#d20640', marginTop: '5px', display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
+                          <span>✅ Upload Successful: <strong>{studentData.birthCertificate.name}</strong></span>
+                          <button 
+                            type="button"
+                            onClick={() => handleFileRemove(key, 'birthCertificate')}
+                            style={{ 
+                                cursor: 'pointer', color: '#fff', backgroundColor: '#d20640', border: 'none',
+                                padding: '4px 10px', borderRadius: '4px', fontSize: '0.75rem', marginLeft: 'auto'
+                            }}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
 
-          <div className="sr-grid">
-            <input required placeholder="Full Name" />
-            <div>
-              <label className="sr-upload">
-                <FaWpforms />
-                {registerForm.student2.birthCertificate ? "Change File" : "Upload Birth Certificate"}
-                <input required={!registerForm.student2.birthCertificate}
-                  type="file"
-                  hidden
-                  accept=".jpg,.jpeg,.png,.pdf"
-                  onChange={(e) => handleFileChange(e, 'student2', 'birthCertificate')}
-                />
-              </label>
-              {registerForm.student2.birthCertificate && (
-                <div style={{ fontSize: '0.85rem', color: '#d20640', marginTop: '5px', display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
-                  <span>✅ Upload Successful: <strong>{registerForm.student2.birthCertificate.name}</strong></span>
-                   <button 
-                    type="button"
-                    onClick={() => handleFileRemove('student2', 'birthCertificate')}
-                    style={{ 
-                        cursor: 'pointer', 
-                        color: '#fff', 
-                        backgroundColor: '#d20640', 
-                        border: 'none',
-                        padding: '4px 10px', 
-                        borderRadius: '4px', 
-                        fontSize: '0.75rem',
-                        marginLeft: 'auto'
-                    }}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )}
-            </div>
-            {/* <label className="sr-upload">
-              <HiIdentification />
-              Upload School ID Card
-              <input required
-                type="file"
-                hidden
-                accept=".jpg,.jpeg,.png,.pdf"
-              />
-            </label> */}
-          </div>
+                  {/* Disability Section - Full Width  */}
+                  <div style={{ marginTop: '15px', marginBottom: '30px' }}>
+                       <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '15px' }}>
+                           <input 
+                                type="checkbox" 
+                                style={{ width: '18px', height: '18px', accentColor: '#d20640' }}
+                                checked={studentData.hasDisability || false}
+                                onChange={(e) => setRegisterForm(prev => ({
+                                    ...prev,
+                                    [key]: { 
+                                        ...prev[key], 
+                                        hasDisability: e.target.checked,
+                                        disabilityDetails: e.target.checked ? prev[key].disabilityDetails : '' // Clear if unchecked
+                                    }
+                                }))}
+                           />
+                           <span>Does this student have any disability?</span>
+                       </label>
+
+                       {/* Conditional Textarea */}
+                       {studentData.hasDisability && (
+                           <div className="card-anim" style={{ marginTop: '10px' }}>
+                               <input 
+                                   type="text" 
+                                   placeholder="Please describe the disability (e.g. vision, hearing, physical...)"
+                                   required
+                                   value={studentData.disabilityDetails || ''}
+                                   onChange={(e) => setRegisterForm(prev => ({
+                                       ...prev,
+                                       [key]: { ...prev[key], disabilityDetails: e.target.value }
+                                   }))}
+                                   className="sr-input-disability"
+                                   style={{ 
+                                       width: '100%', padding: '12px', border: '1px solid #ccc', borderRadius: '8px', 
+                                       fontSize: '14px', outline: 'none', backgroundColor: '#f9f9f9',
+                                       transition: 'all 0.3s ease'
+                                   }}
+                               />
+                           </div>
+                       )}
+                  </div>
+               </div>
+             )
+          })}
 
           <div className="sr-footer">
              <p style={{ fontSize: '12px', color: '#666', marginBottom: '10px', textAlign: 'center' }}>
@@ -184,7 +194,7 @@ const StudentRegister = ({ onClose }) => {
             </label>
 
             <button
-              className="sr-submit"
+              className="sr-submit btn-hover-effect"
               onClick={handleRegistraion}
             >
               Submit Registration

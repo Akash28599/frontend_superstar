@@ -15,8 +15,7 @@ const YellowCard = ({ data, setShowLogin, setShowRegister }) => {
                         {data.first_component.school_registration.description}
                     </p>
                     <button
-                        className="w-full"
-                        style={redBtn}
+                        className="w-full py-[14px] rounded-xl font-bold btn-hover-effect"
                         onClick={() => setShowRegister(true)}
                     >
                         {data.first_component.school_registration.button_text}
@@ -34,7 +33,7 @@ const YellowCard = ({ data, setShowLogin, setShowRegister }) => {
                     <p className="text-sm md:text-base text-[#444] leading-[1.4] mb-6 md:mb-[25px] flex-1">
                         {data.first_component.student_exam_login.description}
                     </p>
-                    <button className="w-full" style={redBtn} onClick={() => setShowLogin(true)}>
+                    <button className="w-full py-[14px] rounded-xl font-bold btn-hover-effect" onClick={() => setShowLogin(true)}>
                         {data.first_component.student_exam_login.button_text}
                     </button>
                 </div>

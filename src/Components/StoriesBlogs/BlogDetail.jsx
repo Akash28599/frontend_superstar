@@ -399,7 +399,7 @@ const BlogDetail = ({ siteSettings }) => {
                         <button
                             onClick={handlePostComment}
                             disabled={!commentText.trim()}
-                            className="bg-red-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="px-6 py-2 rounded-full font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed btn-hover-effect"
                         >
                             Post Comment
                         </button>

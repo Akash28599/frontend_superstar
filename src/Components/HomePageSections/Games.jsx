@@ -191,26 +191,11 @@ export default function PrintableGames() {
 
         {/* See More Button */}
         <div className="text-center mt-8 w-full">
-          <button className="
-            inline-flex items-center gap-3 
-            px-7 py-3 rounded-full 
-            text-kelloggs-red font-bold text-[1.4rem] 
-            transition-all duration-300 
-            hover:bg-kelloggs-gold 
-            cursor-pointer group
-          ">
+          <button className="btn-hover-effect px-10 py-3 rounded-xl font-bold text-xl inline-flex items-center gap-3">
             See more
-            <div className="
-                w-9 h-9 rounded-full 
-                bg-gradient-to-b from-[#ffb366] to-[#ff8a2b] 
-                flex items-center justify-center 
-                shadow-[2px_3px_0px_#F60945,0_4px_12px_rgba(0,0,0,0.1)]
-                group-hover:scale-110 transition-transform duration-300
-            ">
-              <svg width="16" height="16" fill="#FFFFFF" viewBox="0 0 24 24">
-                <polygon points="5,3 19,12 5,21 5,3" />
-              </svg>
-            </div>
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+               <polygon points="5,3 19,12 5,21 5,3" />
+            </svg>
           </button>
         </div>
 

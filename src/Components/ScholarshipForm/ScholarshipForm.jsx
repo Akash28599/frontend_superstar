@@ -125,7 +125,7 @@ const ScholarshipForm = ({ data,siteSettings }) => {
                         </div>
 
                         <div class="submit-btn">
-                            <button className="submit">
+                            <button className="submit btn-hover-effect">
                                 Submit
                             </button>
                             <img src={data.groupKellogs?.url} alt="group" />

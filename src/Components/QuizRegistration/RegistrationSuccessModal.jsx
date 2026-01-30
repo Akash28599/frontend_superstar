@@ -24,7 +24,7 @@ const RegistrationSuccessModal = ({ onClose }) => {
 
                     <FaCheckCircle className="rs-check" />
 
-                    <button className="rs-btn" onClick={onClose}>
+                    <button className="rs-btn btn-hover-effect" onClick={onClose}>
                         Back
                     </button>
                 </div>

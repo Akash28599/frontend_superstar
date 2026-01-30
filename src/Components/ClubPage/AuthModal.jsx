@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {IoCloseSharp} from "react-icons/io5";
 
 const AuthModal = ({ isOpen, onClose, type }) => {
@@ -9,6 +9,17 @@ const AuthModal = ({ isOpen, onClose, type }) => {
     phone: '',
     password: ''
   });
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -165,7 +176,7 @@ const AuthModal = ({ isOpen, onClose, type }) => {
 
                 <button 
                     type="submit" 
-                    className="w-full bg-kelloggs-red text-white font-bold py-2 2xl:py-4 rounded-xl shadow-lg hover:bg-red-700 transform hover:scale-[1.02] transition-all mt-2 text-sm 2xl:text-base"
+                    className="w-full font-bold py-2 2xl:py-4 rounded-xl shadow-lg mt-2 text-sm 2xl:text-base btn-hover-effect"
                 >
                     {isJoin ? 'Join Now' : 'Log In'}
                 </button>
