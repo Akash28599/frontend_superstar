@@ -2,7 +2,7 @@
     background-color: #fff;
     padding: 40px;
     border-radius: 30px;
-    width: 90%;
+    width: 30%;
     max-width: 400px;
     text-align: center;
     position: relative;
@@ -95,12 +95,23 @@
     }
 }
 
+@media (max-width: 500px) {
+    .sl-container {
+
+        width: 80%;
+    }
+}
+@media (min-width: 500px)and(max-width: 1000px) {
+    .sl-container {
+
+        width: 50%;
+    }
+}
 /* 200% Scale Fix (approx 960px) */
 @media (max-width: 1000px) {
     .sl-container {
         padding: 15px;
         /* Minimal padding */
-        max-width: 330px;
         /* Reduced width to match others */
         border-radius: 16px;
     }

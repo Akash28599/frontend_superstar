@@ -6,7 +6,7 @@ const OurProducts = () => {
   const [coco, setCoco] = useState(null);
   const [loading, setLoading] = useState(true);
   const [screenWidth, setScreenWidth] = useState(window.innerWidth); // ✅ ADDED
-  const [screenHeight, setScreenHeight] = useState(window.innerHeight); // ✅ ADDED
+  //const [screenHeight, setScreenHeight] = useState(window.innerHeight); // ✅ ADDED
   const containerRef = useRef(null);
   const [containerWidth, setContainerWidth] = useState(1400);
 
@@ -18,7 +18,11 @@ const OurProducts = () => {
   const is1440 = (screenWidth > 1400 && screenWidth <= 1450)
   const is1024 = screenWidth === 1024
   const is1300 = (screenWidth >= 1300 && screenWidth <= 1400)
-    const is1000= (screenWidth >= 1300 && screenWidth <= 1400)
+  const is1200 = (screenWidth > 1200 && screenWidth <= 1245)
+  const is1100 = (screenWidth > 1070 && screenWidth <= 1180)
+  const is1000 = (screenWidth >= 1065 && screenWidth <= 1070)
+  const is960 = (screenWidth >= 960 && screenWidth <= 1065)
+
   const isSmallScreen = screenWidth < 1200
   const isMediumScreen = screenWidth >= 1200 && screenWidth < 1400;
   const is200Scale = screenWidth < 1200 && screenWidth >= 960;
@@ -31,7 +35,11 @@ const OurProducts = () => {
     { name: 'is200Scale', value: is200Scale },
     { name: 'isMobile', value: isMobile },
     { name: 'isFirefox', value: isFirefox },
+    { name: 'is960', value: is960 },
+    { name: 'is1000', value: is1000 },
     { name: 'is1024', value: is1024 },
+    { name: 'is1100', value: is1100 },
+    { name: 'is1200', value: is1200 },
     { name: 'is1300', value: is1300 },
     { name: 'is1440', value: is1440 },
     { name: 'is1550', value: is1550 },
@@ -61,7 +69,7 @@ const OurProducts = () => {
   useEffect(() => {
     const handleResize = () => {
       setScreenWidth(window.innerWidth);
-      setScreenHeight(window.innerHeight)
+      //setScreenHeight(window.innerHeight)
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -140,7 +148,7 @@ const OurProducts = () => {
 
   const SVG_WIDTH = containerWidth;
   const centerX = containerWidth / 2;
-  const SVG_HEIGHT = is200Scale ? 1600 : is1024 ? 1800 : 1500
+  const SVG_HEIGHT = is200Scale ? 1600 : (is960 || is1000 || is1024) ? 2000 : 1500
   // Vertical layout for mobile
   const positions = isMobile ? {
     product3: { x: centerX, y: 100 }, // Top
@@ -294,36 +302,50 @@ const OurProducts = () => {
                 `C ${product4.x} ${product4.y + 550},
                   ${product5.x + 100} ${product5.y - 250},
                   ${product5.x - 240} ${product5.y + 120}`
-                : is1024 ?
-                  `C ${product4.x - 50} ${product4.y + 950},
+                : is1200 ?
+                  `C ${product4.x - 50} ${product4.y + 750},
+                  ${product5.x - 200} ${product4.y - 400},
+                  ${product5.x - 400} ${product5.y + 900}`
+                  : is1024 ?
+                    `C ${product4.x - 50} ${product4.y + 950},
                   ${product5.x + 100} ${product5.y - 300},
                   ${product5.x + 100} ${product5.y + 800}`
-                  : screenWidth >= 1900 ?
-                    `C ${product4.x - 10} ${product4.y - 140},
+
+                    : is1000 ?
+                      `C ${product4.x - 50} ${product4.y + 850},
+                  ${product5.x + 100} ${product5.y - 300},
+                  ${product5.x + 100} ${product5.y + 500}`
+                      : is960 ?
+                        `C ${product4.x - 50} ${product4.y + 850},
+                  ${product5.x + 100} ${product5.y - 200},
+                  ${product5.x + 100} ${product5.y + 900}`
+                        :
+                        screenWidth >= 1900 ?
+                          `C ${product4.x - 10} ${product4.y - 140},
                   ${product5.x + 0} ${product4.y - 50},
                   ${product5.x - 50} ${product4.y - 90}`
-                    :
-                    is200Scale ?
-                      `C ${product4.x} ${product4.y + 720},
+                          :
+                          is200Scale ?
+                            `C ${product4.x} ${product4.y + 720},
                   ${product5.x + 100} ${product5.y - 370},
                   ${product5.x + 20} ${product5.y + 700}`
-                      :
-                      isSmallScreen ?
-                        `C ${product4.x - 100} ${product4.y - 50},
+                            :
+                            isSmallScreen ?
+                              `C ${product4.x - 100} ${product4.y - 50},
                   ${product5.x + 100} ${product5.y - 250},
                   ${product5.x + 20} ${product5.y + -10}`
-                        :
-                        isMediumScreen ?
-                          `C ${product4.x} ${product4.y + 550},
+                              :
+                              isMediumScreen ?
+                                `C ${product4.x} ${product4.y + 550},
                   ${product5.x + 100} ${product5.y - 50},
                   ${product5.x - 140} ${product5.y + 120}`
-                          :
-                          `C ${product4.x - 60} ${product4.y + 100},
+                                :
+                                `C ${product4.x - 60} ${product4.y + 100},
                   ${product5.x - 20} ${product5.y - 170},
                   ${product5.x - 320} ${product5.y + 30}`;
 
 
-    const s4 = is1300 ? `` : is1024 ?
+    const s4 = is1300 ? `` : is1200 ? `` : is1024 ?
       `` : is200Scale ? ``
         : screenWidth >= 1900
           ? `C ${product4.x - 690} ${product4.y - 100},
