@@ -60,7 +60,7 @@ export const CocoHead = () => {
 
                 {/* Content Box - Responsive Grid with Boxes around each section */}
                 <div className="
-                    grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+                    flex flex-wrap justify-center
                     gap-8 md:gap-6 lg:gap-8
                     w-full 
                     pt-16 md:pt-0
@@ -76,6 +76,7 @@ export const CocoHead = () => {
                             <div 
                                 className="
                                     flex flex-col items-center text-center 
+                                    w-full md:w-[calc(50%-12px)] lg:w-[calc(33.33%-22px)]
                                     px-4 py-5 md:px-4 md:py-6 lg:px-5 lg:py-7
                                     bg-white/20 backdrop-blur-sm rounded-xl
                                     border border-white/30
