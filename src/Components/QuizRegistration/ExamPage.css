@@ -267,3 +267,72 @@
     font-size: 18px;
     color: #666;
 }
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .containerStyle {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navStyle {
+        order: 1;
+    }
+
+    /* Move SubHeader (End Exam/Warnings) to bottom */
+    .subHeader {
+        order: 3;
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+        text-align: center;
+        border-top: 1px solid #ddd;
+        /* Visual separator for footer */
+    }
+
+    .mainLayout {
+        order: 2;
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 20px;
+    }
+
+    /* Reorder Main Content: Camera -> Question -> Grid */
+    .rightPanel {
+        order: 1;
+        /* Camera First */
+        margin-bottom: 10px;
+    }
+
+    .centerPanel {
+        order: 2;
+        /* Questions Second */
+    }
+
+    .leftPanel {
+        order: 3;
+        /* Grid Last */
+    }
+
+    .navStyle {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navLeft {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .optionsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .webcamContainer {
+        height: 200px;
+        /* SLightly smaller for mobile top view */
+    }
+}

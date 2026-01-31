@@ -45,7 +45,7 @@
   .thank-you .container>div:first-child {
     max-width: 100% !important;
     min-height: auto !important;
-    margin-top: -200px;
+    margin-top: -150px;
   }
 
   /* text wrapper */
@@ -64,14 +64,16 @@
   }
 
   /* social + share row */
-  .thank-you .container p+div {
+  .social-share-container {
     justify-content: center;
+    flex-direction: column !important;
+    gap: 10px !important;
   }
 
   /* monkey parent */
   .monkey-parent {
     max-width: 100% !important;
-    height: 380px !important;
+    height: 550px !important;
     margin-top: 70px;
   }
 
@@ -87,5 +89,8 @@
   .thank-you .btn {
     width: 100% !important;
     max-width: 320px;
+    display: block;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
 }
