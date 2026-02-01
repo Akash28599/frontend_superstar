@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import './PastWinners.css'
-import { FaArrowCircleUp } from "react-icons/fa";
+import { FaArrowCircleUp, FaArrowLeft } from "react-icons/fa";
 import { useEffect, useState } from 'react';
 
 export const PastWinners = () => {
@@ -53,8 +53,8 @@ export const PastWinners = () => {
                     }}
                 >
                     <div className='pw-btn'>
-                        <button onClick={() => navigate('/scholarship')}>
-                            Back
+                        <button onClick={() => navigate('/scholarship')} className='btn-hover-effect'>
+                            <FaArrowLeft /> Back
                         </button>
                     </div>
                     <div

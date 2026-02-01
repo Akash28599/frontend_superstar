@@ -1,3 +1,4 @@
+import React, { useEffect } from 'react';
 import HomePage from '../Pages/HomePage';
 import ScholarshipPage from '../Pages/ScholarshipPage';
 import { Route, Routes, useLocation } from 'react-router-dom';
@@ -13,6 +14,8 @@ import BlogDetail from '../Components/StoriesBlogs/BlogDetail';
 import Navbar from './Navbar';
 import FooterLayout from './Footer';
 
+import ContactPage from '../Pages/ContactPage';
+
 export function LayoutComponent({ settingsData, dpr }) {
   const location = useLocation();
   const hidePathsNav = ['/past-winners', '/student-register', '/exam-page', '/instructions']
@@ -22,7 +25,11 @@ export function LayoutComponent({ settingsData, dpr }) {
   const isClubPage = location.pathname === '/club';
   const isHomePage = location.pathname === '/';
 
-  const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games');
+  const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games') || location.pathname === '/contact';
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <>
@@ -87,6 +94,7 @@ export function LayoutComponent({ settingsData, dpr }) {
         <Route path='/stories/:id' element={<BlogDetail siteSettings={settingsData}/>} /> 
         <Route path='/blog' element={<StoriesBlogs type="blogs" />} />
         <Route path='/blog/:id' element={<BlogDetail siteSettings={settingsData}/>} />
+        <Route path='/contact' element={<ContactPage />} />
       </Routes>
       {!hideFooter && (
         <FooterLayout settingsData={settingsData} />

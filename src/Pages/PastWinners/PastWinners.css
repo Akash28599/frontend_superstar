@@ -31,20 +31,24 @@
 .pw-btn button {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 10px 14px;
+    gap: 8px;
+    /* Increased gap slightly */
+    padding: 10px 20px;
+    /* Standard pill padding */
     font-size: 1rem;
-    background-color: var(--gold);
-    border: 2px solid var(--gold);
+    background-color: var(--red);
+    border: 2px solid var(--red);
     color: white;
     cursor: pointer;
     transition: all 0.2s ease;
-    border-radius: 25px;
+    border-radius: 30px;
+    /* More rounded */
+    font-weight: 700;
 }
 
 .pw-btn button:hover {
     background-color: white;
-    color: var(--gold);
+    color: var(--red);
 }
 
 /* Winners text */

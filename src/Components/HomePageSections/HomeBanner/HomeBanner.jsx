@@ -181,6 +181,7 @@ const HomeBanner = () => {
                     h-auto max-h-[90vh] min-[960px]:max-h-[110vh]
                     min-[1800px]:max-h-[110vh]
                     min-[960px]:mr-[10%]
+                    min-[960px]:origin-bottom min-[960px]:scale-110
                 `} 
               />
               
