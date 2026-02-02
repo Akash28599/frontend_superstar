@@ -56,11 +56,6 @@ const HomeBanner = () => {
   if (loading) return <LoadingSpinner />;
   if (!banner) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">No banner data</div>;
 
-  const logoImage =
-    banner.nav_icon?.formats?.small?.url ||
-    banner.nav_icon?.formats?.thumbnail?.url ||
-    banner.nav_icon?.url;
-
   const heroImage =
     banner.image?.formats?.large?.url ||
     banner.image?.formats?.medium?.url ||
