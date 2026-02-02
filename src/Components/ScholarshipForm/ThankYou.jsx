@@ -495,7 +495,7 @@ const ThankYou = ({ siteSettings }) => {
                                     </p>
 
 
-                                    <div style={{
+                                    <div className='social-share-container' style={{
                                         display: "flex",
                                         gap: positions.socialIconsGap,
                                         flexDirection: positions.socialIconsDisplay,

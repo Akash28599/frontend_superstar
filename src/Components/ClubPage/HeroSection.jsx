@@ -34,11 +34,11 @@ const HeroSection = ({ data }) => {
       {/* Decorative Blob for depth */}
       <div className="absolute top-0 right-0 w-48 sm:w-64 lg:w-96 h-48 sm:h-64 lg:h-96 bg-white opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
 
-      <div className="container mx-auto px-3 xxs:px-4 sm:px-6 lg:px-8 max-w-full lg:max-w-[1800px] relative z-10 w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-8 pt-6 sm:pt-10 lg:pt-0">
+      <div className="container mx-auto px-3 xxs:px-4 sm:px-6 lg:px-8 max-w-full lg:max-w-[1800px] relative z-10 w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-20 pt-6 sm:pt-10 lg:pt-32">
 
         {/* SECTION 1: Logo (Left - 2 Cols) */}
-        <div className="lg:col-span-2 flex justify-center lg:justify-start w-full min-w-0">
-          <div className="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-48 lg:h-48 xl:w-64 xl:h-64 2xl:w-80 2xl:h-80 transition-transform hover:scale-105 duration-300">
+        <div className="lg:col-span-2 flex justify-center lg:justify-start w-full px-6 lg:pl-10">
+          <div className="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-48 lg:h-48 xl:w-64 xl:h-64 2xl:w-80 2xl:h-80 transition-transform hover:scale-105 duration-300 flex-shrink-0">
             <img
               src={mainLogo.url}
               alt="Kelloggs Superstars Club Logo"
@@ -57,7 +57,7 @@ const HeroSection = ({ data }) => {
         </div>
 
         {/* SECTION 2: Content (Middle - 8 Cols) - PERFECTLY CENTERED */}
-        <div className="lg:col-span-8 flex flex-col items-center justify-center text-center z-20 px-2 lg:px-0 lg:translate-y-0 2xl:translate-y-8">
+        <div className="lg:col-span-8 flex flex-col items-center justify-center text-center z-20 px-2 lg:pl-16 lg:pr-0 lg:translate-y-0 2xl:translate-y-8">
 
           <h1 className="font-bold font-kelloggs text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl text-white mb-6 tracking-tight drop-shadow-md leading-tight">
             {mainHeading || "Kellogg's Superstars Club"}
@@ -71,20 +71,7 @@ const HeroSection = ({ data }) => {
           {/* Description Box */}
           <div className="mb-8 2xl:mb-12 w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl 2xl:max-w-4xl mx-auto">
             <p className="font-sans text-white text-lg lg:text-lg xl:text-xl 2xl:text-2xl font-medium leading-relaxed opacity-90 drop-shadow-sm italic">
-              {mainDescription ? (
-                mainDescription.split("Kellogg's-led").map((part, index, arr) => (
-                  <React.Fragment key={index}>
-                    {part}
-                    {index < arr.length - 1 && (
-                      <span className="inline-block">
-                        <span className="font-kelloggs text-2xl lg:text-3xl relative top-1 mx-1 opacity-100">Kellogg's</span>-led
-                      </span>
-                    )}
-                  </React.Fragment>
-                ))
-              ) : (
-                mainDescription
-              )}
+                {mainDescription}
             </p>
           </div>
 
@@ -135,9 +122,9 @@ const HeroSection = ({ data }) => {
             alt="Coco Monkey"
             className="
   block
-  w-[clamp(220px,22vw,45vh)]
-  max-w-full
-  shrink
+  w-[clamp(260px,28vw,60vh)]
+  max-w-[120%]
+  shrink-0
   h-auto
   object-contain
   drop-shadow-2xl

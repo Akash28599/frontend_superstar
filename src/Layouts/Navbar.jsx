@@ -2,9 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { constants } from '../Utils/constants';
 import { API_CONFIG } from '../common/config';
+import './Navbar.css';
+
+const FALLBACK_MENU = [
+  { id: 1, label: 'Home', route: '/', isButton: false },
+  { id: 2, label: 'Scholarship', route: '/scholarship', isButton: false },
+  { id: 3, label: 'Stories', route: '/stories', isButton: false },
+  { id: 4, label: 'Club', route: '/club', isButton: false },
+  { id: 5, label: 'Games', route: '/games', isButton: false },
+  { id: 6, label: 'Winners', route: '/past-winners', isButton: false },
+];
 
 const Navbar = ({ customStyle = {} }) => {
-  const [menu, setMenu] = useState([]);
+  const [menu, setMenu] = useState(FALLBACK_MENU); // Initialize with Fallback
   const [loading, setLoading] = useState(true);
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,9 +25,18 @@ const Navbar = ({ customStyle = {} }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.classList.add('menu-open');
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+    return () => document.body.classList.remove('menu-open');
+  }, [mobileMenuOpen]);
+
   const isMobile = screenWidth < 960;
   const isVerySmall = screenWidth < 480; 
-  //const isTablet = screenWidth >= 960 && screenWidth < 1200;
   const isConstrained = screenWidth >= 1200 && screenWidth < 1450;
   
   // Specific laptop ranges
@@ -33,7 +52,7 @@ const Navbar = ({ customStyle = {} }) => {
         setLoading(false);
       })
       .catch(err => {
-        console.error('Error fetching navbar:', err);
+        console.warn('Using fallback navbar due to error:', err);
         setLoading(false);
       });
   }, []);
@@ -65,7 +84,7 @@ const Navbar = ({ customStyle = {} }) => {
     paddingRight: isMobile ? '16px' : isCompactDesktop ? '16px' : isConstrained ? '24px' : '40px',
     flexDirection: isMobile ? 'column' : 'row',
     marginBottom: '0',
-    overflow: 'hidden', // Key Rule 3: Prevent Content From Escaping
+    overflow: 'visible', // Changed to visible for Overlay to work if child, though fixed treats viewport
     ...customStyle
   };
 
@@ -134,92 +153,71 @@ const Navbar = ({ customStyle = {} }) => {
     transition: 'all 0.3s ease',
   };
 
-  if (loading) {
-    return null;
-  }
+
 
   return (
-    <nav style={navbarStyle}>
-      {isMobile ? (
-        <>
-          {/* Hamburger menu centered */}
-          <div 
-            style={{
-              ...hamburgerStyle,
-              alignSelf: 'center',
-              margin: '0 auto',
-            }}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            <div style={{
-              ...hamburgerLineStyle,
-              transform: mobileMenuOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none',
-            }}></div>
-            <div style={{
-              ...hamburgerLineStyle,
-              opacity: mobileMenuOpen ? 0 : 1,
-            }}></div>
-            <div style={{
-              ...hamburgerLineStyle,
-              transform: mobileMenuOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none',
-            }}></div>
-          </div>
-          
-          {/* Mobile dropdown menu - positioned below hamburger */}
-          {mobileMenuOpen && (
-            <div style={{ 
-              width: '100%', 
-              paddingTop: '16px',
-              paddingBottom: '8px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-              borderTop: '1px solid #eee',
-              marginTop: '12px',
-            }}>
-              {menu.map((item) => (
-                <NavLink
-                  key={item.id}
-                  to={item.route}
-                  className={({ isActive }) => item.isButton ? "btn-hover-effect" : ""}
-                  style={({ isActive }) =>
-                    isActive
-                      ? item.isButton
-                        ? ActiveButtonStyle
-                        : activeItemStyle
-                      : item.isButton
-                        ? ButtonStyle
-                        : navItemStyle
-                  }
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
+    <>
+      <nav style={navbarStyle}>
+        {isMobile ? (
+          <>
+            {/* Hamburger menu centered */}
+            <div 
+              style={{
+                ...hamburgerStyle,
+                alignSelf: 'center',
+                margin: '0 auto',
+              }}
+              onClick={() => setMobileMenuOpen(true)}
+            >
+              <div style={hamburgerLineStyle}></div>
+              <div style={hamburgerLineStyle}></div>
+              <div style={hamburgerLineStyle}></div>
             </div>
-          )}
-        </>
-      ) : (
-        menu.map((item) => (
-          <NavLink
-            key={item.id}
-            to={item.route}
-            className={({ isActive }) => item.isButton ? "btn-hover-effect" : ""}
-            style={({ isActive }) =>
-              isActive
-                ? item.isButton
-                  ? ActiveButtonStyle
-                  : activeItemStyle
-                : item.isButton
-                  ? ButtonStyle
-                  : navItemStyle
-            }
-          >
-            {item.label}
-          </NavLink>
-        ))
-      )}
-    </nav>
+          </>
+        ) : (
+          menu.map((item) => (
+            <NavLink
+              key={item.id}
+              to={item.route}
+              className={({ isActive }) => item.isButton ? "btn-hover-effect" : ""}
+              style={({ isActive }) =>
+                isActive
+                  ? item.isButton
+                    ? ActiveButtonStyle
+                    : activeItemStyle
+                  : item.isButton
+                    ? ButtonStyle
+                    : navItemStyle
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))
+        )}
+      </nav>
+
+      {/* Full Screen Overlay Portal */}
+      <div className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}>
+        <div className="mobile-menu-header">
+           <div className="close-btn" onClick={() => setMobileMenuOpen(false)}>
+              <span className="close-icon">✕</span>
+           </div>
+        </div>
+        
+        <div className="mobile-menu-links-container">
+          {menu.map((item) => (
+            <NavLink
+              key={item.id}
+              to={item.route}
+              className={`mobile-nav-item ${item.isButton || item.label === 'Contact' ? 'highlight' : ''}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+      </div>
+    </>
   );
 };
 
