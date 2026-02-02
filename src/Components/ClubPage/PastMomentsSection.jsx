@@ -2,7 +2,7 @@ import { useCallback, useState, useEffect } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import {FaArrowLeft} from "react-icons/fa";
 import {FaArrowRight} from "react-icons/fa";
-import {IoCloseSharp} from "react-icons/io5";
+import ImagePopup from '../Common/ImagePopup';
 
 const PastMomentsSection = ({ data }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
@@ -158,29 +158,7 @@ const PastMomentsSection = ({ data }) => {
           </div>
 
         </div>
-
-        {/* Lightbox Modal */}
-        {selectedImage && (
-          <div 
-            className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4 backdrop-blur-md animate-in fade-in duration-300"
-            onClick={() => setSelectedImage(null)}
-          >
-            <button 
-              className="absolute top-6 right-6 p-3 bg-white/10 rounded-full text-white hover:bg-kelloggs-red hover:text-white transition-all transform hover:rotate-90"
-              onClick={() => setSelectedImage(null)}
-            >
-              <IoCloseSharp size={32} />
-            </button>
-            <img 
-              src={selectedImage} 
-              alt="Full screen moment" 
-              className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl animate-zoom-in"
-              onClick={(e) => e.stopPropagation()} 
-            />
-            <div className="absolute bottom-6 left-0 right-0 text-center text-white/50 text-sm">Tap anywhere to close</div>
-          </div>
-        )}
-
+        <ImagePopup activeImage={selectedImage} setActiveImage={setSelectedImage}/>
       </div>
     </section>
   );
