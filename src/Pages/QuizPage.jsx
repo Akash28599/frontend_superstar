@@ -94,48 +94,7 @@ const QuizPage = () => {
           .gallery-image:hover { transform: scale(1.03); }
           
           /* Image Lightbox with close button */
-          .image-lightbox { 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            background: rgba(0,0,0,0.9); 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            z-index: 3000;
-            cursor: pointer;
-          }
-          .image-lightbox img { 
-            max-width: 85%; 
-            max-height: 85%; 
-            object-fit: contain; 
-            border-radius: 12px;
-            cursor: default;
-          }
-          .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.9);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 28px;
-            color: #333;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-          }
-          .lightbox-close:hover {
-            background: #E31837;
-            color: white;
-            transform: scale(1.1) rotate(90deg);
-          }
+          
           @keyframes popIn {
             0% { transform: scale(0.9); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }

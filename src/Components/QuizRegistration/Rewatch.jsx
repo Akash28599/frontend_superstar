@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { COLORS, FONTS } from '../../common/config';
 import VideoPopup from "../ScholarshipForm/YoutubeVideo/VideoPopup"
 import VideoThumbnail from "../ScholarshipForm/YoutubeVideo/VideoThumbnail"
+import ImagePopup from "../Common/ImagePopup";
 
 const Rewatch = ({ data }) => {
     const [activeVideo, setActiveVideo] = useState(null);
@@ -23,7 +23,7 @@ const Rewatch = ({ data }) => {
                             lg:w-[calc(33.333%-1.334rem)]
                             h-[200px] md:h-[220px]"
                         key={index}
-                        onClick={() => setActiveImage(image)}
+                        onClick={() => { console.log("re click"); setActiveImage(image) }}
                     >
                         <img
                             src={image}
@@ -35,14 +35,7 @@ const Rewatch = ({ data }) => {
             </div>
 
             {/* Image Lightbox */}
-            {activeImage && (
-                <div className="image-lightbox" onClick={() => setActiveImage(null)}>
-                    <div className="lightbox-close" onClick={() => setActiveImage(null)}>
-                        ✕
-                    </div>
-                    <img src={activeImage} alt="Full view" onClick={(e) => e.stopPropagation()} />
-                </div>
-            )}
+            <ImagePopup activeImage={activeImage} setActiveImage={setActiveImage} />
 
             {/* Video Grid - Responsive */}
             <div>
@@ -51,7 +44,7 @@ const Rewatch = ({ data }) => {
                         return (
                             <div key={i} className="w-full md:w-[calc(50%-0.625rem)]">
                                 <VideoThumbnail
-                                customThumbnail={video.thumbnail}
+                                    customThumbnail={video.thumbnail}
                                     url={video.url}
                                     onClick={setActiveVideo}
                                     className="h-[200px] md:h-[250px] w-full"

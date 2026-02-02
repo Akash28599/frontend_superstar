@@ -1,4 +1,4 @@
-import  { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { FaRegHeart } from "react-icons/fa";
 import { FiFacebook } from "react-icons/fi";
@@ -13,6 +13,7 @@ import Episode5 from '../../assets/pdfs/Episode5.pdf';
 import RecentBlogs from './RecentBlogs';
 import StoryBookViewer from './StoryBookViewer';
 import { openUrl } from '../../Utils/Utilities';
+import ImagePopup from '../Common/ImagePopup';
 
 const BlogDetail = ({ siteSettings }) => {
     const { id } = useParams();
@@ -21,6 +22,7 @@ const BlogDetail = ({ siteSettings }) => {
     const [commentsList, setCommentsList] = useState([]);
     const [commentText, setCommentText] = useState("");
     const [copied, setCopied] = useState(false);
+    const [activeImage, setActiveImage] = useState(null);
 
     const handlePostComment = () => {
         if (!commentText.trim()) return;
@@ -97,15 +99,34 @@ const BlogDetail = ({ siteSettings }) => {
                 pdfTitle = "Episode 1: The Beginning";
             }
         }
-
         return (
 
             <div key={key} className="mb-12">
                 {/* Section Image */}
-                {section.image && (
-                    <div className="mb-6">
-                        <img src={section.image} alt={section.title || "Section Image"} className="w-full h-auto rounded-lg" />
-                    </div>
+                {(section.image) && (
+                    (typeof (section.image) === "object") ?
+                        <div className="mb-6 flex gap-4">
+                            {section.image.map((image, index) =>
+                                <div
+
+                                    key={index}
+                                    onClick={() => {
+                                        console.log("click",image)
+                                        setActiveImage(image)
+                                    }}
+                                >
+                                    <img src={image} alt={section.title || "Section Image"} className="w-48 h-auto rounded-lg" />
+                                </div>
+                            )}
+                        </div> :
+                        <div className="mb-6"
+                            onClick={() => {
+                                console.log("click",section.image)
+                                setActiveImage(section.image)
+                            }}
+                        >
+                            <img src={section.image} alt={section.title || "Section Image"} className="w-full h-auto rounded-lg" />
+                        </div>
                 )}
 
                 {/* Section Title */}
@@ -141,99 +162,6 @@ const BlogDetail = ({ siteSettings }) => {
                             }
                             return <p key={index} className="text-lg text-gray-700 leading-relaxed mb-4 text-left">{descItem.content}</p>;
                         }
-
-                        // if (descItem.content_type === 'points' || descItem.content_type === 'point') {
-                        //     if(descItem.content.length>1){
-                        //     return (
-                        //         <ol key={index} className="list-decimal pl-5 space-y-4 mb-6 text-left">
-                        //             {Array.isArray(descItem.content) && descItem.content.map((point, pIndex) => {
-                        //                 if (typeof point === 'object') {
-                        //                     const displayTitle = (!point.title || (typeof point.title === 'string' && point.title.startsWith('http'))) ? point.value : point.title;
-                        //                     const isReferences = section.title && section.title.toLowerCase().includes('references');
-                        //                     const linkClass = isReferences
-                        //                         ? "text-blue-600 font-bold underline"
-                        //                         : "text-gray-900 font-bold hover:text-blue-600 hover:underline";
-
-                        //                     // Handle complex points like links
-                        //                     /*
-                        //                       {
-                        //                         "link": "...",
-                        //                         "title": "...",
-                        //                         "value": "...",
-                        //                         "Skills Developed": "..."
-                        //                       }
-                        //                     */
-                        //                     return (
-                        //                         <li key={pIndex} className="text-lg text-gray-700 text-left">
-                        //                             {point.link ? (
-                        //                                 <a href={point.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        //                                     {displayTitle}
-                        //                                 </a>
-                        //                             ) : (
-                        //                                 <span className="font-bold text-gray-900">{displayTitle}</span>
-                        //                             )}
-                        //                             {point.value && point.value !== displayTitle && <span className="block mt-1">{point.value}</span>}
-                        //                             {/* Display extra fields like Skills Developed if present */}
-                        //                             {Object.entries(point).map(([k, v]) => {
-                        //                                 if (k !== 'link' && k !== 'title' && k !== 'value' && k !== 'content_type') {
-                        //                                     return <div key={k} className="mt-1 text-sm text-gray-600"><span className="font-semibold">{k}:</span> {v}</div>
-                        //                                 }
-                        //                                 return null;
-                        //                             })}
-                        //                         </li>
-                        //                     );
-                        //                 }
-                        //                 return <li key={pIndex} className="text-lg text-gray-700 text-left">{point.value || point}</li>;
-                        //             })}
-                        //         </ol>
-                        //     );
-                        // }
-                        // return (
-                        //         <ul key={index} className="pl-5 space-y-4 mb-6 text-left">
-                        //             {Array.isArray(descItem.content) && descItem.content.map((point, pIndex) => {
-                        //                 if (typeof point === 'object') {
-                        //                     const displayTitle = (!point.title || (typeof point.title === 'string' && point.title.startsWith('http'))) ? point.value : point.title;
-                        //                     const isReferences = section.title && section.title.tulowerCase().includes('references');
-                        //                     const linkClass = isReferences
-                        //                         ? "text-blue-600 font-bold underline"
-                        //                         : "text-gray-900 font-bold hover:text-blue-600 hover:underline";
-
-                        //                     // Handle complex points like links
-                        //                     /*
-                        //                       {
-                        //                         "link": "...",
-                        //                         "title": "...",
-                        //                         "value": "...",
-                        //                         "Skills Developed": "..."
-                        //                       }
-                        //                     */
-                        //                     return (
-                        //                         <li key={pIndex} className="text-lg text-gray-700 text-left">
-                        //                             {point.link ? (
-                        //                                 <a href={point.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        //                                     {displayTitle}
-                        //                                 </a>
-                        //                             ) : (
-                        //                                 <span className="font-bold text-gray-900">{displayTitle}</span>
-                        //                             )}
-                        //                             {point.value && point.value !== displayTitle && <span className="block mt-1">{point.value}</span>}
-                        //                             {/* Display extra fields like Skills Developed if present */}
-                        //                             {Object.entries(point).map(([k, v]) => {
-                        //                                 if (k !== 'link' && k !== 'title' && k !== 'value' && k !== 'content_type') {
-                        //                                     return <div key={k} className="mt-1 text-sm text-gray-600"><span className="font-semibold">{k}:</span> {v}</div>
-                        //                                 }
-                        //                                 return null;
-                        //                             })}
-                        //                         </li>
-                        //                     );
-                        //                 }
-                        //                 return <li key={pIndex} className="text-lg text-gray-700 text-left">{point.value || point}</li>;
-                        //             })}
-                        //         </ul>
-                        //     );
-                        // }
-
-                        // Fallback for simple string in content array
 
                         if (descItem.content_type === 'points' || descItem.content_type === 'point') {
 
@@ -320,118 +248,121 @@ const BlogDetail = ({ siteSettings }) => {
 
 
     return (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 font-kelloggs">
-            {/* Header Info */}
-            <div className="mb-8">
-                <div className="flex items-center space-x-3 mb-4">
-                    <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold text-lg">
-                        {blog.user_name ? blog.user_name.charAt(0) : 'A'}
-                    </div>
-                    <div>
-                        <div className="font-semibold text-gray-900">{blog.user_name}</div>
-                        <div className="text-sm text-gray-500">{formatDate(blog.post_date)} • {blog.read_time}</div>
-                    </div>
-                </div>
-
-                <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 leading-tight text-left">
-                    {blog.blog_title}
-                </h1>
-
-                {/* Optional: Add "Updated" date if available */}
-                {/* <div className="text-sm text-gray-500 mb-8">Updated Sep 10, 2026</div> */}
-
-
-            </div>
-
-            {/* Social Share (Placeholder) */}
-            <div className="flex items-center justify-between border-t border-b border-gray-100 py-4 mb-10">
-                <div className="flex space-x-4">
-                    <button className="text-gray-400 hover:text-gray-600" onClick={() => openUrl(siteSettings?.facebookurl)}><FiFacebook size={20} /></button>
-                    <button className="text-gray-400 hover:text-gray-600" onClick={() => openUrl(siteSettings?.twitterurl)}><RiTwitterXFill size={20} /></button>
-                    <button className="text-gray-400 hover:text-gray-600" ><AiFillLinkedin size={20} /></button>
-                    <button className="text-gray-400 hover:text-gray-600 relative" onClick={handleCopy}><IoIosLink size={20} />
-                        {copied && (
-                            <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs bg-black text-white px-2 py-1 rounded">
-                                Copied!
-                            </span>
-                        )}</button>
-                </div>
-                <div className="flex space-x-4 text-gray-500 text-sm">
-                    {/* <span>{blog.views} views</span>
-                    <span>{blog.comments} comments</span> */}
-                </div>
-            </div>
-
-            {/* Main Content */}
-            <div className="prose prose-lg max-w-none">
-                {sortedBodyKeys.map(key => renderBodySection(key, blog.blog_body[key]))}
-            </div>
-
-            {/* Bottom Interactions */}
-            <div className="border-t border-gray-200 mt-12 pt-8 flex items-center justify-between">
-                <div className="flex items-center space-x-6 text-gray-500">
-                    <span>{blog.views} views</span>
-                    <span>{commentsList.length} comments</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                    <span>{blog.likes}</span>
-                    <FaRegHeart className="text-red-500 cursor-pointer hover:fill-current" />
-                </div>
-            </div>
-            <div className='mt-12'>
-                <RecentBlogs id={id} />
-            </div>
-            {/* Comment Section */}
-            <div className="mt-12">
-                <h3 className="text-2xl font-bold mb-6">Drop your answer in the comment section below</h3>
-                <div className="flex flex-col space-y-4">
-                    <div className="flex space-x-4">
-                        <div className="w-10 h-10 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center font-bold text-gray-500">G</div>
-                        <textarea
-                            className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                            rows="3"
-                            placeholder="Add a comment..."
-                            value={commentText}
-                            onChange={(e) => setCommentText(e.target.value)}
-                        ></textarea>
-                    </div>
-                    <div className="flex justify-end">
-                        <button
-                            onClick={handlePostComment}
-                            disabled={!commentText.trim()}
-                            className="px-6 py-2 rounded-full font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed btn-hover-effect"
-                        >
-                            Post Comment
-                        </button>
-                    </div>
-                </div>
-
-                {/* Comments List */}
-                <div className="mt-10 space-y-8">
-                    {commentsList.map((comment) => (
-                        <div key={comment.id} className="flex space-x-4">
-                            <div className="w-10 h-10 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center font-bold text-gray-500">
-                                {comment.user.charAt(0)}
-                            </div>
-                            <div className="flex-1">
-                                <div className="flex items-center justify-between mb-1">
-                                    <span className="font-bold text-gray-900">{comment.user}</span>
-                                    <span className="text-sm text-gray-500">{formatDate(comment.date)}</span>
-                                </div>
-                                <p className="text-gray-700 text-left">{comment.text}</p>
-                                <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
-                                    <button className="flex items-center space-x-1 hover:text-red-600 transition-colors">
-                                        <FaRegHeart size={14} />
-                                        <span>Like</span>
-                                    </button>
-                                    <button className="hover:text-blue-600 transition-colors">Reply</button>
-                                </div>
-                            </div>
+        <>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 font-kelloggs">
+                {/* Header Info */}
+                <div className="mb-8">
+                    <div className="flex items-center space-x-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold text-lg">
+                            {blog.user_name ? blog.user_name.charAt(0) : 'A'}
                         </div>
-                    ))}
+                        <div>
+                            <div className="font-semibold text-gray-900">{blog.user_name}</div>
+                            <div className="text-sm text-gray-500">{formatDate(blog.post_date)} • {blog.read_time}</div>
+                        </div>
+                    </div>
+
+                    <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 leading-tight text-left">
+                        {blog.blog_title}
+                    </h1>
+
+                    {/* Optional: Add "Updated" date if available */}
+                    {/* <div className="text-sm text-gray-500 mb-8">Updated Sep 10, 2026</div> */}
+
+
+                </div>
+
+                {/* Social Share (Placeholder) */}
+                <div className="flex items-center justify-between border-t border-b border-gray-100 py-4 mb-10">
+                    <div className="flex space-x-4">
+                        <button className="text-gray-400 hover:text-gray-600" onClick={() => openUrl(siteSettings?.facebookurl)}><FiFacebook size={20} /></button>
+                        <button className="text-gray-400 hover:text-gray-600" onClick={() => openUrl(siteSettings?.twitterurl)}><RiTwitterXFill size={20} /></button>
+                        <button className="text-gray-400 hover:text-gray-600" ><AiFillLinkedin size={20} /></button>
+                        <button className="text-gray-400 hover:text-gray-600 relative" onClick={handleCopy}><IoIosLink size={20} />
+                            {copied && (
+                                <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs bg-black text-white px-2 py-1 rounded">
+                                    Copied!
+                                </span>
+                            )}</button>
+                    </div>
+                    <div className="flex space-x-4 text-gray-500 text-sm">
+                        {/* <span>{blog.views} views</span>
+                    <span>{blog.comments} comments</span> */}
+                    </div>
+                </div>
+
+                {/* Main Content */}
+                <div className="prose prose-lg max-w-none">
+                    {sortedBodyKeys.map(key => renderBodySection(key, blog.blog_body[key]))}
+                </div>
+
+                {/* Bottom Interactions */}
+                <div className="border-t border-gray-200 mt-12 pt-8 flex items-center justify-between">
+                    <div className="flex items-center space-x-6 text-gray-500">
+                        <span>{blog.views} views</span>
+                        <span>{commentsList.length} comments</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                        <span>{blog.likes}</span>
+                        <FaRegHeart className="text-red-500 cursor-pointer hover:fill-current" />
+                    </div>
+                </div>
+                <div className='mt-12'>
+                    <RecentBlogs id={id} />
+                </div>
+                {/* Comment Section */}
+                <div className="mt-12">
+                    <h3 className="text-2xl font-bold mb-6">Drop your answer in the comment section below</h3>
+                    <div className="flex flex-col space-y-4">
+                        <div className="flex space-x-4">
+                            <div className="w-10 h-10 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center font-bold text-gray-500">G</div>
+                            <textarea
+                                className="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
+                                rows="3"
+                                placeholder="Add a comment..."
+                                value={commentText}
+                                onChange={(e) => setCommentText(e.target.value)}
+                            ></textarea>
+                        </div>
+                        <div className="flex justify-end">
+                            <button
+                                onClick={handlePostComment}
+                                disabled={!commentText.trim()}
+                                className="px-6 py-2 rounded-full font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed btn-hover-effect"
+                            >
+                                Post Comment
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Comments List */}
+                    <div className="mt-10 space-y-8">
+                        {commentsList.map((comment) => (
+                            <div key={comment.id} className="flex space-x-4">
+                                <div className="w-10 h-10 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center font-bold text-gray-500">
+                                    {comment.user.charAt(0)}
+                                </div>
+                                <div className="flex-1">
+                                    <div className="flex items-center justify-between mb-1">
+                                        <span className="font-bold text-gray-900">{comment.user}</span>
+                                        <span className="text-sm text-gray-500">{formatDate(comment.date)}</span>
+                                    </div>
+                                    <p className="text-gray-700 text-left">{comment.text}</p>
+                                    <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
+                                        <button className="flex items-center space-x-1 hover:text-red-600 transition-colors">
+                                            <FaRegHeart size={14} />
+                                            <span>Like</span>
+                                        </button>
+                                        <button className="hover:text-blue-600 transition-colors">Reply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
-        </div>
+            <ImagePopup activeImage={activeImage} setActiveImage={setActiveImage}/>
+        </>
     );
 };
 
