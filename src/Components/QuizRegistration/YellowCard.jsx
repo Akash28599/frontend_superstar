@@ -1,4 +1,3 @@
-import { COLORS, FONTS } from '../../common/config';
 import { MdVpnKey } from "react-icons/md";
 import { MdOutlineStarPurple500 } from "react-icons/md";
 
@@ -47,14 +46,3 @@ export default YellowCard;
 const iconBox="bg-white w-16 h-16 rounded-[20px] mx-auto mb-[15px] flex items-center justify-center text-[34px] shadow-[0_4px_10px_rgba(0,0,0,0.1)]"
 
 const yellowCardStyle ="bg-kelloggs-gold rounded-[30px] text-center shadow-[0_8px_25px_rgba(0,0,0,0.08)]"
-
-const redBtn = {
-    backgroundColor: COLORS.red,
-    color: '#fff',
-    border: 'none',
-    padding: '14px',
-    borderRadius: '12px',
-    fontWeight: '700',
-    cursor: 'pointer',
-    fontFamily: FONTS.primary
-};
