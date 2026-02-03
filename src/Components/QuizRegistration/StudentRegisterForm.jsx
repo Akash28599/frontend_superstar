@@ -3,6 +3,7 @@ import { FaWpforms } from "react-icons/fa";
 import RegistrationSuccessModal from './RegistrationSuccessModal';
 import { useNavigate } from 'react-router-dom';
 import './StudentRegisterForm.css'
+import { API_CONFIG } from '../../common/config';
 
 const StudentRegister = ({ onClose }) => {
 
@@ -218,7 +219,7 @@ const uploadFiles = async (students) => {
     return {};
   }
 
-  const res = await fetch('http://localhost:1337/api/upload', {
+  const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.MEDIA_UPLOAD}`, {
     method: 'POST',
     body: formData
   });
@@ -262,7 +263,7 @@ const createStudents = async (students, fileMap) => {
       }
     };
 
-    const res = await fetch('http://localhost:1337/api/students-quiz-registrations', {
+    const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.STUDENTS_QUIZ_REGISTRATION}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -300,7 +301,7 @@ const createStudents = async (students, fileMap) => {
       }
     };
 
-    const res = await fetch('http://localhost:1337/api/school-quiz-registrations', {
+    const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.SCHOOL_QUIZ_REGISTRATION}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -448,7 +449,7 @@ const createStudents = async (students, fileMap) => {
     `;
 
     try {
-      const emailRes = await fetch('http://localhost:1337/api/send-registration-email', {
+      const emailRes = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.SEND_EMAIL}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -6,7 +6,7 @@ export const API_CONFIG = {
     ENDPOINTS: {
         HOME_BANNERS: '/api/homebanners?populate=*',
         COCO_HEADS: '/api/coco-heads?populate=*',
-        OUR_PRODUCTS:'/api/our-products?populate=*',
+        OUR_PRODUCTS: '/api/our-products?populate=*',
         QUIZ_LANDING: '/api/quiz-landing-page?populate=*',
         CLUB_LANDING: '/api/clubs-landing-page?populate=*',
         STORIES: '/api/stories?populate=*',
@@ -14,7 +14,11 @@ export const API_CONFIG = {
         PRODUCTS: '/api/products?populate=*',
         GAMES: '/api/games?populate=*',
         FOOTER: '/api/sitesettings?populate=*',
-        NAVBAR:'/api/navbars?populate=*'
+        NAVBAR: '/api/navbars?populate=*',
+        MEDIA_UPLOAD: '/api/upload',
+        STUDENTS_QUIZ_REGISTRATION: '/api/students-quiz-registrations',
+        SCHOOL_QUIZ_REGISTRATION: '/api/school-quiz-registrations',
+        SEND_EMAIL:'/api/send-registration-email',
     }
 };
 
