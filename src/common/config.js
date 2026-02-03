@@ -19,7 +19,8 @@ export const API_CONFIG = {
         STUDENTS_QUIZ_REGISTRATION: '/api/students-quiz-registrations',
         SCHOOL_QUIZ_REGISTRATION: '/api/school-quiz-registrations',
         SEND_EMAIL:'/api/send-registration-email',
-    }
+    },
+    API_ACCESS_TOKEN:`fa11f3f88c51dabb35225c63edda42287e11e09ff9737c0adef319aa3bac81d274bf9cf9485944ed7f9ef217fab1c46cf1cc4d72a3e259ceef3229b297e2704cf8dee1b9358da6cf95301c14f56fd4af6fdf3ac8df23a46f5ab5d8f6528431750b92fee5ac43ac6c53d1ecdc54d8002d3487967d85f599a4d38038eb9eab2bd4`
 };
 
 // Theme Colors

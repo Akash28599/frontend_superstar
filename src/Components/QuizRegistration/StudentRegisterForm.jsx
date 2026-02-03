@@ -13,7 +13,7 @@ const StudentRegister = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  
+
   const emptyStudent = {
     fullName: '',
     birthCertificate: null,
@@ -50,7 +50,7 @@ const StudentRegister = ({ onClose }) => {
     const extension = originalFile.name.split('.').pop();
     const nameWithoutExt = originalFile.name.replace(/\.[^/.]+$/, "");
     const uniqueName = `${nameWithoutExt}_${timestamp}_${randomString}.${extension}`;
-    
+
     // Create a new File object with the unique name
     return new File([originalFile], uniqueName, { type: originalFile.type });
   };
@@ -62,19 +62,19 @@ const StudentRegister = ({ onClose }) => {
     if (!registerForm.schoolName.trim()) {
       newErrors.schoolName = 'School name is required';
     }
-    
+
     if (!registerForm.schoolEmail.trim()) {
       newErrors.schoolEmail = 'School email is required';
     } else if (!validateEmail(registerForm.schoolEmail)) {
       newErrors.schoolEmail = 'Please enter a valid email address';
     }
-    
+
     if (!registerForm.schoolContact.trim()) {
       newErrors.schoolContact = 'Contact number is required';
     } else if (!validateNigerianPhone(registerForm.schoolContact)) {
       newErrors.schoolContact = 'Please enter a valid 10-digit Nigerian phone number';
     }
-    
+
     if (!registerForm.schoolAddress.trim()) {
       newErrors.schoolAddress = 'School address is required';
     }
@@ -83,15 +83,15 @@ const StudentRegister = ({ onClose }) => {
     ['student1', 'student2'].forEach((key, index) => {
       const student = registerForm[key];
       const num = index + 1;
-      
+
       if (!student.fullName.trim()) {
         newErrors[`${key}.fullName`] = `Student ${num} name is required`;
       }
-      
+
       if (!student.birthCertificate) {
         newErrors[`${key}.birthCertificate`] = `Student ${num} birth certificate is required`;
       }
-      
+
       if (student.hasDisability && !student.disabilityDetails.trim()) {
         newErrors[`${key}.disabilityDetails`] = `Please describe Student ${num}'s disability`;
       }
@@ -102,16 +102,16 @@ const StudentRegister = ({ onClose }) => {
       const student = registerForm[key];
       const num = index + 3;
       const hasAnyData = student.fullName.trim() || student.birthCertificate || student.hasDisability;
-      
+
       if (hasAnyData) {
         if (!student.fullName.trim()) {
           newErrors[`${key}.fullName`] = `Student ${num} name is required`;
         }
-        
+
         if (!student.birthCertificate) {
           newErrors[`${key}.birthCertificate`] = `Student ${num} birth certificate is required`;
         }
-        
+
         if (student.hasDisability && !student.disabilityDetails.trim()) {
           newErrors[`${key}.disabilityDetails`] = `Please describe Student ${num}'s disability`;
         }
@@ -151,14 +151,14 @@ const StudentRegister = ({ onClose }) => {
     }
 
     const uniqueFile = generateUniqueFileName(file);
-    
+
     setRegisterForm(prev => ({
       ...prev,
       [studentKey]: { ...prev[studentKey], birthCertificate: uniqueFile }
     }));
-    
+
     setHasUnsavedChanges(true);
-    
+
     // Clear error for this field
     setErrors(prev => {
       const newErrors = { ...prev };
@@ -167,20 +167,20 @@ const StudentRegister = ({ onClose }) => {
     });
   };
 
-const handleFileRemove = (studentKey, fieldKey) => {
-  setRegisterForm(prev => ({
-    ...prev,
-    [studentKey]: {
-      ...prev[studentKey],
-      [fieldKey]: null
-    }
-  }));
-  setHasUnsavedChanges(true);
-};
+  const handleFileRemove = (studentKey, fieldKey) => {
+    setRegisterForm(prev => ({
+      ...prev,
+      [studentKey]: {
+        ...prev[studentKey],
+        [fieldKey]: null
+      }
+    }));
+    setHasUnsavedChanges(true);
+  };
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
-    
+
     // Handle page reload warning
     const handleBeforeUnload = (e) => {
       if (hasUnsavedChanges) {
@@ -191,7 +191,7 @@ const handleFileRemove = (studentKey, fieldKey) => {
     };
 
     window.addEventListener('beforeunload', handleBeforeUnload);
-    
+
     return () => {
       document.body.style.overflow = 'auto';
       document.body.style.height = 'auto';
@@ -200,87 +200,87 @@ const handleFileRemove = (studentKey, fieldKey) => {
   }, [hasUnsavedChanges]);
 
   // 2️⃣ Upload files
-const uploadFiles = async (students) => {
-  const formData = new FormData();
-  let fileCount = 0;
-  const fileIndexMap = {}; // Track which array index corresponds to which student
+  const uploadFiles = async (students) => {
+    const formData = new FormData();
+    let fileCount = 0;
+    const fileIndexMap = {}; // Track which array index corresponds to which student
 
-  students.forEach((student, index) => {
-    // Only upload if student has a name (indicating they have data)
-    if (student.fullName && student.birthCertificate instanceof File) {
-      formData.append('files', student.birthCertificate);
-      fileIndexMap[fileCount] = index; // Map upload array position to student index
-      fileCount++;
-    }
-  });
-
-  if (fileCount === 0) {
-    console.warn('No files to upload, skipping /upload');
-    return {};
-  }
-
-  const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.MEDIA_UPLOAD}`, {
-    method: 'POST',
-    body: formData
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text);
-  }
-
-  const uploadedFiles = await res.json();
-
-  const fileMap = {};
-  uploadedFiles.forEach((file, uploadIndex) => {
-    const studentIndex = fileIndexMap[uploadIndex];
-    fileMap[`student_${studentIndex}`] = file.id;
-  });
-
-  return fileMap;
-};
-
-  // 3️⃣ Create students (only those with data)
-const createStudents = async (students, fileMap) => {
-  const studentIds = [];
-
-  for (let i = 0; i < students.length; i++) {
-    // Skip students without a name (no data entered)
-    if (!students[i].fullName) {
-      continue;
-    }
-
-    const payload = {
-      data: {
-        fullname: students[i].fullName,
-        is_disabled: students[i].hasDisability,
-        disability_description: students[i].hasDisability
-          ? students[i].disabilityDetails
-          : null,
-        birth_certificate: fileMap[`student_${i}`]
-          ? [fileMap[`student_${i}`]]
-          : []
+    students.forEach((student, index) => {
+      // Only upload if student has a name (indicating they have data)
+      if (student.fullName && student.birthCertificate instanceof File) {
+        formData.append('files', student.birthCertificate);
+        fileIndexMap[fileCount] = index; // Map upload array position to student index
+        fileCount++;
       }
-    };
+    });
 
-    const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.STUDENTS_QUIZ_REGISTRATION}`, {
+    if (fileCount === 0) {
+      console.warn('No files to upload, skipping /upload');
+      return {};
+    }
+
+    const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.MEDIA_UPLOAD}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: formData
     });
 
     if (!res.ok) {
-      const errText = await res.text();
-      console.error(`Student ${i + 1} creation error:`, errText);
-      throw new Error(`Student ${i + 1} creation failed`);
+      const text = await res.text();
+      throw new Error(text);
     }
 
-    const json = await res.json();
-    studentIds.push(json.data.id);
-  }
+    const uploadedFiles = await res.json();
 
-  return studentIds;
-};
+    const fileMap = {};
+    uploadedFiles.forEach((file, uploadIndex) => {
+      const studentIndex = fileIndexMap[uploadIndex];
+      fileMap[`student_${studentIndex}`] = file.id;
+    });
+
+    return fileMap;
+  };
+
+  // 3️⃣ Create students (only those with data)
+  const createStudents = async (students, fileMap) => {
+    const studentIds = [];
+
+    for (let i = 0; i < students.length; i++) {
+      // Skip students without a name (no data entered)
+      if (!students[i].fullName) {
+        continue;
+      }
+
+      const payload = {
+        data: {
+          fullname: students[i].fullName,
+          is_disabled: students[i].hasDisability,
+          disability_description: students[i].hasDisability
+            ? students[i].disabilityDetails
+            : null,
+          birth_certificate: fileMap[`student_${i}`]
+            ? [fileMap[`student_${i}`]]
+            : []
+        }
+      };
+
+      const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.STUDENTS_QUIZ_REGISTRATION}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        console.error(`Student ${i + 1} creation error:`, errText);
+        throw new Error(`Student ${i + 1} creation failed`);
+      }
+
+      const json = await res.json();
+      studentIds.push(json.data.id);
+    }
+
+    return studentIds;
+  };
 
 
   // 4️⃣ Create school
@@ -297,13 +297,13 @@ const createStudents = async (students, fileMap) => {
         email: registerForm.schoolEmail,
         contact_number: formattedPhone,
         address: registerForm.schoolAddress,
-        students_quiz_registrations: studentIds.map(id => ({ id }))
+        students: studentIds.map(id => ({ id }))
       }
     };
 
     const res = await fetch(`http://localhost:1337${API_CONFIG.ENDPOINTS.SCHOOL_QUIZ_REGISTRATION}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
       body: JSON.stringify(payload)
     });
 
@@ -319,7 +319,7 @@ const createStudents = async (students, fileMap) => {
   // 5️⃣ Send confirmation email
   const sendConfirmationEmail = async (students) => {
     const studentsWithData = students.filter(s => s.fullName);
-    
+
     // Create student list HTML
     const studentListHTML = studentsWithData.map((student, index) => `
       <tr>
@@ -471,55 +471,55 @@ const createStudents = async (students, fileMap) => {
     }
   };
 
-const handleRegistration = async (e) => {
-  e.preventDefault();
-  
-  // Validate form
-  if (!validateForm()) {
-    alert('Please fix the errors in the form before submitting.');
-    // Scroll to first error
-    const firstErrorElement = document.querySelector('.error-message');
-    if (firstErrorElement) {
-      firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    return;
-  }
+  const handleRegistration = async (e) => {
+    e.preventDefault();
 
-  setLoading(true);
-
-  try {
-    const students = [
-      registerForm.student1,
-      registerForm.student2,
-      registerForm.student3,
-      registerForm.student4
-    ];
-
-    // Validate at least 2 students have data
-    const studentsWithData = students.filter(s => s.fullName);
-    if (studentsWithData.length < 2) {
-      alert('At least 2 students must be registered (Student 1 and Student 2 are mandatory)');
-      setLoading(false);
+    // Validate form
+    if (!validateForm()) {
+      alert('Please fix the errors in the form before submitting.');
+      // Scroll to first error
+      const firstErrorElement = document.querySelector('.error-message');
+      if (firstErrorElement) {
+        firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       return;
     }
 
-    const fileMap = await uploadFiles(students);
-    const studentIds = await createStudents(students, fileMap);
-    await createSchool(studentIds);
-    
-    // Send confirmation email (non-blocking)
-    await sendConfirmationEmail(students);
+    setLoading(true);
 
-    setHasUnsavedChanges(false); // Clear unsaved changes flag
-    setShowPopup(true);
-  } catch (err) {
-    console.error('Registration error:', err);
-    const errorMessage = err.message || 'Registration failed. Please try again.';
-    alert(errorMessage);
-  } finally {
-    setLoading(false);
-  }
-};
+    try {
+      const students = [
+        registerForm.student1,
+        registerForm.student2,
+        registerForm.student3,
+        registerForm.student4
+      ];
+
+      // Validate at least 2 students have data
+      const studentsWithData = students.filter(s => s.fullName);
+      if (studentsWithData.length < 2) {
+        alert('At least 2 students must be registered (Student 1 and Student 2 are mandatory)');
+        setLoading(false);
+        return;
+      }
+
+      const fileMap = await uploadFiles(students);
+      const studentIds = await createStudents(students, fileMap);
+      await createSchool(studentIds);
+
+      // Send confirmation email (non-blocking)
+      await sendConfirmationEmail(students);
+
+      setHasUnsavedChanges(false); // Clear unsaved changes flag
+      setShowPopup(true);
+    } catch (err) {
+      console.error('Registration error:', err);
+      const errorMessage = err.message || 'Registration failed. Please try again.';
+      alert(errorMessage);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
 
@@ -617,10 +617,10 @@ const handleRegistration = async (e) => {
             return (
               <div key={key}>
                 <h2>
-                  Student {num} Registration 
-                  <span style={{ 
-                    marginLeft: '10px', 
-                    fontSize: '14px', 
+                  Student {num} Registration
+                  <span style={{
+                    marginLeft: '10px',
+                    fontSize: '14px',
                     color: isMandatory ? '#d20640' : '#666',
                     fontWeight: 'normal'
                   }}>
@@ -758,15 +758,15 @@ const handleRegistration = async (e) => {
             </p>
             <div>
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input 
-                  required 
-                  type="checkbox" 
+                <input
+                  required
+                  type="checkbox"
                   onChange={(e) => {
                     setIsTermsAgreed(e.target.checked);
                     setErrors(prev => ({ ...prev, terms: '' }));
                   }}
                   style={{ accentColor: '#d20640' }}
-                /> 
+                />
                 I agree to the Terms & Conditions
               </label>
               {errors.terms && (
