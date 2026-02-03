@@ -103,6 +103,7 @@
 
 /* Inputs */
 .sr-grid input {
+    width: 100%;
     padding: 8px;
     border-radius: 6px;
     border: 1px solid #ccc;
