@@ -277,7 +277,7 @@ const StudentRegister = ({ onClose }) => {
 
       // First, try to fetch existing slots
       const res = await fetch(
-        `http://localhost:1337/api/exam-slot-bookings?filters[exam_date][$eq]=${dateStr}&populate=school_quiz_registration`
+        `http://localhost:1337/api/exam-slots-bookings?filters[exam_date][$eq]=${dateStr}&populate=schools`
       );
       const json = await res.json();
 
@@ -287,7 +287,7 @@ const StudentRegister = ({ onClose }) => {
         const seenTimes = new Set();
 
         json.data.forEach(slot => {
-          const timeKey = `${slot.slot_start_time}-${slot.slot_end_time}`;
+          const timeKey = `${slot.exam_date}-${slot.slot_start_time}-${slot.slot_end_time}`;
           if (!seenTimes.has(timeKey)) {
             seenTimes.add(timeKey);
             uniqueSlots.push(slot);
@@ -306,7 +306,7 @@ const StudentRegister = ({ onClose }) => {
         // Create slots in database
         const createdSlots = [];
         for (const slot of generatedSlots) {
-          const createRes = await fetch('http://localhost:1337/api/exam-slot-bookings', {
+          const createRes = await fetch('http://localhost:1337/api/exam-slots-bookings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
             body: JSON.stringify({ data: slot })
@@ -416,7 +416,7 @@ const StudentRegister = ({ onClose }) => {
           }
         };
 
-        const res = await fetch('http://localhost:1337/api/students-quiz-registrations', {
+        const res = await fetch('http://localhost:1337/api/student-quiz-registrations', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
           body: JSON.stringify(payload)
@@ -441,11 +441,13 @@ const StudentRegister = ({ onClose }) => {
           email: registerForm.schoolEmail,
           contact_number: formattedPhone,
           address: registerForm.schoolAddress,
-          students: studentIds
+          students: studentIds,
+          exam_slot: selectedSlot.documentId   // 🔥 THIS LINE
         }
       };
 
-      const schoolRes = await fetch('http://localhost:1337/api/school-quiz-registrations', {
+
+      const schoolRes = await fetch('http://localhost:1337/api/schools-quiz-registrations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
         body: JSON.stringify(schoolPayload)
@@ -463,18 +465,19 @@ const StudentRegister = ({ onClose }) => {
         throw new Error(errJson?.error?.message || 'School creation failed');
       }
 
-      const schoolData = await schoolRes.json();
+      await schoolRes.json();
 
       // Update slot booking
+
       const slotPayload = {
         data: {
-          school_quiz_registration: schoolData.data.documentId, // ✅ Use documentId
-          students_count: (selectedSlot.students_count ?? 0) + studentsWithData.length
+          students_count:
+            (selectedSlot.students_count ?? 0) + studentsWithData.length
         }
       };
 
       const slotRes = await // ✅ CORRECT - Use documentId (Strapi v5)
-        fetch(`http://localhost:1337/api/exam-slot-bookings/${selectedSlot.documentId}`, {
+        fetch(`http://localhost:1337/api/exam-slots-bookings/${selectedSlot.documentId}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -660,7 +663,7 @@ const StudentRegister = ({ onClose }) => {
                     required
                     placeholder="School Contact Number (10 digits)"
                     type="tel"
-                    maxLength="11"
+                    maxLength="10"
                     value={registerForm.schoolContact}
                     onChange={(e) => {
                       const value = e.target.value.replace(/\D/g, '');
