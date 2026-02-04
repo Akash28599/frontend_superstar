@@ -21,7 +21,6 @@ const StudentRegister = ({ onClose }) => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [availableSlots, setAvailableSlots] = useState([]);
   const [selectedSlot, setSelectedSlot] = useState(null);
-  console.log('Selected slot:', selectedSlot);
 
   const emptyStudent = {
     fullName: '',
@@ -300,7 +299,6 @@ const StudentRegister = ({ onClose }) => {
         setAvailableSlots(uniqueSlots);
       } else {
         // No slots exist, generate them
-        console.log('No slots found, generating slots for date:', dateStr);
         const generatedSlots = generateTimeSlotsForDate(date, examConfig);
 
         // Create slots in database
@@ -393,25 +391,35 @@ const StudentRegister = ({ onClose }) => {
         registerForm.student4
       ];
 
-      const studentsWithData = students.filter(s => s.fullName);
+      // Keep only students with names and keep original index for file mapping
+      const studentsIndexed = students
+        .map((s, idx) => ({ student: s, index: idx }))
+        .filter(item => item.student.fullName);
+
+      // Actual students array to use for booking and emailing
+      const studentsWithData = studentsIndexed.map(i => i.student);
 
       // Upload files
       const fileMap = await uploadFiles(students);
 
       // Create students with credentials
       const studentIds = [];
-      for (let i = 0; i < students.length; i++) {
-        if (!students[i].fullName) continue;
+      const credentialsMap = [];
 
-        const { username, password } = generateCredentials(students[i].fullName, i);
+      for (const item of studentsIndexed) {
+        const i = item.index;
+        const st = item.student;
+
+        const { username, password } = generateCredentials(st.fullName, i);
+        credentialsMap.push({ username, password });
 
         const payload = {
           data: {
-            fullname: students[i].fullName,
+            fullname: st.fullName,
             username: username,
             password: password, // Store hashed in production!
-            is_disabled: students[i].hasDisability,
-            disability_description: students[i].hasDisability ? students[i].disabilityDetails : null,
+            is_disabled: st.hasDisability,
+            disability_description: st.hasDisability ? st.disabilityDetails : null,
             birth_certificate: fileMap[`student_${i}`] ? [fileMap[`student_${i}`]] : []
           }
         };
@@ -469,27 +477,36 @@ const StudentRegister = ({ onClose }) => {
 
       // Update slot booking
 
-      const slotPayload = {
-        data: {
-          students_count:
-            (selectedSlot.students_count ?? 0) + studentsWithData.length
-        }
-      };
-
-      const slotRes = await // ✅ CORRECT - Use documentId (Strapi v5)
-        fetch(`http://localhost:1337/api/exam-slots-bookings/${selectedSlot.documentId}`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
-          },
-          body: JSON.stringify(slotPayload)
+      const slotRes = await fetch(`http://localhost:1337/api/exam-slots-bookings/${selectedSlot.documentId}/book`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
+        },
+        body: JSON.stringify({
+          studentsToBook: studentsWithData.length
         })
+      });
 
-      if (!slotRes.ok) throw new Error('Slot booking failed');
+      if (!slotRes.ok) {
+        const err = await slotRes.json();
+        // Check for specific errors
+        if (err.message?.includes('Insufficient space')) {
+          alert('⚠️ Sorry! This slot just filled up. Please select another time slot.');
+          // Refresh slots
+          await fetchSlotsForDate(selectedDate);
+          return;
+        }
+        throw new Error(err.message || 'Slot booking failed');
+      }
 
-      // Send confirmation email
-      await sendConfirmationEmail(studentsWithData);
+      await slotRes.json();
+
+      // Debug logs to verify mapping/order before sending email
+      console.log('Students to email:', studentsIndexed.map(i => i.student));
+      console.log('Credentials map:', credentialsMap);
+
+      await sendConfirmationEmail(studentsIndexed.map(i => i.student), credentialsMap);
 
       setHasUnsavedChanges(false);
       setShowPopup(true);
@@ -501,15 +518,39 @@ const StudentRegister = ({ onClose }) => {
     }
   };
 
-  // Send confirmation email
-  const sendConfirmationEmail = async (students) => {
-    const studentListHTML = students.map((student, index) => `
-      <tr>
-        <td style="padding: 10px; border-bottom: 1px solid #eee;">${index + 1}</td>
-        <td style="padding: 10px; border-bottom: 1px solid #eee;">${student.fullName}</td>
-        <td style="padding: 10px; border-bottom: 1px solid #eee;">${student.hasDisability ? 'Yes - ' + student.disabilityDetails : 'No'}</td>
-      </tr>
-    `).join('');
+  // Send confirmation email with credentials
+  const sendConfirmationEmail = async (students, credentialsMap) => {
+    // Pair students with matching credentials (safe fallback if missing)
+    const pairs = students.map((student, index) => ({
+      student,
+      creds: credentialsMap[index] || { username: 'N/A', password: 'N/A' }
+    }));
+
+    // Debugging info
+    console.log('Email pairs:', pairs);
+
+    // Build table rows using the pairs to guarantee correct mapping
+    const studentListHTML = pairs.map((p, idx) => {
+      const { student, creds } = p;
+      return `
+        <tr>
+          <td style="padding: 10px; border-bottom: 1px solid #eee;">${idx + 1}</td>
+          <td style="padding: 10px; border-bottom: 1px solid #eee;">${student.fullName}</td>
+          <td style="padding: 10px; border-bottom: 1px solid #eee;">${student.hasDisability ? 'Yes - ' + student.disabilityDetails : 'No'}</td>
+          <td style="padding: 10px; border-bottom: 1px solid #eee;">
+            <strong>Username:</strong> ${creds.username || 'N/A'}<br/>
+            <strong>Password:</strong> ${creds.password || 'N/A'}
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+
+    // Plain preformatted block to guarantee visibility in email clients
+    const credentialsPre = pairs.map((p, idx) => {
+      const creds = p.creds || { username: 'N/A', password: 'N/A' };
+      return `${idx + 1}. ${p.student.fullName} — Username: ${creds.username}  Password: ${creds.password}`;
+    }).join('\n');
 
     const emailHTML = `
       <!DOCTYPE html>
@@ -527,8 +568,6 @@ const StudentRegister = ({ onClose }) => {
           th { background: #d20640; color: white; padding: 12px; text-align: left; }
           td { padding: 10px; }
           .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #d20640; color: #666; font-size: 14px; }
-          .highlight { color: #d20640; font-weight: bold; }
-          .note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 4px; }
         </style>
       </head>
       <body>
@@ -539,53 +578,51 @@ const StudentRegister = ({ onClose }) => {
           </div>
           
           <div class="content">
-            <p>Dear <span class="highlight">${registerForm.schoolName}</span>,</p>
-            
+            <p>Dear <strong>${registerForm.schoolName}</strong>,</p>
             <p>Thank you for registering! Your exam slot has been confirmed.</p>
             
             <div class="school-info">
               <h3 style="color: #d20640; margin-top: 0;">Exam Details</h3>
-              <div class="info-row">
-                <span class="info-label">Date:</span>
-                <span>${selectedDate.toLocaleDateString()}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">Time:</span>
-                <span>${selectedSlot.slot_start_time} - ${selectedSlot.slot_end_time}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">Students:</span>
-                <span>${students.length}</span>
-              </div>
+              <div class="info-row"><span class="info-label">Date:</span> ${selectedDate ? selectedDate.toLocaleDateString() : 'TBA'}</div>
+              <div class="info-row"><span class="info-label">Time:</span> ${selectedSlot ? `${selectedSlot.slot_start_time} - ${selectedSlot.slot_end_time}` : 'TBA'}</div>
+              <div class="info-row"><span class="info-label">Number of Students:</span> ${pairs.length}</div>
             </div>
 
-            <h3 style="color: #d20640;">Registered Students</h3>
+            <h3 style="color: #d20640;">Registered Students & Credentials</h3>
             <table>
               <thead>
                 <tr>
                   <th>#</th>
                   <th>Student Name</th>
                   <th>Disability Status</th>
+                  <th>Login Credentials</th>
                 </tr>
               </thead>
               <tbody>
                 ${studentListHTML}
               </tbody>
             </table>
-
-            <div class="note">
-              <strong>📌 Important:</strong> Student login credentials will be sent separately before the exam date.
-            </div>
-
             <div class="footer">
-              <p style="margin: 5px 0;"><strong>Kellogg's Superstars Quiz Show</strong></p>
-              <p style="margin: 5px 0;">Ages 8-11 | Primary 5 to JSS1</p>
+              <p><strong>Kellogg's Superstars Quiz Show</strong></p>
+              <p>Ages 8-11 | Primary 5 to JSS1</p>
             </div>
           </div>
         </div>
       </body>
       </html>
     `;
+
+    // Build plain text fallback using the same pairs
+    const textFallback = `Registration confirmed for ${registerForm.schoolName}. The students and their credentials:\n\n` +
+      pairs.map((p, i) => {
+        const creds = p.creds || { username: 'N/A', password: 'N/A' };
+        return `${i + 1}. ${p.student.fullName} - Username: ${creds.username}, Password: ${creds.password}`;
+      }).join('\n');
+
+    // Debug: log the final html/text before sending
+    console.log('Prepared registration email HTML:', emailHTML);
+    console.log('Prepared registration email text:', textFallback);
+    console.log('Prepared credentials pre block:', credentialsPre);
 
     try {
       await fetch('http://localhost:1337/api/send-registration-email', {
@@ -596,13 +633,17 @@ const StudentRegister = ({ onClose }) => {
           schoolName: registerForm.schoolName,
           subject: '✅ Registration Confirmed - Kellogg\'s Superstars Quiz Show',
           html: emailHTML,
-          text: `Registration confirmed for ${registerForm.schoolName}`
+          text: textFallback,
+          // hint to server to use the provided credentials and avoid adding "sent separately" note
+          includeCredentials: true,
+          credentials: pairs.map((p, i) => ({ name: p.student.fullName, username: p.creds.username, password: p.creds.password }))
         })
       });
     } catch (emailError) {
       console.error('Email error:', emailError);
     }
   };
+
 
   return (
     <div className="sr-container">
