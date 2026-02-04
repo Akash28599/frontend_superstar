@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { API_CONFIG, COLORS, FONTS } from '../common/config';
 import LoadingSpinner from '../Components/Common/LoadingSpinner';
 import { StudentLogin } from '../Components/QuizRegistration/StudentLogin';
@@ -7,42 +7,95 @@ import YellowCard from '../Components/QuizRegistration/YellowCard';
 import Rewatch from '../Components/QuizRegistration/Rewatch';
 import QuizWaitlist from '../Components/QuizRegistration/QuizWaitlist';
 import Roadmap from '../Components/QuizRegistration/Roadmap';
+
 const QuizPage = () => {
-    const [showLogin, setShowLogin] = useState(false);
-    const [showRegister, setShowRegister] = useState(false);
-    const [isLoading, setLoading] = useState(true);
-    const [isError, setError] = useState(false);
-    const [data, setData] = useState(null);
+  const [showLogin, setShowLogin] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
+  const [isLoading, setLoading] = useState(true);
+  const [isError, setError] = useState(false);
+  const [data, setData] = useState(null);
+  const [registrationStatus, setRegistrationStatus] = useState(null); // 'before', 'open', 'closed'
+  const [examConfig, setExamConfig] = useState(null);
+
+  const wishlistRef = useRef()
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // Fetch quiz landing page data
+        const res = await fetch(
+          `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.QUIZ_LANDING}`
+        );
+        const json = await res.json();
+        setData(json.data);
+
+        // Fetch exam configuration to check registration status
+        const configRes = await fetch(
+          `http://localhost:1337/api/exam-slot-information`
+        );
+        const configJson = await configRes.json();
+        const config = configJson.data;
+        setExamConfig(config);
+        // Check registration period
+        const now = new Date();
+        const regStart = new Date(config.registration_start_date);
+        const regEnd = new Date(config.registration_end_date);
+
+        if (now < regStart) {
+          setRegistrationStatus({
+            status: 'before',
+            startDate: regStart,
+            message: `Registration opens on ${regStart.toLocaleDateString('en-US', {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })}`
+          });
+        } else if (now > regEnd) {
+          setRegistrationStatus({
+            status: 'closed',
+            endDate: regEnd,
+            message: `Registration closed on ${regEnd.toLocaleDateString('en-US', {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })}`
+          });
+        } else {
+          setRegistrationStatus({
+            status: 'open',
+            message: 'Registration is currently open!'
+          });
+        }
+      } catch (e) {
+        console.error('Error fetching data:', e);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
 
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const res = await fetch(
-                    `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.QUIZ_LANDING}`
-                );
-                const json = await res.json();
-                setData(json.data);
-            } catch (e) {
-                setError(true);
-            } finally {
-                setLoading(false);
-            }
-        };
+  console.log(examConfig)
 
-        fetchData();
-    }, []);
+  if (isError) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">No data</div>;
+  if (isLoading) return <LoadingSpinner />;
 
+  // Check if registration is open
+  const isRegistrationOpen = registrationStatus?.status === 'open';
 
+  return (
+    <div style={{ fontFamily: FONTS.primary, backgroundColor: '#fff', minHeight: '100vh', overflowX: 'hidden', position: 'relative' }}>
 
-    if (isError) return <div className="min-h-screen bg-kelloggs-red text-white flex items-center justify-center text-[1.2rem]">No data</div>;
-    if (isLoading) return <LoadingSpinner />;
-
-    return (
-        <div style={{ fontFamily: FONTS.primary, backgroundColor: '#fff', minHeight: '100vh', overflowX: 'hidden', position: 'relative' }}>
-
-            <style>
-                {`
+      <style>
+        {`
           /* BIG ATTRACTIVE ANIMATIONS */
           @keyframes elastic-appear {
             0% { opacity: 0; transform: translateY(100px) scale(0.5); }
@@ -155,98 +208,156 @@ const QuizPage = () => {
             }
           }
         `}
-            </style>
+      </style>
 
-            {showLogin && (
-                <div style={modalOverlay}>
-                    <StudentLogin onClose={() => setShowLogin(false)} />
-                </div>
-            )}
-            {showRegister && (
-                <div style={modalOverlay}>
-                    <StudentRegister onClose={() => setShowRegister(false)} />
-                </div>
-            )}
-
-            {/* Hanging monkey - Hidden on very small screens */}
-            <img
-                src={data.first_component.image}
-                alt="Coco"
-                className="hanging-monkey hidden sm:block"
-            />
-
-            {/* Header - Responsive */}
-            <header style={headerStyle}>
-                <div style={headerInner}>
-                    <div style={headerTextContainer}>
-                        <h1
-                            className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] m-0 font-extrabold"
-                            style={{ lineHeight: 1.3 }}
-                            dangerouslySetInnerHTML={{
-                                __html: data.heading?.replace(/Where/g, 'Where <br class="hidden md:block" />') || ''
-                            }}
-                        />
-                        <p className="text-sm sm:text-base md:text-lg lg:text-[20px] mt-3 opacity-90 leading-[1.5]">
-                            {data.sub_heading}
-                        </p>
-                    </div>
-
-                    <div style={headerActionArea}>
-                        {/* Action area empty or icon since login button moved to card */}
-                    </div>
-                </div>
-            </header>
-
-            <main className="max-w-[1100px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-10">
-                <Roadmap data={data} />
-                <YellowCard data={data} setShowRegister={setShowRegister} setShowLogin={setShowLogin} />
-
-                {/* Rewatch Section - Responsive */}
-                <Rewatch data={data} />
-
-                {/* Waitlist Section - Responsive */}
-                <QuizWaitlist data={data} />
-            </main>
+      {showLogin && isRegistrationOpen && (
+        <div style={modalOverlay}>
+          <StudentLogin onClose={() => setShowLogin(false)} />
         </div>
-    );
+      )}
+      {showRegister && isRegistrationOpen && (
+        <div style={modalOverlay}>
+          <StudentRegister onClose={() => setShowRegister(false)} />
+        </div>
+      )}
+
+      {/* Hanging monkey - Hidden on very small screens */}
+      <img
+        src={data.first_component.image}
+        alt="Coco"
+        className="hanging-monkey hidden sm:block"
+      />
+
+      {/* Header - Responsive */}
+      <header style={headerStyle}>
+        <div style={headerInner}>
+          <div style={headerTextContainer}>
+            <h1
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] m-0 font-extrabold"
+              style={{ lineHeight: 1.3 }}
+              dangerouslySetInnerHTML={{
+                __html: data.heading?.replace(/Where/g, 'Where <br class="hidden md:block" />') || ''
+              }}
+            />
+            <p className="text-sm sm:text-base md:text-lg lg:text-[20px] mt-3 opacity-90 leading-[1.5]">
+              {data.sub_heading}
+            </p>
+          </div>
+
+          <div style={headerActionArea}>
+            {/* Action area empty or icon since login button moved to card */}
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-[1100px] mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-10">
+        <Roadmap data={data} />
+        {/* Registration Status Banner */}
+        {/* REGISTRATION STATE HANDLING */}
+        {registrationStatus?.status === 'open' && (
+          <YellowCard
+            data={data}
+            setShowRegister={setShowRegister}
+            setShowLogin={setShowLogin}
+            isRegistrationOpen={true}
+            registrationStatus={registrationStatus}
+          />
+        )}
+
+        {registrationStatus?.status === 'closed' && (
+          <div className="flex flex-col gap-4 items-center mt-32">
+            <div className="px-[25px] py-[15px] rounded-xl bg-kelloggs-gold font-bold text-lg shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+              🔒 Registration is closed.
+              Join to participate in the next season.
+            </div>
+
+            <button
+              className="px-6 py-3 md:py-4 text-sm md:text-base rounded-xl font-bold btn-hover-effect w-72"
+              onClick={() =>
+                wishlistRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            >
+              Join the waitlist
+            </button>
+          </div>
+        )}
+
+        {registrationStatus?.status === 'before' && (
+          <div className="flex flex-col gap-4 items-center mt-32">
+            <div className="px-[25px] py-[15px] rounded-xl bg-kelloggs-gold font-bold text-lg shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+              ⏰ Registration will begin on
+              <br />
+              {registrationStatus.startDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              })}
+            </div>
+
+            <button
+              className="px-6 py-3 md:py-4 text-sm md:text-base rounded-xl font-bold btn-hover-effect w-72"
+              onClick={() =>
+                wishlistRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            >
+              Join to get notified
+            </button>
+          </div>
+        )}
+
+
+        {/* Rewatch Section - Responsive */}
+        <Rewatch data={data} />
+
+        {/* Waitlist Section - Responsive */}
+        <div ref={wishlistRef}>
+          <QuizWaitlist data={data} />
+        </div>
+      </main>
+    </div>
+  );
 };
+
 const headerStyle = {
-    backgroundColor: COLORS.red,
-    color: '#fff',
-    padding: '100px 20px 80px',
-    borderBottomLeftRadius: '50% 12%',
-    borderBottomRightRadius: '50% 12%',
-    position: 'relative',
-    overflow: 'hidden',
-    marginTop: '0',
-    paddingTop: '100px'
+  backgroundColor: COLORS.red,
+  color: '#fff',
+  padding: '100px 20px 80px',
+  borderBottomLeftRadius: '50% 12%',
+  borderBottomRightRadius: '50% 12%',
+  position: 'relative',
+  overflow: 'hidden',
+  marginTop: '0',
+  paddingTop: '100px'
 };
 const headerInner = {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    display: 'flex',
-    alignItems: 'center',
-    position: 'relative'
+  maxWidth: '1200px',
+  margin: '0 auto',
+  display: 'flex',
+  alignItems: 'center',
+  position: 'relative'
 };
 const headerTextContainer = {
-    textAlign: 'center',
-    flex: 1,
-    maxWidth: '1000px',
-    margin: '0 auto'
+  textAlign: 'center',
+  flex: 1,
+  maxWidth: '1000px',
+  margin: '0 auto'
 };
 const headerActionArea = { display: 'flex', alignItems: 'center', gap: '15px' };
 const modalOverlay = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    backdropFilter: 'blur(5px)',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 2000
+  position: 'fixed',
+  top: 0,
+  left: 0,
+  width: '100%',
+  height: '100%',
+  backgroundColor: 'rgba(0,0,0,0.6)',
+  backdropFilter: 'blur(5px)',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  zIndex: 2000
 };
 
 export default QuizPage;
