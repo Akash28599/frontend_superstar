@@ -6,14 +6,13 @@ import './StudentRegisterForm.css'
 import { API_CONFIG } from '../../common/config';
 
 const StudentRegister = ({ onClose }) => {
-
   const navigate = useNavigate();
   const [isTermsAgreed, setIsTermsAgreed] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  const [step, setStep] = useState(1); // 1 = Form, 2 = Slot Selection
+  const [step, setStep] = useState(1);
 
   // Slot selection state
   const [examConfig, setExamConfig] = useState(null);
@@ -25,6 +24,7 @@ const StudentRegister = ({ onClose }) => {
   const emptyStudent = {
     fullName: '',
     birthCertificate: null,
+    birthCertificateId: null,
     hasDisability: false,
     disabilityDetails: ''
   };
@@ -39,15 +39,6 @@ const StudentRegister = ({ onClose }) => {
     student3: { ...emptyStudent },
     student4: { ...emptyStudent }
   });
-
-  // Generate username and password
-  const generateCredentials = (fullName, index) => {
-    const namePart = fullName.toLowerCase().replace(/\s+/g, '');
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const username = `${namePart}${randomNum}`;
-    const password = Math.random().toString(36).slice(-8) + randomNum;
-    return { username, password };
-  };
 
   // Validation functions
   const validateEmail = (email) => {
@@ -121,7 +112,7 @@ const StudentRegister = ({ onClose }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleFileChange = (e, studentKey) => {
+  const handleFileChange = async (e, studentKey) => {
     const file = e.target.files[0];
     if (!file) return;
 
@@ -137,22 +128,50 @@ const StudentRegister = ({ onClose }) => {
     }
 
     const uniqueFile = generateUniqueFileName(file);
-    setRegisterForm(prev => ({
-      ...prev,
-      [studentKey]: { ...prev[studentKey], birthCertificate: uniqueFile }
-    }));
-    setHasUnsavedChanges(true);
-    setErrors(prev => {
-      const newErrors = { ...prev };
-      delete newErrors[`${studentKey}.birthCertificate`];
-      return newErrors;
-    });
+
+    // Upload file immediately
+    try {
+      const formData = new FormData();
+      formData.append('files', uniqueFile);
+
+      const res = await fetch('http://localhost:1337/api/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!res.ok) throw new Error('File upload failed');
+
+      const uploadedFiles = await res.json();
+      const fileId = uploadedFiles[0].id;
+
+      setRegisterForm(prev => ({
+        ...prev,
+        [studentKey]: { 
+          ...prev[studentKey], 
+          birthCertificate: uniqueFile,
+          birthCertificateId: fileId 
+        }
+      }));
+      setHasUnsavedChanges(true);
+      setErrors(prev => {
+        const newErrors = { ...prev };
+        delete newErrors[`${studentKey}.birthCertificate`];
+        return newErrors;
+      });
+    } catch (err) {
+      console.error('File upload error:', err);
+      setErrors(prev => ({ ...prev, [`${studentKey}.birthCertificate`]: 'File upload failed. Please try again.' }));
+    }
   };
 
-  const handleFileRemove = (studentKey, fieldKey) => {
+  const handleFileRemove = (studentKey) => {
     setRegisterForm(prev => ({
       ...prev,
-      [studentKey]: { ...prev[studentKey], [fieldKey]: null }
+      [studentKey]: { 
+        ...prev[studentKey], 
+        birthCertificate: null,
+        birthCertificateId: null 
+      }
     }));
     setHasUnsavedChanges(true);
   };
@@ -185,12 +204,10 @@ const StudentRegister = ({ onClose }) => {
 
     setLoading(true);
     try {
-      // Fetch exam configuration
       const configRes = await fetch('http://localhost:1337/api/exam-slot-information');
       const configJson = await configRes.json();
       setExamConfig(configJson.data);
 
-      // Generate available dates
       const dates = generateExamDates(configJson.data);
       setAvailableDates(dates);
 
@@ -203,13 +220,12 @@ const StudentRegister = ({ onClose }) => {
     }
   };
 
-  // Generate exam dates based on config
   const generateExamDates = (config) => {
     if (!config) return [];
     const dates = [];
     let current = new Date(config.exam_start_date);
     const end = new Date(current);
-    end.setDate(end.getDate() + 30); // Next 30 days
+    end.setDate(end.getDate() + 30);
 
     while (current <= end) {
       const day = current.getDay();
@@ -221,12 +237,9 @@ const StudentRegister = ({ onClose }) => {
     return dates;
   };
 
-  // Generate time slots based on config
   const generateTimeSlotsForDate = (date, config) => {
     const slots = [];
-
     const examDate = date.toISOString().split('T')[0];
-
     const [startHour, startMin] = config.slots_start_time.split(':').map(Number);
     const [endHour, endMin] = config.slots_end_time.split(':').map(Number);
     const duration = config.slot_duration;
@@ -245,9 +258,7 @@ const StudentRegister = ({ onClose }) => {
         nextMin %= 60;
       }
 
-      if (nextHour > endHour || (nextHour === endHour && nextMin > endMin)) {
-        break;
-      }
+      if (nextHour > endHour || (nextHour === endHour && nextMin > endMin)) break;
 
       const slotEnd = `${String(nextHour).padStart(2, '0')}:${String(nextMin).padStart(2, '0')}:00`;
 
@@ -264,8 +275,6 @@ const StudentRegister = ({ onClose }) => {
     return slots;
   };
 
-
-  // Fetch or create slots for selected date
   const fetchSlotsForDate = async (date) => {
     setSelectedDate(date);
     setSelectedSlot(null);
@@ -273,15 +282,12 @@ const StudentRegister = ({ onClose }) => {
 
     try {
       const dateStr = date.toISOString().split('T')[0];
-
-      // First, try to fetch existing slots
       const res = await fetch(
         `http://localhost:1337/api/exam-slots-bookings?filters[exam_date][$eq]=${dateStr}&populate=schools`
       );
       const json = await res.json();
 
       if (json.data && json.data.length > 0) {
-        // Deduplicate by time slot
         const uniqueSlots = [];
         const seenTimes = new Set();
 
@@ -293,20 +299,19 @@ const StudentRegister = ({ onClose }) => {
           }
         });
 
-        // Sort by start time
         uniqueSlots.sort((a, b) => a.slot_start_time.localeCompare(b.slot_start_time));
-
         setAvailableSlots(uniqueSlots);
       } else {
-        // No slots exist, generate them
         const generatedSlots = generateTimeSlotsForDate(date, examConfig);
-
-        // Create slots in database
         const createdSlots = [];
+        
         for (const slot of generatedSlots) {
           const createRes = await fetch('http://localhost:1337/api/exam-slots-bookings', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
+            headers: { 
+              'Content-Type': 'application/json', 
+              'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` 
+            },
             body: JSON.stringify({ data: slot })
           });
 
@@ -326,7 +331,6 @@ const StudentRegister = ({ onClose }) => {
     }
   };
 
-  // Check if slot can be booked
   const canBookSlot = (slot) => {
     const studentsCount = [
       registerForm.student1,
@@ -341,40 +345,7 @@ const StudentRegister = ({ onClose }) => {
     return remaining >= studentsCount;
   };
 
-  // Upload files
-  const uploadFiles = async (students) => {
-    const formData = new FormData();
-    let fileCount = 0;
-    const fileIndexMap = {};
-
-    students.forEach((student, index) => {
-      if (student.fullName && student.birthCertificate instanceof File) {
-        formData.append('files', student.birthCertificate);
-        fileIndexMap[fileCount] = index;
-        fileCount++;
-      }
-    });
-
-    if (fileCount === 0) return {};
-
-    const res = await fetch('http://localhost:1337/api/upload', {
-      method: 'POST',
-      body: formData
-    });
-
-    if (!res.ok) throw new Error('File upload failed');
-
-    const uploadedFiles = await res.json();
-    const fileMap = {};
-    uploadedFiles.forEach((file, uploadIndex) => {
-      const studentIndex = fileIndexMap[uploadIndex];
-      fileMap[`student_${studentIndex}`] = file.id;
-    });
-
-    return fileMap;
-  };
-
-  // Final submission
+  // 🚀 SINGLE API CALL FOR ENTIRE REGISTRATION
   const handleFinalSubmit = async () => {
     if (!selectedSlot) {
       alert('Please select a time slot');
@@ -384,57 +355,20 @@ const StudentRegister = ({ onClose }) => {
     setLoading(true);
 
     try {
+      // Prepare students array (only those with names)
       const students = [
         registerForm.student1,
         registerForm.student2,
         registerForm.student3,
         registerForm.student4
-      ];
-
-      // Keep only students with names and keep original index for file mapping
-      const studentsIndexed = students
-        .map((s, idx) => ({ student: s, index: idx }))
-        .filter(item => item.student.fullName);
-
-      // Actual students array to use for booking and emailing
-      const studentsWithData = studentsIndexed.map(i => i.student);
-
-      // Upload files
-      const fileMap = await uploadFiles(students);
-
-      // Create students with credentials
-      const studentIds = [];
-      const credentialsMap = [];
-
-      for (const item of studentsIndexed) {
-        const i = item.index;
-        const st = item.student;
-
-        const { username, password } = generateCredentials(st.fullName, i);
-        credentialsMap.push({ username, password });
-
-        const payload = {
-          data: {
-            fullname: st.fullName,
-            username: username,
-            password: password, // Store hashed in production!
-            is_disabled: st.hasDisability,
-            disability_description: st.hasDisability ? st.disabilityDetails : null,
-            birth_certificate: fileMap[`student_${i}`] ? [fileMap[`student_${i}`]] : []
-          }
-        };
-
-        const res = await fetch('http://localhost:1337/api/student-quiz-registrations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error(`Student ${i + 1} creation failed`);
-
-        const json = await res.json();
-        studentIds.push(json.data.id);
-      }
+      ]
+        .filter(s => s.fullName.trim())
+        .map(s => ({
+          fullName: s.fullName,
+          birthCertificateId: s.birthCertificateId,
+          hasDisability: s.hasDisability,
+          disabilityDetails: s.hasDisability ? s.disabilityDetails : null
+        }));
 
       // Format phone
       let formattedPhone = registerForm.schoolContact.replace(/\s+/g, '');
@@ -442,74 +376,42 @@ const StudentRegister = ({ onClose }) => {
         formattedPhone = formattedPhone.substring(1);
       }
 
-      // Create school
-      const schoolPayload = {
-        data: {
-          name: registerForm.schoolName,
-          email: registerForm.schoolEmail,
-          contact_number: formattedPhone,
-          address: registerForm.schoolAddress,
-          students: studentIds,
-          exam_slot: selectedSlot.documentId   // 🔥 THIS LINE
-        }
-      };
-
-
-      const schoolRes = await fetch('http://localhost:1337/api/schools-quiz-registrations', {
+      // 🔥 SINGLE API CALL
+      const response = await fetch('http://localhost:1337/api/school-register', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
-        body: JSON.stringify(schoolPayload)
-      });
-
-      if (!schoolRes.ok) {
-        const errJson = await schoolRes.json();
-        console.error('School creation error:', errJson);
-
-        // Handle unique constraint error
-        if (errJson.error?.message?.includes('unique')) {
-          throw new Error('A school with this email or name already exists. Please use different details.');
-        }
-
-        throw new Error(errJson?.error?.message || 'School creation failed');
-      }
-
-      await schoolRes.json();
-
-      // Update slot booking
-
-      const slotRes = await fetch(`http://localhost:1337/api/exam-slots-bookings/${selectedSlot.documentId}/book`, {
-        method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
         },
         body: JSON.stringify({
-          studentsToBook: studentsWithData.length
+          schoolName: registerForm.schoolName,
+          schoolEmail: registerForm.schoolEmail,
+          schoolContact: formattedPhone,
+          schoolAddress: registerForm.schoolAddress,
+          students: students,
+          slotDocumentId: selectedSlot.documentId
         })
       });
 
-      if (!slotRes.ok) {
-        const err = await slotRes.json();
-        // Check for specific errors
-        if (err.message?.includes('Insufficient space')) {
+      const result = await response.json();
+
+      if (!response.ok) {
+        // Handle specific errors
+        if (result.error?.message?.includes('already exists')) {
+          throw new Error('A school with this email or name already exists. Please use different details.');
+        }
+        if (result.error?.message?.includes('Insufficient space')) {
           alert('⚠️ Sorry! This slot just filled up. Please select another time slot.');
-          // Refresh slots
           await fetchSlotsForDate(selectedDate);
           return;
         }
-        throw new Error(err.message || 'Slot booking failed');
+        throw new Error(result.error?.message || 'Registration failed');
       }
 
-      await slotRes.json();
-
-      // Debug logs to verify mapping/order before sending email
-      console.log('Students to email:', studentsIndexed.map(i => i.student));
-      console.log('Credentials map:', credentialsMap);
-
-      await sendConfirmationEmail(studentsIndexed.map(i => i.student), credentialsMap);
-
+      // Success!
       setHasUnsavedChanges(false);
       setShowPopup(true);
+
     } catch (err) {
       console.error('Registration error:', err);
       alert(err.message || 'Registration failed. Please try again.');
@@ -517,133 +419,6 @@ const StudentRegister = ({ onClose }) => {
       setLoading(false);
     }
   };
-
-  // Send confirmation email with credentials
-  const sendConfirmationEmail = async (students, credentialsMap) => {
-    // Pair students with matching credentials (safe fallback if missing)
-    const pairs = students.map((student, index) => ({
-      student,
-      creds: credentialsMap[index] || { username: 'N/A', password: 'N/A' }
-    }));
-
-    // Debugging info
-    console.log('Email pairs:', pairs);
-
-    // Build table rows using the pairs to guarantee correct mapping
-    const studentListHTML = pairs.map((p, idx) => {
-      const { student, creds } = p;
-      return `
-        <tr>
-          <td style="padding: 10px; border-bottom: 1px solid #eee;">${idx + 1}</td>
-          <td style="padding: 10px; border-bottom: 1px solid #eee;">${student.fullName}</td>
-          <td style="padding: 10px; border-bottom: 1px solid #eee;">${student.hasDisability ? 'Yes - ' + student.disabilityDetails : 'No'}</td>
-          <td style="padding: 10px; border-bottom: 1px solid #eee;">
-            <strong>Username:</strong> ${creds.username || 'N/A'}<br/>
-            <strong>Password:</strong> ${creds.password || 'N/A'}
-          </td>
-        </tr>
-      `;
-    }).join('');
-
-
-    // Plain preformatted block to guarantee visibility in email clients
-    const credentialsPre = pairs.map((p, idx) => {
-      const creds = p.creds || { username: 'N/A', password: 'N/A' };
-      return `${idx + 1}. ${p.student.fullName} — Username: ${creds.username}  Password: ${creds.password}`;
-    }).join('\n');
-
-    const emailHTML = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <style>
-          body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-          .header { background: linear-gradient(135deg, #d20640 0%, #ff1744 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
-          .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; }
-          .school-info { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
-          .info-row { margin: 10px 0; }
-          .info-label { font-weight: bold; color: #d20640; }
-          table { width: 100%; border-collapse: collapse; background: white; margin: 20px 0; border-radius: 8px; overflow: hidden; }
-          th { background: #d20640; color: white; padding: 12px; text-align: left; }
-          td { padding: 10px; }
-          .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #d20640; color: #666; font-size: 14px; }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <div class="header">
-            <h1 style="margin: 0; font-size: 28px;">🎉 Registration Successful!</h1>
-            <p style="margin: 10px 0 0 0; font-size: 16px;">Kellogg's Superstars Quiz Show</p>
-          </div>
-          
-          <div class="content">
-            <p>Dear <strong>${registerForm.schoolName}</strong>,</p>
-            <p>Thank you for registering! Your exam slot has been confirmed.</p>
-            
-            <div class="school-info">
-              <h3 style="color: #d20640; margin-top: 0;">Exam Details</h3>
-              <div class="info-row"><span class="info-label">Date:</span> ${selectedDate ? selectedDate.toLocaleDateString() : 'TBA'}</div>
-              <div class="info-row"><span class="info-label">Time:</span> ${selectedSlot ? `${selectedSlot.slot_start_time} - ${selectedSlot.slot_end_time}` : 'TBA'}</div>
-              <div class="info-row"><span class="info-label">Number of Students:</span> ${pairs.length}</div>
-            </div>
-
-            <h3 style="color: #d20640;">Registered Students & Credentials</h3>
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Student Name</th>
-                  <th>Disability Status</th>
-                  <th>Login Credentials</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${studentListHTML}
-              </tbody>
-            </table>
-            <div class="footer">
-              <p><strong>Kellogg's Superstars Quiz Show</strong></p>
-              <p>Ages 8-11 | Primary 5 to JSS1</p>
-            </div>
-          </div>
-        </div>
-      </body>
-      </html>
-    `;
-
-    // Build plain text fallback using the same pairs
-    const textFallback = `Registration confirmed for ${registerForm.schoolName}. The students and their credentials:\n\n` +
-      pairs.map((p, i) => {
-        const creds = p.creds || { username: 'N/A', password: 'N/A' };
-        return `${i + 1}. ${p.student.fullName} - Username: ${creds.username}, Password: ${creds.password}`;
-      }).join('\n');
-
-    // Debug: log the final html/text before sending
-    console.log('Prepared registration email HTML:', emailHTML);
-    console.log('Prepared registration email text:', textFallback);
-    console.log('Prepared credentials pre block:', credentialsPre);
-
-    try {
-      await fetch('http://localhost:1337/api/send-registration-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` },
-        body: JSON.stringify({
-          to: registerForm.schoolEmail,
-          schoolName: registerForm.schoolName,
-          subject: '✅ Registration Confirmed - Kellogg\'s Superstars Quiz Show',
-          html: emailHTML,
-          text: textFallback,
-          // hint to server to use the provided credentials and avoid adding "sent separately" note
-          includeCredentials: true,
-          credentials: pairs.map((p, i) => ({ name: p.student.fullName, username: p.creds.username, password: p.creds.password }))
-        })
-      });
-    } catch (emailError) {
-      console.error('Email error:', emailError);
-    }
-  };
-
 
   return (
     <div className="sr-container">
@@ -667,7 +442,6 @@ const StudentRegister = ({ onClose }) => {
 
               <h2>School Details</h2>
               <div className="sr-grid">
-                {/* School form fields - same as before */}
                 <div>
                   <input
                     required
@@ -733,7 +507,6 @@ const StudentRegister = ({ onClose }) => {
                 </div>
               </div>
 
-              {/* Student fields - same as before, I'll skip for brevity but include all 4 students */}
               {[1, 2, 3, 4].map((num) => {
                 const key = `student${num}`;
                 const studentData = registerForm[key];
@@ -796,7 +569,7 @@ const StudentRegister = ({ onClose }) => {
                             <span>✅ {studentData.birthCertificate.name}</span>
                             <button
                               type="button"
-                              onClick={() => handleFileRemove(key, 'birthCertificate')}
+                              onClick={() => handleFileRemove(key)}
                               style={{
                                 cursor: 'pointer', color: '#fff', backgroundColor: '#d20640', border: 'none',
                                 padding: '4px 10px', borderRadius: '4px', fontSize: '0.75rem', marginLeft: 'auto'
@@ -905,7 +678,6 @@ const StudentRegister = ({ onClose }) => {
             </>
           ) : (
             <>
-              {/* Step 2: Slot Selection */}
               <h2>Select Exam Date & Time</h2>
 
               <div style={{ marginBottom: '20px' }}>
@@ -940,12 +712,10 @@ const StudentRegister = ({ onClose }) => {
                   ) : (
                     <div style={{ display: 'grid', gap: '10px' }}>
                       {availableSlots.map((slot) => {
-
                         const bookedCount = slot.students_count ?? 0;
                         const remaining = examConfig.capacity_per_slot - bookedCount;
                         const canBook = canBookSlot(slot);
 
-                        // Format time (remove seconds)
                         const formatTime = (timeStr) => {
                           if (!timeStr) return '';
                           const [hour, min] = timeStr.split(':');
