@@ -146,10 +146,10 @@ const StudentRegister = ({ onClose }) => {
 
       setRegisterForm(prev => ({
         ...prev,
-        [studentKey]: { 
-          ...prev[studentKey], 
+        [studentKey]: {
+          ...prev[studentKey],
           birthCertificate: uniqueFile,
-          birthCertificateId: fileId 
+          birthCertificateId: fileId
         }
       }));
       setHasUnsavedChanges(true);
@@ -167,10 +167,10 @@ const StudentRegister = ({ onClose }) => {
   const handleFileRemove = (studentKey) => {
     setRegisterForm(prev => ({
       ...prev,
-      [studentKey]: { 
-        ...prev[studentKey], 
+      [studentKey]: {
+        ...prev[studentKey],
         birthCertificate: null,
-        birthCertificateId: null 
+        birthCertificateId: null
       }
     }));
     setHasUnsavedChanges(true);
@@ -304,13 +304,13 @@ const StudentRegister = ({ onClose }) => {
       } else {
         const generatedSlots = generateTimeSlotsForDate(date, examConfig);
         const createdSlots = [];
-        
+
         for (const slot of generatedSlots) {
           const createRes = await fetch('http://localhost:1337/api/exam-slots-bookings', {
             method: 'POST',
-            headers: { 
-              'Content-Type': 'application/json', 
-              'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}` 
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
             },
             body: JSON.stringify({ data: slot })
           });
@@ -582,11 +582,11 @@ const StudentRegister = ({ onClose }) => {
                       </div>
                     </div>
 
-                    <div style={{ marginTop: '15px', marginBottom: '30px' }}>
+                    <div style={{ marginTop: '15px', marginBottom: '34px' }}>
                       <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '15px' }}>
                         <input
                           type="checkbox"
-                          style={{ width: '18px', height: '18px', accentColor: '#d20640' }}
+                          style={{ width: '30px', height: '30px', accentColor: '#d20640' }}
                           checked={studentData.hasDisability || false}
                           onChange={(e) => {
                             setRegisterForm(prev => ({
@@ -600,7 +600,9 @@ const StudentRegister = ({ onClose }) => {
                             setHasUnsavedChanges(true);
                           }}
                         />
-                        <span>Does this student have any disability?</span>
+                        <span className='text-left text-sm'>
+                          Please indicate any medical conditions, allergies, or special considerations relevant to your child’s participation.
+                        </span>
                       </label>
 
                       {studentData.hasDisability && (
