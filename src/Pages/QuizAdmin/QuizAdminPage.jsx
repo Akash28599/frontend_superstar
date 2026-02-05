@@ -3,6 +3,7 @@ import { API_CONFIG } from '../../common/config';
 import LoadingSpinner from '../../Components/Common/LoadingSpinner';
 import { useAdminAuthStore } from '../../store/useAdminAuthStore';
 import { useNavigate } from 'react-router-dom';
+import { TfiReload } from "react-icons/tfi";
 
 const PAGE_SIZE = 10;
 
@@ -59,7 +60,15 @@ const QuizAdminPage = () => {
     return (
         <div className="max-w-[1200px] mx-auto mt-44 px-6 pb-20">
 
-            <div className="flex justify-end">
+            <div className="flex justify-end gap-2">
+                <button
+                    className="px-4 py-2 bg-kelloggs-gold text-black font-bold rounded-md hover:bg-yellow-600 "
+                    onClick={() => {
+                        fetchRegistrations(page)
+                    }}
+                >
+                    <TfiReload/>
+                </button>
                 <button
                     className="px-4 py-2 bg-kelloggs-red text-white rounded-md hover:bg-kelloggs-red"
                     onClick={() => {

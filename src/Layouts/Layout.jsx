@@ -22,7 +22,7 @@ import EditSlotPage from '../Pages/QuizAdmin/EditSlotPage';
 
 export function LayoutComponent({ settingsData, dpr }) {
   const location = useLocation();
-  const hidePathsNav = ['/past-winners', '/student-register', '/exam-page', '/instructions']
+  const hidePathsNav = ['/past-winners', '/student-register', '/exam-page', '/instructions','/edit-slot']
   const hideNavbar = hidePathsNav.includes(location.pathname);
   const hidePathsFooter = ['/exam-page', '/instructions']
   const hideFooter = hidePathsFooter.includes(location.pathname);
