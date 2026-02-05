@@ -1,12 +1,17 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useStudentAuthStore } from "../../store/useStudentAuthStore"; // adjust path
 import './StudentLogin.css';
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
 export const StudentLogin = ({ onClose }) => {
     const [loginForm, setLoginForm] = useState({ username: '', password: '' });
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
+
+    const loginToStore = useStudentAuthStore((s) => s.login);
 
     useEffect(() => {
         document.body.style.overflow = 'hidden';
@@ -28,13 +33,16 @@ export const StudentLogin = ({ onClose }) => {
             });
 
             const data = await res.json();
-            console.log(data)
+            console.log(data);
+
             if (!data.success) {
                 setError(data.message);
                 return;
             }
 
-            sessionStorage.setItem('studentAuth', JSON.stringify(data));
+            // Save to Zustand store (jwt might be undefined for now)
+            loginToStore(data.student || loginForm, data.jwt || null);
+
             navigate('/instructions');
 
         } catch (err) {
@@ -82,17 +90,28 @@ export const StudentLogin = ({ onClose }) => {
                         />
                     </div>
 
-                    <div className="sl-group">
+                    <div className="sl-group relative">
                         <label className="sl-label">Password</label>
                         <input
-                            type="password"
+                            type={showPassword ? 'text' : 'password'}
                             placeholder="••••••••"
-                            className="sl-input"
+                            className="sl-input pr-10"
                             required
                             value={loginForm.password}
                             onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
                             disabled={loading}
                         />
+                        <button
+                            type="button"
+                            className="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
+                            onClick={() => setShowPassword(!showPassword)}
+                        >
+                            {showPassword ? (
+                                <IoEyeOffOutline className="w-5 h-5" />
+                            ) : (
+                                <IoEyeOutline className="w-5 h-5" />
+                            )}
+                        </button>
                     </div>
 
                     <button
@@ -105,12 +124,7 @@ export const StudentLogin = ({ onClose }) => {
                     </button>
                 </form>
 
-                <p style={{
-                    fontSize: '12px',
-                    color: '#666',
-                    marginTop: '15px',
-                    textAlign: 'center'
-                }}>
+                <p className="text-center text-gray-600 text-xs mt-4">
                     Login credentials were sent to your school email
                 </p>
             </div>

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import HomePage from '../Pages/HomePage';
 import ScholarshipPage from '../Pages/ScholarshipPage';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import QuizPage from '../Pages/QuizPage';
 import { PastWinners } from '../Pages/PastWinners/PastWinners';
 import ExamPage from '../Components/QuizRegistration/ExamPage';
@@ -100,14 +100,18 @@ export function LayoutComponent({ settingsData, dpr }) {
         <Route path='/blog/:id' element={<BlogDetail siteSettings={settingsData} />} />
         <Route path='/contact' element={<ContactPage />} />
         <Route path='/quiz/admin/auth' element={<QuizAdminLogin />} />
+
+
         <Route
-          path='/quiz/admin'
           element={
-            <AdminProtectedRoute>
-              <QuizAdminPage />
+            <AdminProtectedRoute fallback="/quiz/admin/auth">
+              <Outlet />
             </AdminProtectedRoute>
           }
-        />
+        >
+          <Route path="/quiz/admin" element={<QuizAdminPage />} />
+        </Route>
+
 
         <Route path="/edit-slot" element={<EditSlotPage />} />
       </Routes>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAdminAuthStore } from '../../store/useAdminAuthStore';
 import { useNavigate } from 'react-router-dom';
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
 const QuizAdminLogin = () => {
     const loginToStore = useAdminAuthStore((s) => s.login);
@@ -9,6 +10,8 @@ const QuizAdminLogin = () => {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+        const [showPassword, setShowPassword] = useState(false);
+
     const navigate = useNavigate()
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -67,15 +70,28 @@ const QuizAdminLogin = () => {
                     required
                 />
 
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full mb-6 px-4 py-3 border rounded-lg focus:outline-none"
-                    required
-                />
-
+                <div className="sl-group relative">
+                    <input
+                        type={showPassword ? 'text' : 'password'}
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full mb-6 px-4 py-3 border rounded-lg focus:outline-none"
+                        required
+                        disabled={loading}
+                    />
+                    <button
+                        type="button"
+                        className="absolute right-3 top-[20%] text-gray-400 hover:text-gray-600"
+                        onClick={() => setShowPassword(!showPassword)}
+                    >
+                        {showPassword ? (
+                            <IoEyeOffOutline className="w-5 h-5" />
+                        ) : (
+                            <IoEyeOutline className="w-5 h-5" />
+                        )}
+                    </button>
+                </div>
                 <button
                     type="submit"
                     disabled={loading}
