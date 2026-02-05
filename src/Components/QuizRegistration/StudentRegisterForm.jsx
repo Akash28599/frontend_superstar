@@ -220,117 +220,6 @@ const StudentRegister = ({ onClose }) => {
     }
   };
 
-  const generateExamDates = (config) => {
-    if (!config) return [];
-    const dates = [];
-    let current = new Date(config.exam_start_date);
-    const end = new Date(current);
-    end.setDate(end.getDate() + 30);
-
-    while (current <= end) {
-      const day = current.getDay();
-      if (config.weekends_allowed || (day !== 0 && day !== 6)) {
-        dates.push(new Date(current));
-      }
-      current.setDate(current.getDate() + 1);
-    }
-    return dates;
-  };
-
-  const generateTimeSlotsForDate = (date, config) => {
-    const slots = [];
-    const examDate = date.toISOString().split('T')[0];
-    const [startHour, startMin] = config.slots_start_time.split(':').map(Number);
-    const [endHour, endMin] = config.slots_end_time.split(':').map(Number);
-    const duration = config.slot_duration;
-
-    let currentHour = startHour;
-    let currentMin = startMin;
-
-    while (currentHour < endHour || (currentHour === endHour && currentMin < endMin)) {
-      const slotStart = `${String(currentHour).padStart(2, '0')}:${String(currentMin).padStart(2, '0')}:00`;
-
-      let nextMin = currentMin + duration;
-      let nextHour = currentHour;
-
-      if (nextMin >= 60) {
-        nextHour += Math.floor(nextMin / 60);
-        nextMin %= 60;
-      }
-
-      if (nextHour > endHour || (nextHour === endHour && nextMin > endMin)) break;
-
-      const slotEnd = `${String(nextHour).padStart(2, '0')}:${String(nextMin).padStart(2, '0')}:00`;
-
-      slots.push({
-        exam_date: examDate,
-        slot_start_time: slotStart,
-        slot_end_time: slotEnd
-      });
-
-      currentHour = nextHour;
-      currentMin = nextMin;
-    }
-
-    return slots;
-  };
-
-  const fetchSlotsForDate = async (date) => {
-    setSelectedDate(date);
-    setSelectedSlot(null);
-    setLoading(true);
-
-    try {
-      const dateStr = date.toISOString().split('T')[0];
-      const res = await fetch(
-        `http://localhost:1337/api/exam-slots-bookings?filters[exam_date][$eq]=${dateStr}&populate=schools`
-      );
-      const json = await res.json();
-
-      if (json.data && json.data.length > 0) {
-        const uniqueSlots = [];
-        const seenTimes = new Set();
-
-        json.data.forEach(slot => {
-          const timeKey = `${slot.exam_date}-${slot.slot_start_time}-${slot.slot_end_time}`;
-          if (!seenTimes.has(timeKey)) {
-            seenTimes.add(timeKey);
-            uniqueSlots.push(slot);
-          }
-        });
-
-        uniqueSlots.sort((a, b) => a.slot_start_time.localeCompare(b.slot_start_time));
-        setAvailableSlots(uniqueSlots);
-      } else {
-        const generatedSlots = generateTimeSlotsForDate(date, examConfig);
-        const createdSlots = [];
-
-        for (const slot of generatedSlots) {
-          const createRes = await fetch('http://localhost:1337/api/exam-slots-bookings', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
-            },
-            body: JSON.stringify({ data: slot })
-          });
-
-          if (createRes.ok) {
-            const created = await createRes.json();
-            createdSlots.push(created.data);
-          }
-        }
-
-        setAvailableSlots(createdSlots);
-      }
-    } catch (err) {
-      console.error('Error fetching/creating slots:', err);
-      alert('Failed to load time slots');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const canBookSlot = (slot) => {
     const studentsCount = [
       registerForm.student1,
@@ -346,79 +235,132 @@ const StudentRegister = ({ onClose }) => {
   };
 
   // 🚀 SINGLE API CALL FOR ENTIRE REGISTRATION
-  const handleFinalSubmit = async () => {
-    if (!selectedSlot) {
-      alert('Please select a time slot');
-      return;
+
+// Fix for handleFinalSubmit - change this line:
+
+
+// Full handleFinalSubmit function with fix:
+const handleFinalSubmit = async () => {
+  if (!selectedSlot) {
+    alert('Please select a time slot');
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    // Prepare students array (only those with names)
+    const students = [
+      registerForm.student1,
+      registerForm.student2,
+      registerForm.student3,
+      registerForm.student4
+    ]
+      .filter(s => s.fullName.trim())
+      .map(s => ({
+        fullName: s.fullName,
+        birthCertificateId: s.birthCertificateId,
+        hasDisability: s.hasDisability,
+        disabilityDetails: s.hasDisability ? s.disabilityDetails : null
+      }));
+
+    // Format phone
+    let formattedPhone = registerForm.schoolContact.replace(/\s+/g, '');
+    if (formattedPhone.length === 11 && formattedPhone.startsWith('0')) {
+      formattedPhone = formattedPhone.substring(1);
     }
 
-    setLoading(true);
+    // 🔥 SINGLE API CALL
+    const response = await fetch('http://localhost:1337/api/school-register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
+      },
+      body: JSON.stringify({
+        schoolName: registerForm.schoolName,
+        schoolEmail: registerForm.schoolEmail,
+        schoolContact: formattedPhone,
+        schoolAddress: registerForm.schoolAddress,
+        students: students,
+        slotDocumentId: selectedSlot.document_id // ✅ Fixed: use document_id instead of documentId
+      })
+    });
 
-    try {
-      // Prepare students array (only those with names)
-      const students = [
-        registerForm.student1,
-        registerForm.student2,
-        registerForm.student3,
-        registerForm.student4
-      ]
-        .filter(s => s.fullName.trim())
-        .map(s => ({
-          fullName: s.fullName,
-          birthCertificateId: s.birthCertificateId,
-          hasDisability: s.hasDisability,
-          disabilityDetails: s.hasDisability ? s.disabilityDetails : null
-        }));
+    const result = await response.json();
 
-      // Format phone
-      let formattedPhone = registerForm.schoolContact.replace(/\s+/g, '');
-      if (formattedPhone.length === 11 && formattedPhone.startsWith('0')) {
-        formattedPhone = formattedPhone.substring(1);
+    if (!response.ok) {
+      // Handle specific errors
+      if (result.error?.message?.includes('already exists')) {
+        throw new Error('A school with this email or name already exists. Please use different details.');
       }
-
-      // 🔥 SINGLE API CALL
-      const response = await fetch('http://localhost:1337/api/school-register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${API_CONFIG.API_ACCESS_TOKEN}`
-        },
-        body: JSON.stringify({
-          schoolName: registerForm.schoolName,
-          schoolEmail: registerForm.schoolEmail,
-          schoolContact: formattedPhone,
-          schoolAddress: registerForm.schoolAddress,
-          students: students,
-          slotDocumentId: selectedSlot.documentId
-        })
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        // Handle specific errors
-        if (result.error?.message?.includes('already exists')) {
-          throw new Error('A school with this email or name already exists. Please use different details.');
-        }
-        if (result.error?.message?.includes('Insufficient space')) {
-          alert('⚠️ Sorry! This slot just filled up. Please select another time slot.');
-          await fetchSlotsForDate(selectedDate);
-          return;
-        }
-        throw new Error(result.error?.message || 'Registration failed');
+      if (result.error?.message?.includes('Insufficient space')) {
+        alert('⚠️ Sorry! This slot just filled up. Please select another time slot.');
+        await fetchSlotsForDate(selectedDate);
+        return;
       }
-
-      // Success!
-      setHasUnsavedChanges(false);
-      setShowPopup(true);
-
-    } catch (err) {
-      console.error('Registration error:', err);
-      alert(err.message || 'Registration failed. Please try again.');
-    } finally {
-      setLoading(false);
+      throw new Error(result.error?.message || 'Registration failed');
     }
-  };
+
+    // Success!
+    setHasUnsavedChanges(false);
+    setShowPopup(true);
+
+  } catch (err) {
+    console.error('Registration error:', err);
+    alert(err.message || 'Registration failed. Please try again.');
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+// Only showing the changed parts - replace these functions in your component
+
+// Update generateExamDates to use exam_end_date
+const generateExamDates = (config) => {
+  if (!config) return [];
+  const dates = [];
+  let current = new Date(config.exam_start_date);
+  const end = new Date(config.exam_end_date); // ✅ Use exam_end_date instead of calculating
+
+  while (current <= end) {
+    const day = current.getDay();
+    if (config.weekends_allowed || (day !== 0 && day !== 6)) {
+      dates.push(new Date(current));
+    }
+    current.setDate(current.getDate() + 1);
+  }
+  return dates;
+};
+
+// ✅ UPDATED: Fetch slots from backend (no more client-side creation)
+const fetchSlotsForDate = async (date) => {
+  setSelectedDate(date);
+  setSelectedSlot(null);
+  setLoading(true);
+
+  try {
+    const dateStr = date.toISOString().split('T')[0];
+    
+    // ✅ Use new backend endpoint that handles slot creation
+    const res = await fetch(`http://localhost:1337/api/exam-slots/${dateStr}`);
+    const json = await res.json();
+
+    if (json.data && json.data.length > 0) {
+      setAvailableSlots(json.data);
+    } else {
+      setAvailableSlots([]);
+    }
+  } catch (err) {
+    console.error('Error fetching slots:', err);
+    alert('Failed to load time slots');
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   return (
     <div className="sr-container">
