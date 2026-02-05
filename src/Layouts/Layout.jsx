@@ -18,6 +18,7 @@ import ContactPage from '../Pages/ContactPage';
 import QuizAdminLogin from '../Pages/QuizAdmin/QuizAdminLogin';
 import QuizAdminPage from '../Pages/QuizAdmin/QuizAdminPage';
 import AdminProtectedRoute from './AdminProtectedRoute';
+import EditSlotPage from '../Pages/QuizAdmin/EditSlotPage';
 
 export function LayoutComponent({ settingsData, dpr }) {
   const location = useLocation();
@@ -108,6 +109,7 @@ export function LayoutComponent({ settingsData, dpr }) {
           }
         />
 
+        <Route path="/edit-slot" element={<EditSlotPage />} />
       </Routes>
       {!hideFooter && (
         <FooterLayout settingsData={settingsData} />

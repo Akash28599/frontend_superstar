@@ -7,6 +7,7 @@ import YellowCard from '../Components/QuizRegistration/YellowCard';
 import Rewatch from '../Components/QuizRegistration/Rewatch';
 import QuizWaitlist from '../Components/QuizRegistration/QuizWaitlist';
 import Roadmap from '../Components/QuizRegistration/Roadmap';
+import EditSlotRequest from '../Components/QuizRegistration/EditSlotRequest';
 
 const QuizPage = () => {
   const [showLogin, setShowLogin] = useState(false);
@@ -16,6 +17,7 @@ const QuizPage = () => {
   const [data, setData] = useState(null);
   const [registrationStatus, setRegistrationStatus] = useState(null); // 'before', 'open', 'closed'
   const [examConfig, setExamConfig] = useState(null);
+  const [showEditRequest, setShowEditRequest] = useState(false);
 
   const wishlistRef = useRef()
 
@@ -220,6 +222,7 @@ const QuizPage = () => {
           <StudentRegister onClose={() => setShowRegister(false)} />
         </div>
       )}
+      {showEditRequest && <EditSlotRequest onClose={() => setShowEditRequest(false)} />}
 
       {/* Hanging monkey - Hidden on very small screens */}
       <img
@@ -255,13 +258,23 @@ const QuizPage = () => {
         {/* Registration Status Banner */}
         {/* REGISTRATION STATE HANDLING */}
         {registrationStatus?.status === 'open' && (
-          <YellowCard
-            data={data}
-            setShowRegister={setShowRegister}
-            setShowLogin={setShowLogin}
-            isRegistrationOpen={true}
-            registrationStatus={registrationStatus}
-          />
+          <>
+            <YellowCard
+              data={data}
+              setShowRegister={setShowRegister}
+              setShowLogin={setShowLogin}
+              isRegistrationOpen={true}
+              registrationStatus={registrationStatus}
+            />
+            <button
+              onClick={() => setShowEditRequest(true)}
+              className={`p-[20px] bg-kelloggs-gold text-black border-none rounded-xl font-semibold text-lg cursor-pointer`}
+
+            >
+              📝 Edit My Exam Slot
+            </button>
+          </>
+
         )}
 
         {registrationStatus?.status === 'closed' && (
