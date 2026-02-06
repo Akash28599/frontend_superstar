@@ -1,7 +1,8 @@
 import { MdVpnKey } from "react-icons/md";
 import { MdOutlineStarPurple500 } from "react-icons/md";
+import { FaEdit } from "react-icons/fa";
 
-const YellowCard = ({ data, setShowLogin, setShowRegister }) => {
+const YellowCard = ({ data, setShowLogin, setShowRegister, setShowEditRequest }) => {
     return (
         <>
             <div className="flex flex-col md:flex-row gap-6 md:gap-[25px] justify-center mb-16 md:mb-20 mt-12 md:mt-20">
@@ -19,6 +20,18 @@ const YellowCard = ({ data, setShowLogin, setShowRegister }) => {
                     >
                         {data.first_component.school_registration.button_text}
                     </button>
+                    
+                    {setShowEditRequest && (
+                        <div 
+                            className="mt-5 flex items-center justify-center gap-2 font-bold text-sm md:text-base border-none opacity-0 pointer-events-none select-none"
+                            aria-hidden="true"
+                        >
+                            <div className="p-1.5 flex items-center justify-center">
+                                <FaEdit size={14} />
+                            </div>
+                            <span className="underline decoration-2 underline-offset-4">Edit your slot</span>
+                        </div>
+                    )}
                 </div>
 
                 <div className={`card-anim w-full md:max-w-[400px] p-8 md:p-10 flex flex-col ${yellowCardStyle}`}>
@@ -35,6 +48,18 @@ const YellowCard = ({ data, setShowLogin, setShowRegister }) => {
                     <button className="w-full py-[14px] rounded-xl font-bold btn-hover-effect" onClick={() => setShowLogin(true)}>
                         {data.first_component.student_exam_login.button_text}
                     </button>
+                    
+                    {setShowEditRequest && (
+                        <button 
+                            onClick={() => setShowEditRequest(true)}
+                            className="mt-5 text-kelloggs-red hover:text-[#d4083c] flex items-center justify-center gap-2 font-bold text-sm md:text-base transition-colors duration-300 bg-transparent border-none cursor-pointer"
+                        >
+                            <div className="bg-white p-1.5 rounded-full shadow-sm flex items-center justify-center">
+                                <FaEdit size={14} />
+                            </div>
+                            <span className="underline decoration-2 underline-offset-4">Edit your slot</span>
+                        </button>
+                    )}
                 </div>
             </div>
         </>

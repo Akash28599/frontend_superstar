@@ -263,16 +263,10 @@ const QuizPage = () => {
               data={data}
               setShowRegister={setShowRegister}
               setShowLogin={setShowLogin}
+              setShowEditRequest={setShowEditRequest}
               isRegistrationOpen={true}
               registrationStatus={registrationStatus}
             />
-            <button
-              onClick={() => setShowEditRequest(true)}
-              className={`p-[20px] bg-kelloggs-gold text-black border-none rounded-xl font-semibold text-lg cursor-pointer`}
-
-            >
-              📝 Edit My Exam Slot
-            </button>
           </>
 
         )}
