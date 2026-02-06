@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import * as faceapi from 'face-api.js';
 import './ExamPage.css'
+import { API_CONFIG } from '../../common/config';
 const ExamPage = () => {
   const [questions, setQuestions] = useState([]);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -196,7 +197,7 @@ const ExamPage = () => {
   }, [modelsLoaded, detectFaces]);
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_STRAPI_URL}/api/exam-questions`)
+    fetch(`${API_CONFIG.BASE_URL}/api/exam-questions`)
       .then(res => res.json())
       .then(data => {
         if (data.data?.[0]?.questions) setQuestions(data.data[0].questions);

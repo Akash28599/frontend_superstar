@@ -2,6 +2,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'; //  ADDED useR
 import "./ThankYou.css";
 import SocialIcons from '../SocialIcons/SocialIcons';
 import { useNavigate } from 'react-router-dom';
+import { API_CONFIG } from '../../common/config';
 
 // images static
 // import cocoMonkey from "/assetss/flying-monkey.png"
@@ -88,7 +89,7 @@ const ThankYou = ({ siteSettings }) => {
 
     const fetchParticipation = useCallback(async () => {
         try {
-            const res = await fetch(`${process.env.REACT_APP_STRAPI_URL}/api/thank-you-page?populate=*`);
+            const res = await fetch(`${API_CONFIG.BASE_URL}/api/thank-you-page?populate=*`);
             const resData = await res.json();
             setData(resData.data ? resData.data : null);
 
