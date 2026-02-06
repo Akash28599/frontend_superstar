@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAdminAuthStore } from '../../store/useAdminAuthStore';
 import { useNavigate } from 'react-router-dom';
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { API_CONFIG } from '../../common/config';
 
 const QuizAdminLogin = () => {
     const loginToStore = useAdminAuthStore((s) => s.login);
@@ -19,7 +20,7 @@ const QuizAdminLogin = () => {
         setError('');
 
         try {
-            const res = await fetch('http://localhost:1337/api/auth/local', {
+            const res = await fetch(`${API_CONFIG.BASE_URL}/api/auth/local`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

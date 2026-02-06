@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useStudentAuthStore } from "../../store/useStudentAuthStore"; // adjust path
 import './StudentLogin.css';
 import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
+import { API_CONFIG } from "../../common/config";
 
 export const StudentLogin = ({ onClose }) => {
     const [loginForm, setLoginForm] = useState({ username: '', password: '' });
@@ -26,7 +27,7 @@ export const StudentLogin = ({ onClose }) => {
         setLoading(true);
 
         try {
-            const res = await fetch('http://localhost:1337/api/student-login', {
+            const res = await fetch(`${API_CONFIG.BASE_URL}/api/student-login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(loginForm),

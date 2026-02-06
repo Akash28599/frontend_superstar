@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { FaCalendarAlt, FaClock, FaCheckCircle } from 'react-icons/fa';
 import LoadingSpinner from '../../Components/Common/LoadingSpinner';
+import { API_CONFIG } from '../../common/config';
 
 const EditSlotPage = () => {
   const [searchParams] = useSearchParams();
@@ -39,7 +40,7 @@ const EditSlotPage = () => {
 
   const verifyToken = async () => {
     try {
-      const response = await fetch('http://localhost:1337/api/school-verify-edit-token', {
+      const response = await fetch(`${API_CONFIG.BASE_URL}/api/school-verify-edit-token`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, token })
@@ -68,7 +69,7 @@ const EditSlotPage = () => {
 
   const fetchExamConfigAndDates = async () => {
     try {
-      const configRes = await fetch('http://localhost:1337/api/exam-slot-information');
+      const configRes = await fetch(`${API_CONFIG.BASE_URL}/api/exam-slot-information`);
       const configJson = await configRes.json();
       setExamConfig(configJson.data);
 
@@ -111,7 +112,7 @@ const EditSlotPage = () => {
 
     try {
       const dateStr = date.toISOString().split('T')[0];
-      const res = await fetch(`http://localhost:1337/api/exam-slots/${dateStr}`);
+      const res = await fetch(`${API_CONFIG.BASE_URL}/api/exam-slots/${dateStr}`);
       const json = await res.json();
 
       if (json.data && json.data.length > 0) {
@@ -157,7 +158,7 @@ const EditSlotPage = () => {
     setUpdating(true);
 
     try {
-      const response = await fetch('http://localhost:1337/api/school-update-slot', {
+      const response = await fetch(`${API_CONFIG.BASE_URL}/api/school-update-slot`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

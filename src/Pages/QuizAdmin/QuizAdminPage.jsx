@@ -26,7 +26,7 @@ const QuizAdminPage = () => {
 
         try {
             const res = await fetch(
-                `http://localhost:1337/api/schools-quiz-registrations` +
+                `${API_CONFIG.BASE_URL}/api/schools-quiz-registrations` +
                 `?populate[students][populate]=*` +
                 `&populate[exam_slot][populate]=*` +
                 `&pagination[page]=${pageNumber}` +

@@ -134,7 +134,7 @@ const StudentRegister = ({ onClose }) => {
       const formData = new FormData();
       formData.append('files', uniqueFile);
 
-      const res = await fetch('http://localhost:1337/api/upload', {
+      const res = await fetch(`${API_CONFIG.BASE_URL}/api/upload`, {
         method: 'POST',
         body: formData
       });
@@ -204,7 +204,7 @@ const StudentRegister = ({ onClose }) => {
 
     setLoading(true);
     try {
-      const configRes = await fetch('http://localhost:1337/api/exam-slot-information');
+      const configRes = await fetch(`${API_CONFIG.BASE_URL}/api/exam-slot-information`);
       const configJson = await configRes.json();
       setExamConfig(configJson.data);
 
@@ -271,7 +271,7 @@ const handleFinalSubmit = async () => {
     }
 
     // 🔥 SINGLE API CALL
-    const response = await fetch('http://localhost:1337/api/school-register', {
+    const response = await fetch(`${API_CONFIG.BASE_URL}/api/school-register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -344,7 +344,7 @@ const fetchSlotsForDate = async (date) => {
     const dateStr = date.toISOString().split('T')[0];
     
     // ✅ Use new backend endpoint that handles slot creation
-    const res = await fetch(`http://localhost:1337/api/exam-slots/${dateStr}`);
+    const res = await fetch(`${API_CONFIG.BASE_URL}/api/exam-slots/${dateStr}`);
     const json = await res.json();
 
     if (json.data && json.data.length > 0) {

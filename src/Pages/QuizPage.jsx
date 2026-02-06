@@ -33,7 +33,7 @@ const QuizPage = () => {
 
         // Fetch exam configuration to check registration status
         const configRes = await fetch(
-          `http://localhost:1337/api/exam-slot-information`
+          `${API_CONFIG.BASE_URL}/api/exam-slot-information`
         );
         const configJson = await configRes.json();
         const config = configJson.data;

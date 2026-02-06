@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API_CONFIG } from '../../common/config';
 
 const EditSlotRequest = ({ onClose }) => {
   const [email, setEmail] = useState('');
@@ -24,7 +25,7 @@ const EditSlotRequest = ({ onClose }) => {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:1337/api/school-edit-request', {
+      const response = await fetch(`${API_CONFIG.BASE_URL}/api/school-edit-request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim() })
