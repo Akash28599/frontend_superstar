@@ -35,14 +35,3 @@ const QuizWaitlist = ({ data }) => {
     )
 }
 export default QuizWaitlist
-
-const redBtn = {
-    backgroundColor: COLORS.red,
-    color: '#fff',
-    border: 'none',
-    padding: '14px',
-    borderRadius: '12px',
-    fontWeight: '700',
-    cursor: 'pointer',
-    fontFamily: FONTS.primary
-};

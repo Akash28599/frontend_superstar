@@ -11,8 +11,6 @@ const RecentBlogs = ({ id, }) => {
     const navigate = useNavigate();
     const location = useLocation();
     const type = location.pathname.includes('/blog') ? 'blog' : 'story';
-
-    console.log(location)
     useEffect(() => {
         const fetchPosts = async () => {
             setLoading(true);

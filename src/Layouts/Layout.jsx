@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import HomePage from '../Pages/HomePage';
 import ScholarshipPage from '../Pages/ScholarshipPage';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import QuizPage from '../Pages/QuizPage';
 import { PastWinners } from '../Pages/PastWinners/PastWinners';
 import ExamPage from '../Components/QuizRegistration/ExamPage';
@@ -15,10 +15,14 @@ import Navbar from './Navbar';
 import FooterLayout from './Footer';
 
 import ContactPage from '../Pages/ContactPage';
+import QuizAdminLogin from '../Pages/QuizAdmin/QuizAdminLogin';
+import QuizAdminPage from '../Pages/QuizAdmin/QuizAdminPage';
+import AdminProtectedRoute from './AdminProtectedRoute';
+import EditSlotPage from '../Pages/QuizAdmin/EditSlotPage';
 
 export function LayoutComponent({ settingsData, dpr }) {
   const location = useLocation();
-  const hidePathsNav = ['/past-winners', '/student-register', '/exam-page', '/instructions']
+  const hidePathsNav = ['/past-winners', '/student-register', '/exam-page', '/instructions','/edit-slot']
   const hideNavbar = hidePathsNav.includes(location.pathname);
   const hidePathsFooter = ['/exam-page', '/instructions']
   const hideFooter = hidePathsFooter.includes(location.pathname);
@@ -26,7 +30,7 @@ export function LayoutComponent({ settingsData, dpr }) {
   const isHomePage = location.pathname === '/';
 
   const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games') || location.pathname === '/contact';
-  
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
@@ -34,8 +38,8 @@ export function LayoutComponent({ settingsData, dpr }) {
   return (
     <>
       {!hideNavbar && (
-        <div style={{ 
-          backgroundColor: isHomePage ? 'transparent' : '#F60945', 
+        <div style={{
+          backgroundColor: isHomePage ? 'transparent' : '#F60945',
           minHeight: isClubPage ? '110px' : (isRedHeader ? '185px' : '0px'),
           height: 'auto',
           paddingBottom: isClubPage ? '20px' : (isRedHeader ? '15px' : '0px'),
@@ -48,8 +52,8 @@ export function LayoutComponent({ settingsData, dpr }) {
           opacity: 1,
         }} className="pl-0 lg:pl-[180px]">
           <Navbar />
-          
-           {settingsData?.logos?.[0]?.url && (
+
+          {settingsData?.logos?.[0]?.url && (
             <div className="
                 absolute top-0 
                 left-[2%] xxs:left-[2%] sm:left-[3%] md:left-[3%] tablet:left-[5%]
@@ -63,9 +67,9 @@ export function LayoutComponent({ settingsData, dpr }) {
                 wide:w-[9rem] wide:h-[11rem] 
                 shadow-lg
             ">
-              <img 
-                src={settingsData.logos[0].url} 
-                alt="Logo" 
+              <img
+                src={settingsData.logos[0].url}
+                alt="Logo"
                 className="
                     object-contain rounded-[0.75rem] sm:rounded-[1rem]
                     w-[2.25rem] h-[4rem]
@@ -73,7 +77,7 @@ export function LayoutComponent({ settingsData, dpr }) {
                     sm:w-[2.8rem] sm:h-[5rem]
                     tablet:w-[4rem] tablet:h-[6.875rem]
                     wide:w-[5.6rem] wide:h-[8.75rem]
-                " 
+                "
               />
             </div>
           )}
@@ -91,10 +95,25 @@ export function LayoutComponent({ settingsData, dpr }) {
         <Route path='/instructions' element={<Instructions />} />
         <Route path='/thank-you' element={<ThankYou />} />
         <Route path='/stories' element={<StoriesBlogs type="stories" />} />
-        <Route path='/stories/:id' element={<BlogDetail siteSettings={settingsData}/>} /> 
+        <Route path='/stories/:id' element={<BlogDetail siteSettings={settingsData} />} />
         <Route path='/blog' element={<StoriesBlogs type="blogs" />} />
-        <Route path='/blog/:id' element={<BlogDetail siteSettings={settingsData}/>} />
+        <Route path='/blog/:id' element={<BlogDetail siteSettings={settingsData} />} />
         <Route path='/contact' element={<ContactPage />} />
+        <Route path='/quiz/admin/auth' element={<QuizAdminLogin />} />
+
+
+        <Route
+          element={
+            <AdminProtectedRoute fallback="/quiz/admin/auth">
+              <Outlet />
+            </AdminProtectedRoute>
+          }
+        >
+          <Route path="/quiz/admin" element={<QuizAdminPage />} />
+        </Route>
+
+
+        <Route path="/edit-slot" element={<EditSlotPage />} />
       </Routes>
       {!hideFooter && (
         <FooterLayout settingsData={settingsData} />

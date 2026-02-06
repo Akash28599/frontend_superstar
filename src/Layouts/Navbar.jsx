@@ -152,9 +152,7 @@ const Navbar = ({ customStyle = {} }) => {
     borderRadius: '2px',
     transition: 'all 0.3s ease',
   };
-
-
-
+if(loading) return(<nav style={navbarStyle}>loading...</nav>)
   return (
     <>
       <nav style={navbarStyle}>

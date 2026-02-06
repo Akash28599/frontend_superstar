@@ -6,7 +6,7 @@ export const API_CONFIG = {
     ENDPOINTS: {
         HOME_BANNERS: '/api/homebanners?populate=*',
         COCO_HEADS: '/api/coco-heads?populate=*',
-        OUR_PRODUCTS:'/api/our-products?populate=*',
+        OUR_PRODUCTS: '/api/our-products?populate=*',
         QUIZ_LANDING: '/api/quiz-landing-page?populate=*',
         CLUB_LANDING: '/api/clubs-landing-page?populate=*',
         STORIES: '/api/stories?populate=*',
@@ -14,8 +14,13 @@ export const API_CONFIG = {
         PRODUCTS: '/api/products?populate=*',
         GAMES: '/api/games?populate=*',
         FOOTER: '/api/sitesettings?populate=*',
-        NAVBAR:'/api/navbars?populate=*'
-    }
+        NAVBAR: '/api/navbars?populate=*',
+        MEDIA_UPLOAD: '/api/upload',
+        STUDENTS_QUIZ_REGISTRATION: '/api/students-quiz-registrations',
+        SCHOOL_QUIZ_REGISTRATION: '/api/school-quiz-registrations',
+        SEND_EMAIL:'/api/send-registration-email',
+    },
+    API_ACCESS_TOKEN:`ac826f87bac8733f1981b5dfb7f36246d1a4b46b4195e2fc30ea996ec8c78b57776b643c43cbfe04c2c3ec37824dd538d17672b930896b0fcc20a36c55bd410997b35f335acea3664e12094330ea013400d2b453d5d1218d0cea5460563e41c917a499fffc38358fe2888774a1af56f8ae952a2099a5dbe82c91a5f109b68d79`
 };
 
 // Theme Colors

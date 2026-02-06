@@ -6,10 +6,8 @@ import KelloggIcon from "../KelloggIcon/KelloggIcon";
 const ScholarshipForm = ({ data,siteSettings }) => {
     const fileRef = useRef(null);
     const [wordCount, setWordCount] = useState(100)
-    const [showTooltip, setShowTooltip] = useState(false)
 
     const [fileName, setFileName] = useState("");
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
     const handleWordCount = (e) => {
         const text = e.target.value
@@ -64,16 +62,6 @@ const ScholarshipForm = ({ data,siteSettings }) => {
 
                         <div
                             className="upload"
-                            onMouseMove={(e) => {
-                                setMousePos({ x: e.clientX, y: e.clientY })
-                            }}
-                            onMouseOver={() => setShowTooltip(true)}
-                            onMouseLeave={() => setShowTooltip(false)}
-                            onClick={() => {
-                                if (wordCount < 100) return; 
-                                setShowTooltip(false)
-                                fileRef.current.click()
-                            }}
                             style={{ 
                                 position: "relative",
                                 opacity: wordCount < 100 ? 0.5 : 1,
