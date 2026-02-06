@@ -77,6 +77,12 @@ const QuizAdminPage = () => {
 
                 <div className="flex gap-3 mt-4 md:mt-0">
                     <button
+                        className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-md focus:ring-2 focus:ring-blue-300"
+                        onClick={() => navigate('/quiz/admin/waitlist')}
+                    >
+                         Waitlist
+                    </button>
+                    <button
                         className="flex items-center gap-2 px-5 py-2.5 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition focus:ring-2 focus:ring-gray-300"
                         onClick={() => fetchRegistrations(page)}
                         title="Reload Data"

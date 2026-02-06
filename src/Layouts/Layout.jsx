@@ -19,6 +19,7 @@ import QuizAdminLogin from '../Pages/QuizAdmin/QuizAdminLogin';
 import QuizAdminPage from '../Pages/QuizAdmin/QuizAdminPage';
 import AdminProtectedRoute from './AdminProtectedRoute';
 import EditSlotPage from '../Pages/QuizAdmin/EditSlotPage';
+import WaitlistAdminPage from '../Pages/WaitlistAdmin/WaitlistAdminPage';
 
 export function LayoutComponent({ settingsData, dpr }) {
   const location = useLocation();
@@ -110,6 +111,7 @@ export function LayoutComponent({ settingsData, dpr }) {
           }
         >
           <Route path="/quiz/admin" element={<QuizAdminPage />} />
+          <Route path="/quiz/admin/waitlist" element={<WaitlistAdminPage />} />
         </Route>
 
 

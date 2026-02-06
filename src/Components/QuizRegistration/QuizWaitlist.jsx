@@ -1,14 +1,48 @@
 import { useState } from 'react';
-import { COLORS, FONTS } from '../../common/config';
+import { COLORS, FONTS, API_CONFIG } from '../../common/config';
 
 const QuizWaitlist = ({ data }) => {
-        const [waitlistEmail, setWaitlistEmail] = useState('');
+    const [email, setEmail] = useState('');
+    const [name, setName] = useState('');
+    const [loading, setLoading] = useState(false);
     
-    const handleWaitlistSubmit = (e) => {
+    const handleWaitlistSubmit = async (e) => {
         e.preventDefault();
-        alert(`Success! ${waitlistEmail} has been added to the waitlist.`);
-        setWaitlistEmail('');
+        setLoading(true);
+
+        try {
+            const res = await fetch(`${API_CONFIG.BASE_URL}/api/waitlists`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    data: {
+                        name: name,
+                        email: email,
+                        category: 'quiz',
+                        details: {}
+                    }
+                })
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                console.error("Strapi Error:", errorData);
+                throw new Error(errorData?.error?.message || 'Submission failed');
+            }
+
+            alert(`Success! You have been added to the waitlist.`);
+            setEmail('');
+            setName('');
+        } catch (err) {
+            console.error(err);
+            alert(`Error: ${err.message}`);
+        } finally {
+            setLoading(false);
+        }
     };
+
     return (
         <section className="my-16 md:my-[120px] p-8 md:p-[60px] bg-[#fff7d6ff] rounded-3xl md:rounded-[40px] text-center">
             <div className="max-w-full md:max-w-[800px] mx-auto flex flex-col items-center gap-6 md:gap-[30px]">
@@ -18,17 +52,34 @@ const QuizWaitlist = ({ data }) => {
                         {data.third_component.wishlist_section.description}
                     </p>
                 </div>
-                <form onSubmit={handleWaitlistSubmit} className="flex flex-col sm:flex-row gap-3 md:gap-[10px] w-full max-w-full md:max-w-[500px]">
-                    <input
-                        type="email"
-                        placeholder={data.third_component.wishlist_section.input_text}
-                        className="flex-1 sm:flex-[2] p-3 md:p-4 rounded-xl md:rounded-[15px] border-2 outline-none text-sm md:text-base"
+                <form onSubmit={handleWaitlistSubmit} className="flex flex-col gap-3 md:gap-[15px] w-full max-w-full md:max-w-[500px]">
+                     <input
+                        type="text"
+                        placeholder="Your Name"
+                        className="w-full p-3 md:p-4 rounded-xl md:rounded-[15px] border-2 outline-none text-sm md:text-base"
                         style={{ borderColor: COLORS.gold, fontFamily: FONTS.primary }}
                         required
-                        value={waitlistEmail}
-                        onChange={(e) => setWaitlistEmail(e.target.value)}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                     />
-                    <button type="submit" className="px-6 py-3 md:py-4 text-sm md:text-base rounded-xl font-bold btn-hover-effect">{data.third_component.wishlist_section.button_text}</button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                        <input
+                            type="email"
+                            placeholder={data.third_component.wishlist_section.input_text}
+                            className="flex-1 p-3 md:p-4 rounded-xl md:rounded-[15px] border-2 outline-none text-sm md:text-base"
+                            style={{ borderColor: COLORS.gold, fontFamily: FONTS.primary }}
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                        <button 
+                            type="submit" 
+                            disabled={loading}
+                            className="px-6 py-3 md:py-4 text-sm md:text-base rounded-xl font-bold btn-hover-effect disabled:opacity-70 disabled:cursor-wait"
+                        >
+                            {loading ? 'Joining...' : data.third_component.wishlist_section.button_text}
+                        </button>
+                    </div>
                 </form>
             </div>
         </section>

@@ -1,16 +1,74 @@
 import { useState } from 'react';
 import { IoMdSend } from "react-icons/io";
+import { API_CONFIG } from '../../common/config';
 
 const WaitlistSection = ({ data }) => {
   const [formData, setFormData] = useState({});
+  const [loading, setLoading] = useState(false);
 
   if (!data) return null;
   const { title, description, label_texts, button_data } = data;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Waitlist Form Submitted: ", formData);
-    alert("Thanks for joining the waitlist!");
+    setLoading(true);
+
+    try {
+      // Extract standard fields
+      // Note: Keys depend on CMS labels. We try to find them case-insensitively.
+      const keys = Object.keys(formData);
+      // Try to find keys that *contain* 'name' or 'email' case-insensitively
+      const nameKey = keys.find(k => /name/i.test(k));
+      const emailKey = keys.find(k => /email/i.test(k));
+      
+      const name = formData[nameKey] || 'Unknown';
+      const email = formData[emailKey];
+
+      console.log('Waitlist Submission:', { name, email, formData });
+
+      if (!email) {
+          alert("Email is required");
+          setLoading(false);
+          return;
+      }
+
+      // Rest goes to details
+      const details = { ...formData };
+      delete details[nameKey]; // Remove if we used it as main name, or keep it (doesn't hurt)
+      
+      // Actually, better to keep all in details for reference, but definitely populate main fields
+      
+      const res = await fetch(`${API_CONFIG.BASE_URL}/api/waitlists`, {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+              data: {
+                  name: name,
+                  email: email,
+                  category: 'club',
+                  details: formData // Send everything in details for safety
+              }
+          })
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        console.error("Strapi Error:", errorData);
+        throw new Error(errorData?.error?.message || 'Submission failed');
+      }
+
+      alert("Thanks for registering! You have been added to the waitlist.");
+      setFormData({}); 
+      e.target.reset(); 
+
+    } catch (err) {
+      console.error(err);
+      alert(`Error: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
