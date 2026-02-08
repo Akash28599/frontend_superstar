@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 
 export const useStudentAuthStore = create(
   persist(
@@ -23,7 +23,8 @@ export const useStudentAuthStore = create(
         }),
     }),
     {
-      name: 'quiz-student-auth', // key in localStorage
+      name: 'quiz-student-auth', // key in storage
+      storage: createJSONStorage(() => sessionStorage), // Use Session Storage
     }
   )
 );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaRegHeart } from "react-icons/fa";
+import { FaRegHeart, FaHeart } from "react-icons/fa";
 import LoadingSpinner from '../Common/LoadingSpinner';
 import { API_CONFIG } from '../../common/config';
 
@@ -64,6 +64,52 @@ const StoriesBlogs = ({ type = 'blogs' }) => {
     const visiblePosts = posts.slice(0, visibleCount);
     const hasMore = visibleCount < posts.length;
 
+    const [likedPosts, setLikedPosts] = useState(() => {
+        try {
+            return JSON.parse(localStorage.getItem('liked_posts') || '[]');
+        } catch {
+            return [];
+        }
+    });
+
+    const handleLike = async (e, post) => {
+        e.stopPropagation();
+        
+        const isLiked = likedPosts.includes(post.documentId);
+        const newLikes = isLiked ? (post.likes - 1) : ((post.likes || 0) + 1);
+        
+        // Update local liked state
+        const newLikedPosts = isLiked 
+            ? likedPosts.filter(id => id !== post.documentId)
+            : [...likedPosts, post.documentId];
+            
+        setLikedPosts(newLikedPosts);
+        localStorage.setItem('liked_posts', JSON.stringify(newLikedPosts));
+
+        // Optimistic update UI
+        setPosts(currentPosts => 
+            currentPosts.map(p => 
+                p.documentId === post.documentId ? { ...p, likes: newLikes < 0 ? 0 : newLikes } : p
+            )
+        );
+
+        try {
+            await fetch(`${API_CONFIG.BASE_URL}/api/blogs/${post.documentId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    data: {
+                        likes: newLikes < 0 ? 0 : newLikes
+                    }
+                })
+            });
+        } catch (error) {
+            console.error("Error liking post:", error);
+        }
+    };
+
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 font-kelloggs">
             {/* Title */}
@@ -121,9 +167,16 @@ const StoriesBlogs = ({ type = 'blogs' }) => {
                                             <span>{post.views} views</span>
                                             <span>0 comments</span>
                                         </div>
-                                        <div className="flex items-center space-x-1">
+                                        <div 
+                                            className="flex items-center space-x-1 hover:text-red-500 transition-colors cursor-pointer p-2 rounded-full hover:bg-red-50"
+                                            onClick={(e) => handleLike(e, post)}
+                                        >
                                             <span>{post.likes}</span>
-                                            <FaRegHeart size={20} className="text-red-500" />
+                                            {likedPosts.includes(post.documentId) ? (
+                                                <FaHeart size={20} className="text-red-500" />
+                                            ) : (
+                                                <FaRegHeart size={20} className="text-red-500" />
+                                            )}
                                         </div>
                                     </div>
                                 </div>

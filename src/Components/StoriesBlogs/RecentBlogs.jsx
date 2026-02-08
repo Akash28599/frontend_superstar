@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { FaRegHeart } from "react-icons/fa";
+import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { MdComment } from "react-icons/md";
 import LoadingSpinner from "../Common/LoadingSpinner";
@@ -46,6 +46,52 @@ const RecentBlogs = ({ id, }) => {
         if (id) fetchPosts();
     }, [id, type]);
 
+    const [likedPosts, setLikedPosts] = useState(() => {
+        try {
+            return JSON.parse(localStorage.getItem('liked_posts') || '[]');
+        } catch {
+            return [];
+        }
+    });
+
+    const handleLike = async (e, post) => {
+        e.stopPropagation();
+
+        const isLiked = likedPosts.includes(post.documentId);
+        const newLikes = isLiked ? (post.likes - 1) : ((post.likes || 0) + 1);
+        
+        // Update local liked state
+        const newLikedPosts = isLiked 
+            ? likedPosts.filter(id => id !== post.documentId)
+            : [...likedPosts, post.documentId];
+
+        setLikedPosts(newLikedPosts);
+        localStorage.setItem('liked_posts', JSON.stringify(newLikedPosts));
+
+        // Optimistic update UI
+        setPosts(currentPosts =>
+            currentPosts.map(p =>
+                p.documentId === post.documentId ? { ...p, likes: newLikes < 0 ? 0 : newLikes } : p
+            )
+        );
+
+        try {
+            await fetch(`${API_CONFIG.BASE_URL}/api/blogs/${post.documentId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    data: {
+                        likes: newLikes < 0 ? 0 : newLikes
+                    }
+                })
+            });
+        } catch (error) {
+            console.error("Error liking post:", error);
+        }
+    };
+
     const BlogCard = ({ post }) => {
         const {
             blog_title,
@@ -79,11 +125,13 @@ const RecentBlogs = ({ id, }) => {
         "
             >
                 <div className="w-full bg-gray-100 overflow-hidden">
-                    <img
-                        src={imageUrl}
-                        alt={blog_title}
-                        className="w-full h-40 object-cover"
-                    />
+                    {imageUrl && (
+                        <img
+                            src={imageUrl}
+                            alt={blog_title}
+                            className="w-full h-40 object-cover"
+                        />
+                    )}
                 </div>
 
                 <div className="p-4 flex flex-col justify-between flex-1">
@@ -101,8 +149,16 @@ const RecentBlogs = ({ id, }) => {
                             </span>
                         </div>
 
-                        <span className="flex items-center gap-1">
-                            <FaRegHeart size={20} /> {likes}
+                        <span 
+                            className="flex items-center gap-1 hover:text-red-500 transition-colors cursor-pointer p-1 rounded-full hover:bg-red-50"
+                            onClick={(e) => handleLike(e, post)}
+                        >
+                            {likedPosts.includes(post.documentId) ? (
+                                <FaHeart size={20} className="text-red-500" />
+                            ) : (
+                                <FaRegHeart size={20} className="text-red-500" />
+                            )}
+                             {likes}
                         </span>
                     </div>
                 </div>
@@ -112,9 +168,9 @@ const RecentBlogs = ({ id, }) => {
 
     return (
         <div>
-            <div className="flex justify-between">
-                <h3 className="font-semibold">{type === "blog" ? 'Recent Blogs' : "Recent Stories"}</h3>
-                <h3 className="font-semibold cursor-pointer hover:underline"
+            <div className="flex justify-between items-center mb-6">
+                <h3 className="font-bold text-2xl">{type === "blog" ? 'Recent Blogs' : "Recent Stories"}</h3>
+                <h3 className="font-semibold cursor-pointer hover:underline text-kelloggs-red"
                     onClick={() => {
                         window.scrollTo({ top: 0, left: 0 })
                         type === "blog" ? navigate('/blog') : navigate('/stories')
@@ -133,7 +189,7 @@ const RecentBlogs = ({ id, }) => {
             grid-cols-1
             sm:grid-cols-2
             lg:grid-cols-3
-            gap-4
+            gap-6
             mt-4
           "
                 >

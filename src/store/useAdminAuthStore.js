@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
 
 export const useAdminAuthStore = create(
   persist(
@@ -23,7 +23,8 @@ export const useAdminAuthStore = create(
         }),
     }),
     {
-      name: 'quiz-admin-auth', // localStorage key
+      name: 'quiz-admin-auth', // session key
+      storage: createJSONStorage(() => sessionStorage), // Use Session Storage instead of Local Storage
     }
   )
 );

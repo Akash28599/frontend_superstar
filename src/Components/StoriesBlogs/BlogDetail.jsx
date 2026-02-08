@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { FaRegHeart } from "react-icons/fa";
+import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { FiFacebook } from "react-icons/fi";
 import { RiTwitterXFill } from "react-icons/ri";
 import { AiFillLinkedin } from "react-icons/ai";
@@ -24,6 +24,14 @@ const BlogDetail = ({ siteSettings }) => {
     const [commentText, setCommentText] = useState("");
     const [copied, setCopied] = useState(false);
     const [activeImage, setActiveImage] = useState(null);
+
+    const [likedPosts, setLikedPosts] = useState(() => {
+        try {
+            return JSON.parse(localStorage.getItem('liked_posts') || '[]');
+        } catch {
+            return [];
+        }
+    });
 
     const handlePostComment = () => {
         if (!commentText.trim()) return;
@@ -248,6 +256,42 @@ const BlogDetail = ({ siteSettings }) => {
     const sortedBodyKeys = blog.blog_body ? Object.keys(blog.blog_body).sort((a, b) => parseInt(a) - parseInt(b)) : [];
 
 
+
+
+    const handleLike = async () => {
+        if (!blog) return;
+
+        const isLiked = likedPosts.includes(id); // id from params is documentId
+        const newLikes = isLiked ? (blog.likes - 1) : ((blog.likes || 0) + 1);
+        
+        // Update local liked state
+        const newLikedPosts = isLiked 
+            ? likedPosts.filter(postId => postId !== id)
+            : [...likedPosts, id];
+
+        setLikedPosts(newLikedPosts);
+        localStorage.setItem('liked_posts', JSON.stringify(newLikedPosts));
+
+        // Optimistic update
+        setBlog(prev => ({ ...prev, likes: newLikes < 0 ? 0 : newLikes }));
+
+        try {
+            await fetch(`${API_CONFIG.BASE_URL}/api/blogs/${id}`, { // Using id from params which is documentId
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    data: {
+                        likes: newLikes < 0 ? 0 : newLikes
+                    }
+                })
+            });
+        } catch (error) {
+            console.error("Error liking post:", error);
+        }
+    };
+
     return (
         <>
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 font-kelloggs">
@@ -303,9 +347,16 @@ const BlogDetail = ({ siteSettings }) => {
                         <span>{blog.views} views</span>
                         <span>{commentsList.length} comments</span>
                     </div>
-                    <div className="flex items-center space-x-2">
+                    <div 
+                        className="flex items-center space-x-2 cursor-pointer hover:bg-red-50 p-2 rounded-full transition-colors"
+                        onClick={handleLike}
+                    >
                         <span>{blog.likes}</span>
-                        <FaRegHeart className="text-red-500 cursor-pointer hover:fill-current" />
+                         {likedPosts.includes(id) ? (
+                            <FaHeart className="text-red-500 hover:fill-current" size={24}/>
+                        ) : (
+                            <FaRegHeart className="text-red-500 hover:fill-current" size={24}/>
+                        )}
                     </div>
                 </div>
                 <div className='mt-12'>

@@ -20,6 +20,8 @@ import QuizAdminPage from '../Pages/QuizAdmin/QuizAdminPage';
 import AdminProtectedRoute from './AdminProtectedRoute';
 import EditSlotPage from '../Pages/QuizAdmin/EditSlotPage';
 import WaitlistAdminPage from '../Pages/WaitlistAdmin/WaitlistAdminPage';
+import ScholarshipAdminPage from '../Pages/ScholarshipAdmin/ScholarshipAdminPage';
+import StudentProtectedRoute from './StudentProtectedRoute';
 
 export function LayoutComponent({ settingsData, dpr }) {
   const location = useLocation();
@@ -30,7 +32,7 @@ export function LayoutComponent({ settingsData, dpr }) {
   const isClubPage = location.pathname === '/club';
   const isHomePage = location.pathname === '/';
 
-  const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games') || location.pathname === '/contact' || location.pathname.startsWith('/quiz/admin');
+  const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games') || location.pathname === '/contact' || location.pathname.startsWith('/quiz/admin') || location.pathname.startsWith('/scholarship/admin');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -92,8 +94,12 @@ export function LayoutComponent({ settingsData, dpr }) {
         <Route path='/games' element={<GamesPage />} />
         <Route path='/quiz' element={<QuizPage />} />
         <Route path='/past-winners' element={<PastWinners />} />
-        <Route path='/exam-page' element={<ExamPage />} />
-        <Route path='/instructions' element={<Instructions />} />
+        
+        <Route element={<StudentProtectedRoute fallback="/quiz"><Outlet /></StudentProtectedRoute>}>
+            <Route path='/instructions' element={<Instructions />} />
+            <Route path='/exam-page' element={<ExamPage />} />
+        </Route>
+
         <Route path='/thank-you' element={<ThankYou />} />
         <Route path='/stories' element={<StoriesBlogs type="stories" />} />
         <Route path='/stories/:id' element={<BlogDetail siteSettings={settingsData} />} />
@@ -112,6 +118,7 @@ export function LayoutComponent({ settingsData, dpr }) {
         >
           <Route path="/quiz/admin" element={<QuizAdminPage />} />
           <Route path="/quiz/admin/waitlist" element={<WaitlistAdminPage />} />
+          <Route path="/scholarship/admin" element={<ScholarshipAdminPage />} />
         </Route>
 
 

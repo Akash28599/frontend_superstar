@@ -117,6 +117,12 @@ const QuizAdminPage = () => {
                     >
                          Waitlist Page
                     </button>
+                     <button
+                        className="flex items-center gap-2 px-6 py-3 btn-hover-effect font-bold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                        onClick={() => navigate('/scholarship/admin')}
+                    >
+                         Scholarship Admin
+                    </button>
                     <button
                         className="flex items-center gap-2 px-6 py-3 btn-hover-effect font-bold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                         onClick={() => {
