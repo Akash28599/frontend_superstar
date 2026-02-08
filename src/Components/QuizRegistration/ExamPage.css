@@ -41,9 +41,6 @@
 
 .confirmBtn {
     padding: 12px 24px;
-    background: var(--red);
-    color: white;
-    border: none;
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
@@ -114,8 +111,6 @@
 .endExamBtn {
     padding: 10px 20px;
     border-radius: 6px;
-    border: 1px solid #ddd;
-    background: white;
     cursor: pointer;
     font-family: var(--font);
 }
@@ -221,9 +216,6 @@
 
 .nextBtn {
     padding: 12px 24px;
-    background: var(--red);
-    color: white;
-    border: none;
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;

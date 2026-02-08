@@ -30,7 +30,7 @@ export function LayoutComponent({ settingsData, dpr }) {
   const isClubPage = location.pathname === '/club';
   const isHomePage = location.pathname === '/';
 
-  const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games') || location.pathname === '/contact';
+  const isRedHeader = location.pathname.startsWith('/stories') || location.pathname.startsWith('/blog') || isHomePage || location.pathname.startsWith('/games') || location.pathname === '/contact' || location.pathname.startsWith('/quiz/admin');
 
   useEffect(() => {
     window.scrollTo(0, 0);

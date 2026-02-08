@@ -140,10 +140,11 @@ const WaitlistSection = ({ data }) => {
           <div className="w-full">
             <button
               type="submit"
-              className="w-full btn-hover-effect font-bold text-lg py-4 px-8 transition-all flex items-center justify-center gap-3 uppercase tracking-wider rounded-lg shadow-lg"
+              disabled={loading}
+              className={`w-full btn-hover-effect font-bold text-lg py-4 px-8 transition-all flex items-center justify-center gap-3 uppercase tracking-wider rounded-lg shadow-lg ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
-              <span>{button_data?.button_text || "JOIN NOW"}</span>
-              <IoMdSend className="text-2xl mb-1" />
+              <span>{loading ? 'SUBMITTING...' : (button_data?.button_text || "JOIN NOW")}</span>
+              {!loading && <IoMdSend className="text-2xl mb-1" />}
             </button>
           </div>
         </form>

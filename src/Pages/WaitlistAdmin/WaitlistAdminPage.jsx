@@ -4,7 +4,7 @@ import LoadingSpinner from '../../Components/Common/LoadingSpinner';
 import { useAdminAuthStore } from '../../store/useAdminAuthStore';
 import { useNavigate } from 'react-router-dom';
 import { TfiReload } from "react-icons/tfi";
-import { FaUsers, FaEnvelope, FaTag, FaSignOutAlt, FaFilter } from "react-icons/fa";
+import { FaUsers, FaEnvelope, FaTag, FaSignOutAlt, FaFilter, FaArrowLeft } from "react-icons/fa";
 
 const PAGE_SIZE = 20;
 
@@ -54,20 +54,26 @@ const WaitlistAdminPage = () => {
     };
 
     return (
-        <div className="max-w-[1200px] mx-auto mt-32 px-6 pb-20 font-sans">
+        <div className="max-w-[1200px] mx-auto mt-8 px-6 pb-20 font-kelloggs">
             
             {/* Header */}
-            <div className="flex flex-col md:flex-row justify-between items-center mb-10 border-b pb-6">
+            <div className="flex flex-col items-center text-center mb-10 border-b pb-6 gap-6">
                 <div>
-                  <h1 className="text-4xl font-extrabold text-kelloggs-red tracking-tight flex items-center gap-3">
+                  <h1 className="text-5xl font-extrabold text-kelloggs-red tracking-tight flex items-center gap-3 justify-center">
                       <FaUsers /> Waitlist <span className="text-gray-400 font-light">Manager</span>
                   </h1>
-                  <p className="text-gray-500 mt-2">View users waiting for Quiz and Club registrations</p>
+                  <p className="text-gray-500 mt-3 text-lg">View users waiting for Quiz and Club registrations</p>
                 </div>
 
-                <div className="flex gap-3 mt-4 md:mt-0">
+                <div className="flex gap-4">
                     <button
-                        className="flex items-center gap-2 px-5 py-2.5 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition focus:ring-2 focus:ring-gray-300"
+                        className="flex items-center gap-2 px-6 py-3 bg-blue-50 text-blue-600 font-bold rounded-full hover:bg-blue-100 transition shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
+                        onClick={() => navigate('/quiz/admin')}
+                    >
+                        <FaArrowLeft /> Back to Dashboard
+                    </button>
+                    <button
+                        className="flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 font-bold rounded-full hover:bg-gray-200 transition shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
                         onClick={() => fetchWaitlist(page, filter)}
                         title="Reload Data"
                     >
@@ -75,7 +81,7 @@ const WaitlistAdminPage = () => {
                         Refresh
                     </button>
                     <button
-                        className="flex items-center gap-2 px-5 py-2.5 bg-kelloggs-red text-white font-bold rounded-xl hover:bg-red-700 transition shadow-md focus:ring-2 focus:ring-red-300"
+                        className="flex items-center gap-2 px-6 py-3 bg-kelloggs-red text-white font-bold rounded-full hover:bg-red-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                         onClick={() => {
                             logout();
                             navigate('/admin/login');
@@ -88,7 +94,7 @@ const WaitlistAdminPage = () => {
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex gap-2 mb-8 p-1 bg-gray-100 rounded-lg w-fit">
+            <div className="flex gap-2 mb-8 p-1 bg-gray-100 rounded-lg w-fit mx-auto">
                 {['all', 'quiz', 'club'].map((f) => (
                     <button
                         key={f}
@@ -122,7 +128,7 @@ const WaitlistAdminPage = () => {
                                 <th className="p-5 border-b">Category</th>
                                 <th className="p-5 border-b">Name</th>
                                 <th className="p-5 border-b">Email</th>
-                                <th className="p-5 border-b">Joined Date</th>
+                                <th className="p-5 border-b">Joined Date (Local)</th>
                                 <th className="p-5 border-b text-center">Notified</th>
                             </tr>
                         </thead>

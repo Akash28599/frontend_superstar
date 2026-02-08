@@ -3,8 +3,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import * as faceapi from 'face-api.js';
 import './ExamPage.css'
+import { useStudentAuthStore } from '../../store/useStudentAuthStore';
 import { API_CONFIG } from '../../common/config';
+import { useNavigate } from 'react-router-dom';
 const ExamPage = () => {
+  const navigate = useNavigate();
+  const { student, token } = useStudentAuthStore();
+  const [examResultId, setExamResultId] = useState(null);
   const [questions, setQuestions] = useState([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -25,21 +30,87 @@ const ExamPage = () => {
   const warningTimeoutRef = useRef(null);
   const currentViolationRef = useRef(null);
 
-  useEffect(() => {
-    const loadModels = async () => {
-      try {
-        await faceapi.nets.ssdMobilenetv1.loadFromUri('/Models');
-        await faceapi.nets.faceLandmark68Net.loadFromUri('/Models');
-        setModelsLoaded(true);
-        setFaceStatus("Starting detection...");
-        console.log('✅ FaceAPI models loaded');
-      } catch (err) {
-        console.error('❌ FaceAPI models failed:', err);
-        setFaceStatus("Models failed - Check /public/Models/");
-      }
-    };
-    loadModels();
-  }, []);
+  const submitExam = useCallback(async () => {
+        if (!student?.id || !examResultId) {
+            console.error("Missing exam data for submission");
+            alert("Error submitting exam. Please contact support.");
+            return;
+        }
+
+        // Prepare rich answers to include question text for Admin UI
+        const formattedAnswers = questions.map(q => ({
+            questionId: q.id,
+            questionText: q.question,
+            selectedOption: answers[q.id] || null
+        }));
+
+        try {
+            const res = await fetch(`${API_CONFIG.BASE_URL}/api/exam/submit-attempt`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    studentId: student.id,
+                    examResultId,
+                    answers: formattedAnswers,
+                    warnings: { count: warnings }, 
+                    score: 0, // Score will be calculated on backend
+                    status: 'completed',
+                    duration: 2722 - timeLeft // approximate duration in seconds
+                })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                console.log('Exam Submitted:', data);
+                navigate('/thank-you');
+            } else {
+                console.error('Submission failed:', data.message);
+                alert("Submission failed. Please try again.");
+            }
+        } catch (err) {
+            console.error('Error submitting exam:', err);
+             alert("Network error. Please try again.");
+        }
+    }, [student, examResultId, answers, timeLeft, navigate, questions, warnings]);
+
+    useEffect(() => {
+        const loadModels = async () => {
+            try {
+                await faceapi.nets.ssdMobilenetv1.loadFromUri('/Models');
+                await faceapi.nets.faceLandmark68Net.loadFromUri('/Models');
+                setModelsLoaded(true);
+                setFaceStatus("Starting detection...");
+                console.log('✅ FaceAPI models loaded');
+            } catch (err) {
+                console.error('❌ FaceAPI models failed:', err);
+                setFaceStatus("Models failed - Check /public/Models/");
+            }
+        };
+        loadModels();
+
+        // Start Exam Session
+        const startExamSession = async () => {
+            if (!student?.id) return;
+            try {
+                 const res = await fetch(`${API_CONFIG.BASE_URL}/api/exam/start-attempt`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ studentId: student.id })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    setExamResultId(data.data.examResultId); 
+                    console.log('Exam Started/Resumed:', data);
+                } else {
+                     console.error('Failed to start exam session:', data.message);
+                }
+            } catch (err) {
+                console.error('Failed to start exam:', err);
+            }
+        };
+        startExamSession();
+    }, [student]);
 
   useEffect(() => {
     const startVideo = async () => {
@@ -230,7 +301,7 @@ const ExamPage = () => {
             <p style={{ margin: 0 }}>Progress will be saved automatically.</p>
             <div style={{ display: 'flex', gap: 15, justifyContent: 'center', marginTop: 25 }}>
               <button className='cancelBtn' onClick={() => setShowConfirm(false)}>Continue</button>
-              <button className='confirmBtn' onClick={() => window.location.href = '/thank-you'}>End Exam</button>
+              <button className='confirmBtn btn-hover-effect' onClick={submitExam}>End Exam</button>
             </div>
           </div>
         </div>
@@ -312,7 +383,13 @@ const ExamPage = () => {
               <button disabled={currentIdx === 0} className='prevBtn' onClick={() => setCurrentIdx(c => c - 1)}>
                 Previous
               </button>
-              <button className='nextBtn' onClick={() => setCurrentIdx(c => Math.min(questions.length - 1, c + 1))}>
+              <button className='nextBtn btn-hover-effect' onClick={() => {
+                if (currentIdx === questions.length - 1) {
+                  setShowConfirm(true);
+                } else {
+                  setCurrentIdx(c => Math.min(questions.length - 1, c + 1));
+                }
+              }}>
                 {currentIdx === questions.length - 1 ? 'Finish' : 'Next'}
               </button>
             </div>
