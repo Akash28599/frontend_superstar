@@ -5,6 +5,7 @@ import YoutubeGallery from '../Components/ScholarshipForm/YoutubeVideo/YoutubeGa
 import ThankYou from '../Components/ScholarshipForm/ThankYou';
 import ScholarshipWaitlist from '../Components/ScholarshipForm/ScholarshipWaitlist';
 import LoadingSpinner from '../Components/Common/LoadingSpinner';
+import { API_CONFIG } from '../common/config';
 
 const ScholarshipPage = ({settingsData}) => {
     const [data, setData] = useState({
@@ -31,7 +32,7 @@ const ScholarshipPage = ({settingsData}) => {
    useEffect(() => {
     const fetchURLs = async () => {
         try {
-            const res = await fetch(`${process.env.REACT_APP_STRAPI_URL}/api/scholarship-page?populate=*`);
+            const res = await fetch(`${API_CONFIG.BASE_URL}/api/scholarship-page?populate=*`);
             const json = await res.json();
             setData({
                 ...json.data,

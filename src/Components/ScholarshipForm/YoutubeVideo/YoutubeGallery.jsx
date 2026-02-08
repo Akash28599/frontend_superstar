@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import VideoThumbnail from './VideoThumbnail'
 import VideoPopup from './VideoPopup'
 import campaignThumb from './campaign_thumbnail.jpg'
+import { API_CONFIG } from '../../../common/config'
 
 const sample = {
     mainVideoLink: "https://www.youtube.com/watch?v=odO24fa2AqA",
@@ -31,7 +32,7 @@ const YoutubeGallery = () => {
     useEffect(() => {
         const fetchURLs = async () => {
             try {
-                const res = await fetch(`${process.env.REACT_APP_STRAPI_URL}/api/youtube-url?populate=*`)
+                const res = await fetch(`${API_CONFIG.BASE_URL}/api/youtube-url?populate=*`)
                 const json = await res.json()
                 setData(json.data)
             } catch (err) {

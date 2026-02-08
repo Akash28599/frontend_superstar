@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import cloudImg from "../../cloud1.png";
+import { API_CONFIG } from '../../common/config';
 
 
 const CocoBanner = () => {
@@ -8,7 +9,7 @@ const CocoBanner = () => {
 
   const fetchBanner = async () => {
     try {
-      const res = await fetch(`${process.env.REACT_APP_STRAPI_URL}/api/cocobanners?populate=*`);
+      const res = await fetch(`${API_CONFIG.BASE_URL}/api/cocobanners?populate=*`);
       const resData = await res.json();
       setData(resData.data ? resData.data[0] : null);
     } catch (error) {

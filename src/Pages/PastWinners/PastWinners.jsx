@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import './PastWinners.css'
 import { FaArrowCircleUp, FaArrowLeft } from "react-icons/fa";
 import { useEffect, useState } from 'react';
+import { API_CONFIG } from '../../common/config';
 
 export const PastWinners = () => {
     const navigate = useNavigate()
@@ -10,7 +11,7 @@ export const PastWinners = () => {
     const [showTop, setShowTop] = useState(false);
     const getData = async () => {
         const res = await fetch(
-            `${process.env.REACT_APP_STRAPI_URL}/api/past-winner?populate=*`
+            `${API_CONFIG.BASE_URL}/api/past-winner?populate=*`
         )
         const json = await res.json()
         setPwData(json.data)

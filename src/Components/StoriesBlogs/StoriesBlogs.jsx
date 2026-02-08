@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaRegHeart } from "react-icons/fa";
 import LoadingSpinner from '../Common/LoadingSpinner';
+import { API_CONFIG } from '../../common/config';
 
 const StoriesBlogs = ({ type = 'blogs' }) => {
     const [posts, setPosts] = useState([]);
@@ -10,8 +11,8 @@ const StoriesBlogs = ({ type = 'blogs' }) => {
     const navigate = useNavigate();
     
     useEffect(() => {
-        const API_URL_ALL = `${process.env.REACT_APP_STRAPI_URL}/api/blogs?fields[0]=blog_title&fields[1]=sub_title&fields[2]=user_name&fields[3]=post_date&fields[4]=short_display_description&fields[5]=read_time&fields[6]=views&fields[7]=likes&fields[8]=comments&fields[9]=createdAt&fields[10]=updatedAt&fields[11]=publishedAt&populate=blog_thumbail&filters[sub_title][$ne]=story`;
-        const API_URL_STORIES = `${process.env.REACT_APP_STRAPI_URL}/api/blogs?fields[0]=blog_title&fields[1]=sub_title&fields[2]=user_name&fields[3]=post_date&fields[4]=short_display_description&fields[5]=read_time&fields[6]=views&fields[7]=likes&fields[8]=comments&fields[9]=createdAt&fields[10]=updatedAt&fields[11]=publishedAt&filters[sub_title][$eq]=story&populate=blog_thumbail&sort=post_date:asc`;
+        const API_URL_ALL = `${API_CONFIG.BASE_URL}/api/blogs?fields[0]=blog_title&fields[1]=sub_title&fields[2]=user_name&fields[3]=post_date&fields[4]=short_display_description&fields[5]=read_time&fields[6]=views&fields[7]=likes&fields[8]=comments&fields[9]=createdAt&fields[10]=updatedAt&fields[11]=publishedAt&populate=blog_thumbail&filters[sub_title][$ne]=story`;
+        const API_URL_STORIES = `${API_CONFIG.BASE_URL}/api/blogs?fields[0]=blog_title&fields[1]=sub_title&fields[2]=user_name&fields[3]=post_date&fields[4]=short_display_description&fields[5]=read_time&fields[6]=views&fields[7]=likes&fields[8]=comments&fields[9]=createdAt&fields[10]=updatedAt&fields[11]=publishedAt&filters[sub_title][$eq]=story&populate=blog_thumbail&sort=post_date:asc`;
 
         const fetchPosts = async () => {
             setLoading(true);

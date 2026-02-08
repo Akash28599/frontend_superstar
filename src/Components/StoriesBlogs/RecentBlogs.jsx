@@ -4,6 +4,7 @@ import { FaRegHeart } from "react-icons/fa";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { MdComment } from "react-icons/md";
 import LoadingSpinner from "../Common/LoadingSpinner";
+import { API_CONFIG } from "../../common/config";
 
 const RecentBlogs = ({ id, }) => {
     const [posts, setPosts] = useState([]);
@@ -16,7 +17,7 @@ const RecentBlogs = ({ id, }) => {
             setLoading(true);
             try {
                 const url =
-                    `${process.env.REACT_APP_STRAPI_URL}/api/blogs` +
+                    `${API_CONFIG.BASE_URL}/api/blogs` +
                     `?fields[0]=blog_title` +
                     `&fields[1]=sub_title` +
                     `&fields[2]=user_name` +
